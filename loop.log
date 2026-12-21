@@ -22007,3 +22007,29 @@ Index: PROGRESS.md
 [0m← [0mWrite QA_ISSUES.md
 Wrote file successfully: QA_ISSUES.md
 > build · gemini-3.1-pro-preview
+[0m$ [0mgit add -A && git commit -m "feat: Fix G7 playwright dependencies and implement VR gaze reticle for M8"
+[main b4b929b] feat: Fix G7 playwright dependencies and implement VR gaze reticle for M8
+ 24 files changed, 2156 insertions(+), 24 deletions(-)
+ create mode 100644 __pycache__/test_env_pw.cpython-314-pytest-9.2.0.pyc
+ create mode 100644 libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb
+ create mode 100644 libatk-bridge2.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ create mode 100644 libatk1.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ create mode 100644 libatspi2.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ create mode 100644 libnspr4_2%3a4.38.2-1ubuntu1_amd64v3.deb
+ create mode 100644 libnss3_2%3a3.120-1ubuntu2.2_amd64v3.deb
+ create mode 100644 libxdamage1_1%3a1.1.7-1_amd64v3.deb
+ create mode 100644 libxres1_2%3a1.2.1-1build2_amd64v3.deb
+ create mode 100644 test.pdf
+ create mode 100644 test_env_pw.py
+ create mode 100644 tests/screenshots/cosmic_scene.png
+ create mode 100644 tests/screenshots/portal.png
+ create mode 100644 tests/screenshots/tamil_toggle.png
+ create mode 100644 tools/__pycache__/test_frontend.cpython-314-pytest-9.2.0.pyc
+ create mode 100644 tools/test_frontend.py
+> build · gemini-3.1-pro-preview
+[0m$ [0mrm *.deb
+(no output, exit code 0)
+> build · gemini-3.1-pro-preview
+[0m$ [0mrm test.pdf test_env_pw.py test_pw.py
+(no output, exit code 0)
+> build · gemini-3.1-pro-preview
