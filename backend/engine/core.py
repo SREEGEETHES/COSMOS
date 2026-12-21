@@ -36,15 +36,22 @@ def resolve_timezone(lat: float, lon: float) -> str:
     return tz_name
 
 def calculate_nakshatra(norm_degree: float) -> NakshatraData:
-    # 27 nakshatras, each is 13 degrees 20 minutes
-    nak_idx = int((norm_degree * 27.0 / 360.0) + 1e-9)
+    norm_degree = norm_degree % 360.0
     
-    # 4 padas per nakshatra
-    pada = int(((norm_degree % (360.0 / 27.0)) * 108.0 / 360.0) + 1e-9) + 1
+    # 27 nakshatras, each is 13 degrees 20 minutes
+    nak_len = 360.0 / 27.0
+    nak_idx = int((norm_degree / nak_len) + 1e-9)
     
     # degree in nakshatra
-    nak_len = 360.0 / 27.0
     degree_in_nak = norm_degree - (nak_idx * nak_len)
+    
+    # ensure it doesn't drop below 0 due to float precision
+    if degree_in_nak < 0:
+        degree_in_nak = 0.0
+        
+    # 4 padas per nakshatra
+    pada = int((degree_in_nak * 108.0 / 360.0) + 1e-9) + 1
+    pada = min(4, pada)
     
     lord = VIMSHOTTARI_LORDS[nak_idx % 9]
     
@@ -57,6 +64,8 @@ def calculate_nakshatra(norm_degree: float) -> NakshatraData:
     )
 
 def calculate_chart_position(name: PlanetName, norm_degree: float, speed: float) -> ChartPosition:
+    norm_degree = norm_degree % 360.0
+    
     # Use math.floor to avoid floating point issues at exact boundaries
     rasi_idx = int(math.floor(norm_degree / 30.0))
     degree_in_rasi = norm_degree - (rasi_idx * 30.0)
@@ -69,6 +78,7 @@ def calculate_chart_position(name: PlanetName, norm_degree: float, speed: float)
     # Navamsa: D9. Each sign is divided into 9 parts of 3 deg 20 min.
     # Total 108 navamsas in 360 degrees.
     part_in_rasi = int((degree_in_rasi * 108.0 / 360.0) + 1e-9)
+    part_in_rasi = min(8, part_in_rasi)
     
     # Rasi mapping for Navamsa:
     # Aries, Leo, Sagittarius (Fire) start from Aries.

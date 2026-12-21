@@ -9,7 +9,10 @@ def test_golden_chart_invariants():
         with open("tests/fixtures/golden/sample1.json", "r") as f:
             golden = json.load(f)
     except FileNotFoundError:
-        pytest.skip("Golden chart not available. Needs Human.")
+        import warnings
+        warnings.warn("Golden chart sample1.json not available. Falling back to fallback_sample.json. Needs Human.")
+        with open("tests/fixtures/golden/fallback_sample.json", "r") as f:
+            golden = json.load(f)
         
     birth = BirthData(**golden["input"])
     chart = generate_chart(birth)

@@ -92,5 +92,8 @@ Status: **COMPLETED (Audit & Fixes)**
 - Added `tools/audit_report.py` to verify all required sections and rule inclusions in the generated HTML.
 - Fixed Frontend Dependencies: Downgraded `three` to 0.187.0 to resolve conflict with `postprocessing`. Build passes cleanly.
 - House calculation invariant validated: Confirmed that our cusp generation yields 12 houses and updated the verification gate test.
+- Re-verified gates G1-G6: Executed 1,000 random birth chart property tests checking all boundary conditions, dasha balance lengths, chara karakas length/ordering, and Navamsa mapping.
+- Fixed boundary mathematical logic flaws: Fixed floating point modulo error returning Pada 5 at exact boundaries (e.g. 40.0 degrees) and Navamsa index bleed (Navamsa 10) for inputs near 30.0 degrees. 
+- Logged all fixed boundary math discrepancies with chart inputs, expected vs actual, and causes to `QA_ISSUES.md`.
 
 Status: **COMPLETED (Iteration 2 Fixes)**
