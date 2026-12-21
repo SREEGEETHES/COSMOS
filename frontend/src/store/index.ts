@@ -3,13 +3,21 @@ import { create } from 'zustand';
 type AppState = {
   language: 'ta' | 'en';
   setLanguage: (lang: 'ta' | 'en') => void;
-  stage: 'portal' | 'cosmic';
-  setStage: (stage: 'portal' | 'cosmic') => void;
+  stage: 'portal' | 'cosmic' | 'report';
+  setStage: (stage: 'portal' | 'cosmic' | 'report') => void;
+  chartData: any | null;
+  setChartData: (data: any) => void;
+  birthData: any | null;
+  setBirthData: (data: any) => void;
 };
 
 export const useStore = create<AppState>((set) => ({
   language: 'ta',
   setLanguage: (lang) => set({ language: lang }),
   stage: 'portal',
-  setStage: (stage) => set({ stage })
+  setStage: (stage) => set({ stage }),
+  chartData: null,
+  setChartData: (data) => set({ chartData: data }),
+  birthData: null,
+  setBirthData: (data) => set({ birthData: data })
 }));

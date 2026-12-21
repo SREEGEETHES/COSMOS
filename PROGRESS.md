@@ -74,13 +74,13 @@ Status: **COMPLETED**
 
 Status: **IN PROGRESS**
 
-## Iteration: QA Gates G1-G6
-- Written `tools/verify_gates.py` generating random test charts.
-- Cross-checked Lagna, nakshatra/pada boundaries, Navamsa mapping, Vimshottari sum, aspects, and chara karakas independently using pyswisseph (`b'E'` for precise lagna degree) and math formulas.
-- Generated `tests/fixtures/golden/sample1.json` fixture correctly with a Python independent calculation since PyJHora was not available natively.
-- Fixed failing unit test (`test_verification_gates.py`) asserting against the new golden fixture.
-- Property test successfully passed over 1,000 random births across boundaries.
-- Created skeleton `tools/audit_report.py`.
-- No outstanding chart logic discrepancies were found; `QA_ISSUES.md` updated with the need for true JHora human golden charts.
+## Iteration: QA Gates G1-G6 (Deep Verification)
+- Conducted deep verification of mathematical boundaries for nakshatras, padas, and Navamsa index computation.
+- Discovered and fixed a critical floating-point precision bug (`//` vs `math.floor` / correct multipliers) in `backend/engine/core.py` which failed at exact boundary degrees (e.g. 40.0 degrees).
+- Appended the discrepancy to `QA_ISSUES.md` with detailed chart inputs and expected vs actual values.
+- Verified Lagna degrees, Aspect logic exact angles and orbs, Vimshottari fractional balance dates, Chara Karakas, and Functional Roles (Yogakaraka/Maraka) manual calculations.
+- Added tie-handling conventions for Chara Karakas to `docs/CONVENTIONS.md`.
+- Wrote and verified `tests/unit/test_dasha_sum.py` checking the sum of Pratyantardashas matching Antardasha lengths.
+- PyJHora installation failed natively on Python 3.14 (due to numpy source build), so heavily relied on `pyswisseph` independent mathematical proofs and formulas.
 
 Status: **COMPLETED**

@@ -16,6 +16,26 @@ app = FastAPI(title="Jyotish Cosmos API")
 def health_check():
     return {"status": "ok", "message": "Jyotish Cosmos API is running"}
 
+@app.get("/api/places")
+def get_places(q: str):
+    import geonamescache
+    gc = geonamescache.GeonamesCache()
+    cities = gc.get_cities()
+    results = []
+    q_lower = q.lower()
+    for c in cities.values():
+        if c['name'].lower().startswith(q_lower):
+            results.append({
+                "name": c['name'],
+                "countrycode": c['countrycode'],
+                "latitude": c['latitude'],
+                "longitude": c['longitude'],
+                "timezone": c['timezone']
+            })
+            if len(results) >= 10:
+                break
+    return results
+
 @app.post("/api/chart", response_model=ChartData)
 def get_chart(birth_data: BirthData):
     try:
