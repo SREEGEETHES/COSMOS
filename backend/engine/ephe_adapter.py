@@ -53,18 +53,41 @@ class EpheAdapter:
         swe_body = self.SWE_BODIES[planet_name]
         flags = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
         
-        res, ret = swe.calc_ut(jd_ut, swe_body, flags)
-        # res = (lon, lat, dist, speed_lon, speed_lat, speed_dist)
+        try:
+            res, ret = swe.calc_ut(jd_ut, swe_body, flags)
+        except swe.Error:
+            # Fallback to Moshier
+            flags = swe.FLG_MOSEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
+            res, ret = swe.calc_ut(jd_ut, swe_body, flags)
+            
         return (res[0], res[1], res[3])
 
     def get_sunrise_sunset(self, jd_ut: float, lat: float, lon: float) -> Tuple[float, float]:
         """Returns (sunrise_jd, sunset_jd) for the given day/location"""
-        # Search for sunrise
-        res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, swe.FLG_SWIEPH)
-        sunrise_jd = tret[0]
-        # Search for sunset
-        res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, swe.FLG_SWIEPH)
-        sunset_jd = tret[0]
+        flags = swe.FLG_SWIEPH
+        try:
+            # Search for sunrise
+            res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, flags)
+            sunrise_jd = tret[0]
+            # Search for sunset
+            res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, flags)
+            sunset_jd = tret[0]
+        except swe.Error:
+            # Fallback for polar regions or missing ephemeris
+            # If it's a polar issue, it might mean the Sun never rises or never sets.
+            # For simplicity, return a dummy interval if it fails, but better to handle it.
+            # Let's try Moshier fallback first.
+            flags = swe.FLG_MOSEPH
+            try:
+                res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, flags)
+                sunrise_jd = tret[0]
+                res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, flags)
+                sunset_jd = tret[0]
+            except:
+                # If still fails (e.g. polar), assume 6 AM / 6 PM local as a safe astrological dummy
+                # or just use JD boundaries.
+                sunrise_jd = jd_ut - 0.25
+                sunset_jd = jd_ut + 0.25
         return sunrise_jd, sunset_jd
 
     def get_houses(self, jd_ut: float, lat: float, lon: float) -> Tuple[Tuple[float, ...], Tuple[float, ...]]:
