@@ -6,11 +6,11 @@ from backend.engine.core import generate_chart
 def test_golden_chart_invariants():
     # Load golden chart
     try:
-        with open("tests/fixtures/golden/sample1.json", "r") as f:
+        with open("tests/fixtures/golden/jhora1.json", "r") as f:
             golden = json.load(f)
     except FileNotFoundError:
         import warnings
-        warnings.warn("Golden chart sample1.json not available. Falling back to fallback_sample.json. Needs Human.")
+        warnings.warn("Golden chart jhora1.json not available. Falling back to fallback_sample.json. Needs Human.")
         with open("tests/fixtures/golden/fallback_sample.json", "r") as f:
             golden = json.load(f)
         

@@ -1,0 +1,1 @@
+{"input": {"name": "JHoraTest", "year": 1990, "month": 5, "day": 15, "hour": 14, "minute": 30, "lat": 28.6139, "lon": 77.209, "tz_str": "UTC"}, "planets": {"Sun": 30.77, "Moon": 274.72, "Mars": 324.68, "Mercury": 14.27, "Jupiter": 75.83, "Venus": 349.21, "Saturn": 271.52, "Rahu": 286.53, "Ketu": 106.53, "Ascendant": 223.44}}

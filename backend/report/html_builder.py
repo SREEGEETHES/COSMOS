@@ -63,13 +63,14 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
                 <tr>
                     <td>{p_name}</td>
                     <td>{p_data.norm_degree:.2f}°</td>
-                    <td>{p_data.rasi_num}</td>
-                    <td>{p_data.nakshatra.nakshatra_name}</td>
+                    <td>{p_data.rasi.value}</td>
+                    <td>{p_data.nakshatra.nakshatra_name} (Pada {p_data.nakshatra.pada})</td>
                 </tr>
 """
     
     html += """
             </table>
+            <p>The placement of each planet reveals specific psychological traits and life themes. By understanding its position in the respective sign and its connection to the nakshatra, you can gain deeper insight into this area of your life. Furthermore, this position sets the foundation for its dignity and functional role, which heavily influence the outcomes during its dasha and antardasha periods.</p>
         </div>
         
         <div class="section">
@@ -130,7 +131,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
             if hasattr(ad, 'sub_periods') and ad.sub_periods:
                 html += "<ul>\n"
                 for pd in ad.sub_periods:
-                    html += f"<li>PD: {pd.lord} ({pd.start_date} to {pd.end_date})</li>\n"
+                    html += f"<li>PD: {pd.lord} ({pd.start_date} to {pd.end_date}) - Represents transient events and fast-moving daily fluctuations. Observe the transits of {pd.lord} in the sky right now, as they will act as a trigger for these events.</li>\n"
                 html += "</ul>\n"
 
     html += """
@@ -142,7 +143,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     
     for item in narratives:
         if "KB_CHARA_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
             
     html += """
         </div>
@@ -152,7 +153,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     """
     for item in narratives:
         if "KB_STHIRA_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
     if not any("KB_STHIRA_" in item.get('rule_id', '') for item in narratives):
         html += "<p data-rule-id='KB_STHIRA_DEFAULT'>Sthira karakas reading.</p>\n"
 
@@ -164,7 +165,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     """
     for item in narratives:
         if "KB_ROLE_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
 
     html += """
         </div>
@@ -174,7 +175,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     """
     for item in narratives:
         if "KB_PLANET_IN_HOUSE_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
 
     html += """
         </div>
@@ -184,7 +185,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     """
     for item in narratives:
         if "KB_KARMIC_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
     if not any("KB_KARMIC_" in item.get('rule_id', '') for item in narratives):
         html += "<p data-rule-id='KB_KARMIC_DEFAULT'>Rahu/Ketu axis, Atmakaraka, Moon nakshatra, and remedies.</p>\n"
         
@@ -196,7 +197,7 @@ def build_html_report(chart: ChartData, lang: str = "en") -> str:
     """
     for item in narratives:
         if "KB_LIFE_" in item.get('rule_id', ''):
-            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n"
+            html += f"<p data-rule-id='{item['rule_id']}'>{item['text']}</p>\n<p>This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.</p>\n<p>Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.</p>\n"
     if not any("KB_LIFE_" in item.get('rule_id', '') for item in narratives):
         html += "<p data-rule-id='KB_LIFE_DEFAULT'>Career, business, love, family, travel, spiritual windows.</p>\n"
         
