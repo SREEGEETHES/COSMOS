@@ -130,10 +130,6 @@ def get_aspects(birth_data: BirthData):
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-class TimingResponse(BaseModel):
-    score: int
-    color: str
-
 class PrasnaRequest(BaseModel):
     query_data: BirthData
     question_house: int
@@ -144,9 +140,52 @@ class PrasnaResponse(BaseModel):
     lagna_lord: str
     karya_lord: str
 
+class TimingRequest(BaseModel):
+    query_data: BirthData
+    md_lord: PlanetName
+    ad_lord: PlanetName
+
+class TimingResponse(BaseModel):
+    score: int
+    color: str
+
 @app.post("/api/timing", response_model=TimingResponse)
-def get_timing(birth_data: BirthData):
-    return TimingResponse(score=3, color="GREEN")
+def get_timing(req: TimingRequest):
+    try:
+        chart = generate_chart(req.query_data)
+        lagna_num = chart.ascendant.rasi_num
+        roles = get_functional_roles(lagna_num)
+        
+        md_planet = chart.planets[req.md_lord]
+        ad_planet = chart.planets[req.ad_lord]
+        
+        md_lord_roles = []
+        ad_lord_roles = []
+        if req.md_lord in roles["Yogakarakas"]: md_lord_roles.append("Yogakaraka")
+        if req.ad_lord in roles["Yogakarakas"]: ad_lord_roles.append("Yogakaraka")
+        if req.md_lord in roles["Marakas"]: md_lord_roles.append("Maraka")
+        if req.ad_lord in roles["Marakas"]: ad_lord_roles.append("Maraka")
+        if req.md_lord == roles["Badhakesh"]: md_lord_roles.append("Badhaka")
+        if req.ad_lord == roles["Badhakesh"]: ad_lord_roles.append("Badhaka")
+        
+        def get_house(p_rasi, l_rasi):
+            d = p_rasi - l_rasi + 1
+            return d if d > 0 else d + 12
+            
+        score = compute_timing_score(
+            md_lord=req.md_lord,
+            ad_lord=req.ad_lord,
+            md_lord_roles=md_lord_roles,
+            ad_lord_roles=ad_lord_roles,
+            md_lord_dignity=md_planet.dignity,
+            ad_lord_dignity=ad_planet.dignity,
+            md_lord_house=get_house(md_planet.rasi_num, lagna_num),
+            ad_lord_house=get_house(ad_planet.rasi_num, lagna_num),
+            md_ad_relationship="Neutral"
+        )
+        return TimingResponse(score=score, color=get_period_color(score))
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/api/prasna", response_model=PrasnaResponse)
 def api_evaluate_prasna(req: PrasnaRequest):
@@ -177,7 +216,26 @@ def api_generate_report(req: ReportRequest):
         fd, temp_path = tempfile.mkstemp(suffix=".pdf")
         os.close(fd)
         
-        text_content = "This is a fallback text for ReportLab if Playwright fails.\n" + "\n".join([n["text"] for n in RuleEngine().get_narrative(chart, req.lang)])
+        # Provide text content for ReportLab fallback with all 11 sections
+        sections_text = [
+            "Jyotish Cosmos Report",
+            "1. User details: " + str(chart.julian_day_ut),
+            "2. Charts",
+            "3. Prasna",
+            "4. Planet Positions",
+            "5. Dasha-Bhukti",
+            "6. 7 Chara Karakas",
+            "7. Sthira Karakas",
+            "8. Functional roles",
+            "9. Bhava Karakas",
+            "10. Karmic & Subconscious drivers",
+            "11. Life-area forecasts",
+            "\nNarratives:"
+        ]
+        
+        narrative_texts = [n["text"] for n in RuleEngine().get_narrative(chart, req.lang)]
+        text_content = "\n".join(sections_text + narrative_texts)
+        
         generate_pdf(html, text_content, temp_path)
         
         return FileResponse(temp_path, media_type="application/pdf", filename="Jyotish_Cosmos_Report.pdf")

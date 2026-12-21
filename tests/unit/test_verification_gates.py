@@ -36,8 +36,7 @@ def test_invariants():
     )
     chart = generate_chart(birth)
     
-    # Houses 1..12 unique
-    # We didn't fully implement whole sign house array yet. We have cusps.
+    # Houses 1..12 unique (cusps length should be 12 for equal-house bhava madhya)
     assert len(chart.houses) >= 12
     
     # Ketu = Rahu + 180

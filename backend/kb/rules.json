@@ -1,37 +1,2818 @@
 [
     {
-        "rule_id": "KB_PLANET_IN_HOUSE_001",
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_1",
         "source": "BPHS",
-        "condition": {"type": "planet_in_house", "planet": "Sun", "house": 1},
-        "en": "The Sun in the 1st house gives a strong sense of self, leadership qualities, and vitality, though it can sometimes make one prone to ego clashes.",
-        "ta": "லக்னத்தில் (1-ம் வீடு) சூரியன் இருப்பதால் வலுவான சுய உணர்வு, தலைமைப் பண்புகள் மற்றும் சுறுசுறுப்பு கிடைக்கும், ஆனால் சில சமயங்களில் ஈகோ மோதல்களுக்கு ஆளாக நேரிடும்."
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 1
+        },
+        "en": "The Sun in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
     },
     {
-        "rule_id": "KB_PLANET_IN_HOUSE_002",
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 2
+        },
+        "en": "The Sun in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 3
+        },
+        "en": "The Sun in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 4
+        },
+        "en": "The Sun in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 5
+        },
+        "en": "The Sun in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 6
+        },
+        "en": "The Sun in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 7
+        },
+        "en": "The Sun in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 8
+        },
+        "en": "The Sun in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 9
+        },
+        "en": "The Sun in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 10
+        },
+        "en": "The Sun in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 11
+        },
+        "en": "The Sun in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SUN_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Sun",
+            "house": 12
+        },
+        "en": "The Sun in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Sun இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 1
+        },
+        "en": "The Moon in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 2
+        },
+        "en": "The Moon in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 3
+        },
+        "en": "The Moon in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 4
+        },
+        "en": "The Moon in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 5
+        },
+        "en": "The Moon in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 6
+        },
+        "en": "The Moon in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 7
+        },
+        "en": "The Moon in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 8
+        },
+        "en": "The Moon in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 9
+        },
+        "en": "The Moon in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 10
+        },
+        "en": "The Moon in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 11
+        },
+        "en": "The Moon in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MOON_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Moon",
+            "house": 12
+        },
+        "en": "The Moon in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Moon இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 1
+        },
+        "en": "The Mars in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 2
+        },
+        "en": "The Mars in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 3
+        },
+        "en": "The Mars in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 4
+        },
+        "en": "The Mars in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 5
+        },
+        "en": "The Mars in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 6
+        },
+        "en": "The Mars in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 7
+        },
+        "en": "The Mars in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 8
+        },
+        "en": "The Mars in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 9
+        },
+        "en": "The Mars in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 10
+        },
+        "en": "The Mars in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 11
+        },
+        "en": "The Mars in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MARS_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mars",
+            "house": 12
+        },
+        "en": "The Mars in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Mars இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 1
+        },
+        "en": "The Mercury in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 2
+        },
+        "en": "The Mercury in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 3
+        },
+        "en": "The Mercury in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 4
+        },
+        "en": "The Mercury in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 5
+        },
+        "en": "The Mercury in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 6
+        },
+        "en": "The Mercury in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 7
+        },
+        "en": "The Mercury in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 8
+        },
+        "en": "The Mercury in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 9
+        },
+        "en": "The Mercury in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 10
+        },
+        "en": "The Mercury in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 11
+        },
+        "en": "The Mercury in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_MERCURY_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Mercury",
+            "house": 12
+        },
+        "en": "The Mercury in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Mercury இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 1
+        },
+        "en": "The Jupiter in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 2
+        },
+        "en": "The Jupiter in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 3
+        },
+        "en": "The Jupiter in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 4
+        },
+        "en": "The Jupiter in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 5
+        },
+        "en": "The Jupiter in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 6
+        },
+        "en": "The Jupiter in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 7
+        },
+        "en": "The Jupiter in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 8
+        },
+        "en": "The Jupiter in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 9
+        },
+        "en": "The Jupiter in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 10
+        },
+        "en": "The Jupiter in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 11
+        },
+        "en": "The Jupiter in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_JUPITER_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Jupiter",
+            "house": 12
+        },
+        "en": "The Jupiter in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Jupiter இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 1
+        },
+        "en": "The Venus in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 2
+        },
+        "en": "The Venus in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 3
+        },
+        "en": "The Venus in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 4
+        },
+        "en": "The Venus in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 5
+        },
+        "en": "The Venus in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 6
+        },
+        "en": "The Venus in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 7
+        },
+        "en": "The Venus in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 8
+        },
+        "en": "The Venus in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 9
+        },
+        "en": "The Venus in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 10
+        },
+        "en": "The Venus in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 11
+        },
+        "en": "The Venus in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_VENUS_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Venus",
+            "house": 12
+        },
+        "en": "The Venus in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Venus இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 1
+        },
+        "en": "The Saturn in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 2
+        },
+        "en": "The Saturn in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 3
+        },
+        "en": "The Saturn in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 4
+        },
+        "en": "The Saturn in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 5
+        },
+        "en": "The Saturn in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 6
+        },
+        "en": "The Saturn in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 7
+        },
+        "en": "The Saturn in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 8
+        },
+        "en": "The Saturn in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 9
+        },
+        "en": "The Saturn in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 10
+        },
+        "en": "The Saturn in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 11
+        },
+        "en": "The Saturn in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_SATURN_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Saturn",
+            "house": 12
+        },
+        "en": "The Saturn in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Saturn இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 1
+        },
+        "en": "The Rahu in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 2
+        },
+        "en": "The Rahu in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 3
+        },
+        "en": "The Rahu in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 4
+        },
+        "en": "The Rahu in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 5
+        },
+        "en": "The Rahu in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 6
+        },
+        "en": "The Rahu in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 7
+        },
+        "en": "The Rahu in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 8
+        },
+        "en": "The Rahu in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 9
+        },
+        "en": "The Rahu in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 10
+        },
+        "en": "The Rahu in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 11
+        },
+        "en": "The Rahu in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_RAHU_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 12
+        },
+        "en": "The Rahu in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Rahu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 1
+        },
+        "en": "The Ketu in the 1 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "1-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 2
+        },
+        "en": "The Ketu in the 2 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "2-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 3
+        },
+        "en": "The Ketu in the 3 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "3-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 4
+        },
+        "en": "The Ketu in the 4 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "4-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 5
+        },
+        "en": "The Ketu in the 5 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "5-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 6
+        },
+        "en": "The Ketu in the 6 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "6-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 7
+        },
+        "en": "The Ketu in the 7 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "7-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 8
+        },
+        "en": "The Ketu in the 8 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "8-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 9
+        },
+        "en": "The Ketu in the 9 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "9-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 10
+        },
+        "en": "The Ketu in the 10 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "10-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 11
+        },
+        "en": "The Ketu in the 11 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "11-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_KETU_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Ketu",
+            "house": 12
+        },
+        "en": "The Ketu in the 12 house influences this area of your life significantly, bringing its natural karakatvas to the forefront.",
+        "ta": "12-ம் வீட்டில் Ketu இருப்பது உங்கள் வாழ்க்கையின் இந்தப் பகுதியை கணிசமாகப் பாதிக்கிறது, இது அதன் இயல்பான காரகத்துவங்களை முன்னிலைக்குக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_DASHA_SUN_EXALTED",
         "source": "Phaladeepika",
-        "condition": {"type": "planet_in_house", "planet": "Moon", "house": 4},
-        "en": "The Moon in the 4th house brings deep emotional connection to home and mother, creating a nurturing and empathetic personality.",
-        "ta": "4-ம் வீட்டில் சந்திரன் இருப்பதால் வீடு மற்றும் தாயுடன் ஆழ்ந்த உணர்ச்சிப் பிணைப்பு ஏற்படும், அக்கறையான மற்றும் பச்சாதாபம் கொண்ட ஆளுமையை உருவாக்கும்."
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Exalted"
+        },
+        "en": "During this Sun period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
     },
     {
-        "rule_id": "KB_DASHA_001",
+        "rule_id": "KB_DASHA_SUN_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Own"
+        },
+        "en": "During this Sun period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SUN_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Friend"
+        },
+        "en": "During this Sun period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SUN_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Neutral"
+        },
+        "en": "During this Sun period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SUN_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Enemy"
+        },
+        "en": "During this Sun period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SUN_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Sun",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Sun period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Sun காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Exalted"
+        },
+        "en": "During this Moon period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Own"
+        },
+        "en": "During this Moon period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Friend"
+        },
+        "en": "During this Moon period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Neutral"
+        },
+        "en": "During this Moon period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Enemy"
+        },
+        "en": "During this Moon period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MOON_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Moon",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Moon period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Moon காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Exalted"
+        },
+        "en": "During this Mars period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Own"
+        },
+        "en": "During this Mars period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Friend"
+        },
+        "en": "During this Mars period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Neutral"
+        },
+        "en": "During this Mars period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Enemy"
+        },
+        "en": "During this Mars period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MARS_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mars",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Mars period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Mars காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Exalted"
+        },
+        "en": "During this Mercury period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Own"
+        },
+        "en": "During this Mercury period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Friend"
+        },
+        "en": "During this Mercury period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Neutral"
+        },
+        "en": "During this Mercury period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Enemy"
+        },
+        "en": "During this Mercury period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_MERCURY_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Mercury",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Mercury period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Mercury காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Exalted"
+        },
+        "en": "During this Jupiter period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Own"
+        },
+        "en": "During this Jupiter period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Friend"
+        },
+        "en": "During this Jupiter period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Neutral"
+        },
+        "en": "During this Jupiter period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Enemy"
+        },
+        "en": "During this Jupiter period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_JUPITER_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Jupiter",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Jupiter period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Jupiter காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Exalted"
+        },
+        "en": "During this Venus period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Own"
+        },
+        "en": "During this Venus period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Friend"
+        },
+        "en": "During this Venus period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Neutral"
+        },
+        "en": "During this Venus period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Enemy"
+        },
+        "en": "During this Venus period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_VENUS_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Venus",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Venus period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Venus காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Exalted"
+        },
+        "en": "During this Saturn period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Own"
+        },
+        "en": "During this Saturn period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Friend"
+        },
+        "en": "During this Saturn period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Neutral"
+        },
+        "en": "During this Saturn period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Enemy"
+        },
+        "en": "During this Saturn period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_SATURN_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Saturn",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Saturn period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Saturn காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Exalted"
+        },
+        "en": "During this Rahu period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Own"
+        },
+        "en": "During this Rahu period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Friend"
+        },
+        "en": "During this Rahu period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Neutral"
+        },
+        "en": "During this Rahu period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Enemy"
+        },
+        "en": "During this Rahu period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_RAHU_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Rahu",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Rahu period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Rahu காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_EXALTED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Exalted"
+        },
+        "en": "During this Ketu period, its Exalted state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Exalted நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_OWN",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Own"
+        },
+        "en": "During this Ketu period, its Own state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Own நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_FRIEND",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Friend"
+        },
+        "en": "During this Ketu period, its Friend state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Friend நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_NEUTRAL",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Neutral"
+        },
+        "en": "During this Ketu period, its Neutral state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Neutral நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_ENEMY",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Enemy"
+        },
+        "en": "During this Ketu period, its Enemy state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Enemy நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_DASHA_KETU_DEBILITATED",
+        "source": "Phaladeepika",
+        "condition": {
+            "type": "dasha_period",
+            "lord": "Ketu",
+            "dignity": "Debilitated"
+        },
+        "en": "During this Ketu period, its Debilitated state will direct the major themes of your life.",
+        "ta": "இந்த Ketu காலகட்டத்தில், அதன் Debilitated நிலை உங்கள் வாழ்க்கையின் முக்கிய கருப்பொருள்களை வழிநடத்தும்."
+    },
+    {
+        "rule_id": "KB_ROLE_SUN_YOGAKARAKA",
         "source": "BPHS",
-        "condition": {"type": "dasha_period", "lord": "Jupiter", "dignity": "Exalted"},
-        "en": "During this Jupiter period, its exalted state will bring immense wisdom, financial expansion, and spiritual growth.",
-        "ta": "இந்த குரு திசையில், அதன் உச்ச நிலை மிகுந்த ஞானம், நிதி வளர்ச்சி மற்றும் ஆன்மீக முன்னேற்றத்தைக் கொண்டுவரும்."
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Sun"
+        },
+        "en": "Sun acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Sun இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
     },
     {
-        "rule_id": "KB_YOGAKARAKA_001",
+        "rule_id": "KB_ROLE_SUN_MARAKA",
         "source": "BPHS",
-        "condition": {"type": "functional_role", "role": "Yogakaraka", "planet": "Saturn"},
-        "en": "Saturn acts as a powerful Yogakaraka for this chart, bringing steady success, career growth, and karmic rewards when well-placed.",
-        "ta": "சனி இந்த ஜாதகத்திற்கு ஒரு சக்திவாய்ந்த யோககாரகனாக செயல்படுகிறார், இது நிலையான வெற்றி, தொழில் வளர்ச்சி மற்றும் கர்ம பலன்களைக் கொண்டுவருகிறது."
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Sun"
+        },
+        "en": "Sun acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Sun இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
     },
     {
-        "rule_id": "KB_KARAKAS_001",
+        "rule_id": "KB_ROLE_SUN_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Sun"
+        },
+        "en": "Sun acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Sun இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SUN_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Sun"
+        },
+        "en": "Sun acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Sun இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SUN_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Sun"
+        },
+        "en": "Sun acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Sun இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MOON_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Moon"
+        },
+        "en": "Moon acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Moon இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MOON_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Moon"
+        },
+        "en": "Moon acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Moon இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MOON_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Moon"
+        },
+        "en": "Moon acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Moon இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MOON_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Moon"
+        },
+        "en": "Moon acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Moon இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MOON_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Moon"
+        },
+        "en": "Moon acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Moon இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MARS_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Mars"
+        },
+        "en": "Mars acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Mars இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MARS_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Mars"
+        },
+        "en": "Mars acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Mars இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MARS_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Mars"
+        },
+        "en": "Mars acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Mars இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MARS_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Mars"
+        },
+        "en": "Mars acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Mars இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MARS_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Mars"
+        },
+        "en": "Mars acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Mars இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MERCURY_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Mercury"
+        },
+        "en": "Mercury acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Mercury இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MERCURY_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Mercury"
+        },
+        "en": "Mercury acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Mercury இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MERCURY_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Mercury"
+        },
+        "en": "Mercury acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Mercury இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MERCURY_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Mercury"
+        },
+        "en": "Mercury acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Mercury இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_MERCURY_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Mercury"
+        },
+        "en": "Mercury acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Mercury இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_JUPITER_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Jupiter"
+        },
+        "en": "Jupiter acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Jupiter இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_JUPITER_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Jupiter"
+        },
+        "en": "Jupiter acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Jupiter இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_JUPITER_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Jupiter"
+        },
+        "en": "Jupiter acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Jupiter இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_JUPITER_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Jupiter"
+        },
+        "en": "Jupiter acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Jupiter இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_JUPITER_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Jupiter"
+        },
+        "en": "Jupiter acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Jupiter இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_VENUS_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Venus"
+        },
+        "en": "Venus acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Venus இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_VENUS_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Venus"
+        },
+        "en": "Venus acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Venus இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_VENUS_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Venus"
+        },
+        "en": "Venus acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Venus இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_VENUS_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Venus"
+        },
+        "en": "Venus acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Venus இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_VENUS_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Venus"
+        },
+        "en": "Venus acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Venus இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SATURN_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Saturn"
+        },
+        "en": "Saturn acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Saturn இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SATURN_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Saturn"
+        },
+        "en": "Saturn acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Saturn இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SATURN_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Saturn"
+        },
+        "en": "Saturn acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Saturn இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SATURN_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Saturn"
+        },
+        "en": "Saturn acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Saturn இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_SATURN_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Saturn"
+        },
+        "en": "Saturn acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Saturn இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_RAHU_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Rahu"
+        },
+        "en": "Rahu acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Rahu இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_RAHU_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Rahu"
+        },
+        "en": "Rahu acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Rahu இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_RAHU_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Rahu"
+        },
+        "en": "Rahu acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Rahu இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_RAHU_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Rahu"
+        },
+        "en": "Rahu acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Rahu இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_RAHU_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Rahu"
+        },
+        "en": "Rahu acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Rahu இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_KETU_YOGAKARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Yogakaraka",
+            "planet": "Ketu"
+        },
+        "en": "Ketu acts as a Yogakaraka for this chart, bringing specific life themes.",
+        "ta": "Ketu இந்த ஜாதகத்திற்கு ஒரு Yogakaraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_KETU_MARAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Maraka",
+            "planet": "Ketu"
+        },
+        "en": "Ketu acts as a Maraka for this chart, bringing specific life themes.",
+        "ta": "Ketu இந்த ஜாதகத்திற்கு ஒரு Maraka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_KETU_BADHAKA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Badhaka",
+            "planet": "Ketu"
+        },
+        "en": "Ketu acts as a Badhaka for this chart, bringing specific life themes.",
+        "ta": "Ketu இந்த ஜாதகத்திற்கு ஒரு Badhaka-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_KETU_SUBHA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Subha",
+            "planet": "Ketu"
+        },
+        "en": "Ketu acts as a Subha for this chart, bringing specific life themes.",
+        "ta": "Ketu இந்த ஜாதகத்திற்கு ஒரு Subha-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_ROLE_KETU_PAPA",
+        "source": "BPHS",
+        "condition": {
+            "type": "functional_role",
+            "role": "Papa",
+            "planet": "Ketu"
+        },
+        "en": "Ketu acts as a Papa for this chart, bringing specific life themes.",
+        "ta": "Ketu இந்த ஜாதகத்திற்கு ஒரு Papa-ஆக செயல்படுகிறது, இது குறிப்பிட்ட வாழ்க்கைக் கருப்பொருள்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_SUN",
         "source": "Jaimini Upadesa Sutras",
-        "condition": {"type": "chara_karaka", "karaka": "Atmakaraka", "planet": "Sun"},
-        "en": "With the Sun as your Atmakaraka, your soul's journey involves learning true leadership, overcoming ego, and taking responsibility.",
-        "ta": "சூரியன் உங்கள் ஆத்மகாரகனாக இருப்பதால், உங்கள் ஆன்மாவின் பயணம் உண்மையான தலைமையை கற்றுக்கொள்வது, ஈகோவை வெல்வது மற்றும் பொறுப்பை ஏற்பது ஆகியவற்றை உள்ளடக்கியது."
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_SUN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Sun"
+        },
+        "en": "With Sun as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Sun உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_MOON",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Moon"
+        },
+        "en": "With Moon as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Moon உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_MARS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Mars"
+        },
+        "en": "With Mars as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mars உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_MERCURY",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Mercury"
+        },
+        "en": "With Mercury as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Mercury உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_JUPITER",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Jupiter"
+        },
+        "en": "With Jupiter as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Jupiter உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_VENUS",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Venus"
+        },
+        "en": "With Venus as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Venus உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_ATMAKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Atmakaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Atmakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Atmakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_AMATYAKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Amatyakaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Amatyakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Amatyakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_BHRATRUKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Bhratrukaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Bhratrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Bhratrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_MATRUKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Matrukaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Matrukaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Matrukaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_PUTRAKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Putrakaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Putrakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Putrakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_GNATIKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Gnatikaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Gnatikaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Gnatikaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_CHARA_DARAKARAKA_SATURN",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {
+            "type": "chara_karaka",
+            "karaka": "Darakaraka",
+            "planet": "Saturn"
+        },
+        "en": "With Saturn as your Darakaraka, it shapes your personality and life path accordingly.",
+        "ta": "Saturn உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
     }
 ]

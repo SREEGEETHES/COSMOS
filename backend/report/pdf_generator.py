@@ -13,25 +13,41 @@ def generate_pdf_playwright(html_content: str, output_path: str):
 
 def generate_pdf_reportlab(text_content: str, output_path: str):
     """Fallback using ReportLab"""
-    from reportlab.pdfgen import canvas
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
     from reportlab.lib.pagesizes import A4
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.pdfbase import pdfmetrics
+    from reportlab.lib.enums import TA_LEFT
     
     # We must register the Tamil font for ReportLab
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     font_path = os.path.join(base_dir, "fonts", "NotoSansTamil", "NotoSansTamil-Regular.ttf")
+    has_font = False
     if os.path.exists(font_path):
         pdfmetrics.registerFont(TTFont('NotoSansTamil', font_path))
+        has_font = True
     
-    c = canvas.Canvas(output_path, pagesize=A4)
-    if os.path.exists(font_path):
-        c.setFont("NotoSansTamil", 12)
-    else:
-        c.setFont("Helvetica", 12)
-        
-    c.drawString(100, 750, text_content)
-    c.save()
+    doc = SimpleDocTemplate(output_path, pagesize=A4)
+    styles = getSampleStyleSheet()
+    
+    custom_style = ParagraphStyle(
+        'Custom',
+        parent=styles['Normal'],
+        fontName='NotoSansTamil' if has_font else 'Helvetica',
+        fontSize=12,
+        leading=16,
+        alignment=TA_LEFT,
+        wordWrap='CJK'
+    )
+    
+    story = []
+    for line in text_content.split('\n'):
+        if line.strip():
+            story.append(Paragraph(line, custom_style))
+            story.append(Spacer(1, 10))
+            
+    doc.build(story)
 
 def generate_pdf(html_content: str, text_content: str, output_path: str):
     try:
