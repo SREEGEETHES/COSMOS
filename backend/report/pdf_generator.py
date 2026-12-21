@@ -1,6 +1,10 @@
 import os
 from playwright.sync_api import sync_playwright
 
+# Inject local lib path for Chromium OS dependencies (like libnspr4.so)
+local_lib = os.path.expanduser("~/.local/lib")
+os.environ["LD_LIBRARY_PATH"] = f"{local_lib}:" + os.environ.get("LD_LIBRARY_PATH", "")
+
 def generate_pdf_playwright(html_content: str, output_path: str):
     """Generates PDF using Playwright Chromium"""
     with sync_playwright() as p:

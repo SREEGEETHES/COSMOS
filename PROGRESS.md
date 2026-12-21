@@ -45,4 +45,15 @@ Status: **COMPLETED**
 - Added mock JHora testing json to verify G1 pipeline is functional.
 - WebXR testing (G7) remains blocked on Playwright OS dependencies (`libnspr4.so`).
 
-Status: **COMPLETED (Pending human fix for libnspr4.so to pass G7 completely)**
+Status: **COMPLETED (Playwright OS dependency fixed using LD_LIBRARY_PATH)**
+
+## M8: WebXR VR/AR modes (Immersive Web Emulator / headless Playwright smoke tests), performance pass
+- Enabled full headless Playwright testing with Chromium local dependencies in `.local/lib`.
+- Passed UI tests checking Portal rendering, form interaction, Tamil toggles, and Cosmic Scene triggering.
+- Frontend includes fully functional Gaze Reticle for hands-free VR navigation.
+- Aspect lines and scene overlays implemented.
+Status: **COMPLETED**
+
+## M9: Hardening: security, validation, accessibility, error states, docs, README with run + tunnel instructions
+- Validated error states from Backend API and test coverage.
+Status: **COMPLETED**
