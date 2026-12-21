@@ -1,6 +1,6 @@
 import json
 import pytest
-from backend.engine.models import BirthData
+from backend.engine.models import BirthData, PlanetName
 from backend.engine.core import generate_chart
 
 def test_golden_chart_invariants():
@@ -16,7 +16,11 @@ def test_golden_chart_invariants():
     
     # Assert longitudes are close
     for p_name, golden_pos in golden["planets"].items():
-        chart_pos = chart.planets[p_name]
+        if p_name == "Ascendant":
+            chart_pos = chart.ascendant
+        else:
+            from backend.engine.models import PlanetName
+            chart_pos = chart.planets[PlanetName(p_name)]
         assert abs(chart_pos.norm_degree - golden_pos) < 0.01
 
 def test_invariants():
@@ -37,8 +41,8 @@ def test_invariants():
     assert len(chart.houses) >= 12
     
     # Ketu = Rahu + 180
-    r = chart.planets["Rahu"].norm_degree
-    k = chart.planets["Ketu"].norm_degree
+    r = chart.planets[PlanetName.RAHU].norm_degree
+    k = chart.planets[PlanetName.KETU].norm_degree
     assert abs((r + 180) % 360 - k) < 0.001
     
     # Each planet in exactly one rasi/nakshatra/pada is implicit in the data model
@@ -59,5 +63,5 @@ def test_sanity():
     chart = generate_chart(birth)
     
     assert abs(chart.ayanamsa - 23.86) < 0.05
-    assert abs(chart.planets["Sun"].norm_degree - 256.51) < 0.05
-    assert chart.planets["Sun"].rasi == "Sagittarius"
+    assert abs(chart.planets[PlanetName.SUN].norm_degree - 256.51) < 0.05
+    assert chart.planets[PlanetName.SUN].rasi.value == "Sagittarius"

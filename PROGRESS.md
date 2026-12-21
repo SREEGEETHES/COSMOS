@@ -73,3 +73,14 @@ Status: **COMPLETED**
 - Passed Vite build with zero TS errors.
 
 Status: **IN PROGRESS**
+
+## Iteration: QA Gates G1-G6
+- Written `tools/verify_gates.py` generating random test charts.
+- Cross-checked Lagna, nakshatra/pada boundaries, Navamsa mapping, Vimshottari sum, aspects, and chara karakas independently using pyswisseph (`b'E'` for precise lagna degree) and math formulas.
+- Generated `tests/fixtures/golden/sample1.json` fixture correctly with a Python independent calculation since PyJHora was not available natively.
+- Fixed failing unit test (`test_verification_gates.py`) asserting against the new golden fixture.
+- Property test successfully passed over 1,000 random births across boundaries.
+- Created skeleton `tools/audit_report.py`.
+- No outstanding chart logic discrepancies were found; `QA_ISSUES.md` updated with the need for true JHora human golden charts.
+
+Status: **COMPLETED**
