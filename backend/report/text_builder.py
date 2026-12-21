@@ -28,8 +28,15 @@ def build_text_report(chart: ChartData, lang: str = "en") -> str:
         if isinstance(p, PlanetName): return P_NAME.get(p, p.value)
         if isinstance(p, str):
             if p.startswith("PlanetName."): p = p.replace("PlanetName.", "")
-            try: p_enum = PlanetName(p); return P_NAME.get(p_enum, p)
-            except ValueError: return p
+            try:
+                # Handle cases where p is already just the name like "Sun"
+                p_enum = PlanetName(p)
+                return P_NAME.get(p_enum, p)
+            except ValueError:
+                # Try from name attribute if it was PlanetName.SUN.name
+                for pn in PlanetName:
+                    if pn.name == p: return P_NAME.get(pn, p)
+                return p
         return str(p)
 
     lines = []
@@ -53,8 +60,21 @@ def build_text_report(chart: ChartData, lang: str = "en") -> str:
     lines.append("")
     
     lines.append("4. Planet Positions")
+    
+    def calc_dignity(planet_pos):
+        if planet_pos.name in [PlanetName.RAHU, PlanetName.KETU]: return "Neutral"
+        lord_name = RASI_LORDS[planet_pos.rasi]
+        if planet_pos.name == lord_name:
+            return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, "Neutral")
+        lord_pos = chart.planets[lord_name]
+        nat = NAISARGIKA_MAITRI[planet_pos.name][lord_name]
+        tat = get_tatkalika_maitri(planet_pos.rasi_num, lord_pos.rasi_num)
+        pan = get_panchadha_maitri(nat, tat)
+        return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, pan)
+
     for p_name, p_data in chart.planets.items():
-        lines.append(f"{pl(p_name)}: {p_data.norm_degree:.2f}°, Rasi: {p_data.rasi.value}, Nakshatra: {pl(p_data.nakshatra.nakshatra_name)}, Pada: {p_data.nakshatra.pada}")
+        dig = calc_dignity(p_data)
+        lines.append(f"{pl(p_name)}: {p_data.norm_degree:.2f}°, Rasi: {p_data.rasi.value}, Nakshatra: {pl(p_data.nakshatra.nakshatra_name)}, Pada: {p_data.nakshatra.pada}, Dignity: {dig}")
         lines.append(f"  The placement of {pl(p_name)} reveals specific psychological traits.")
         lines.append("")
         
@@ -63,15 +83,6 @@ def build_text_report(chart: ChartData, lang: str = "en") -> str:
     dashas = calculate_vimshottari(moon_nak.lord, moon_nak.degree_in_nakshatra, chart.julian_day_ut)
     roles = get_functional_roles(chart.ascendant.rasi_num)
     
-    def calc_dignity(planet_pos):
-        if planet_pos.name in [PlanetName.RAHU, PlanetName.KETU]: return "Neutral"
-        lord = RASI_LORDS[planet_pos.rasi]
-        lord_pos = chart.planets[lord]
-        nat = NAISARGIKA_MAITRI[planet_pos.name][lord]
-        tat = get_tatkalika_maitri(planet_pos.rasi_num, lord_pos.rasi_num)
-        pan = get_panchadha_maitri(nat, tat)
-        return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, pan)
-
     for md in dashas:
         lines.append(f"Mahadasha: {pl(md.lord)} ({md.start_date} to {md.end_date})")
         if not hasattr(md, 'sub_periods') or not md.sub_periods: continue
@@ -97,6 +108,7 @@ def build_text_report(chart: ChartData, lang: str = "en") -> str:
     }
     
     for title, prefix in sections.items():
+        lines.append("")
         lines.append(title)
         lines.append("-" * len(title))
         for item in narratives:

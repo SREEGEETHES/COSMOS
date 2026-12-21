@@ -91,7 +91,7 @@ Status: **COMPLETED**
 Status: **COMPLETED**
 
 
-## Principal QA Auditor (Iteration 2)
+## Auditor Iteration 2
 - Rasterized reports using `fitz` (due to `pdftoppm` absence).
 - Verified 11 sections order: English is correct, Tamil is broken by font rendering in Section 2.
 - Verified absence of 'PlanetName.' strings.
@@ -103,3 +103,10 @@ Status: **COMPLETED**
     - **Crashes:** `calc_dignity` crashes for planets in own sign.
     - **Tests:** Core unit tests failing.
 - **DONE.flag NOT created.**
+
+## Auditor Iteration 3
+- Re-verified Section 10 gates G1-G6 and R1-R12 report audit rules.
+- Identified critical failures in accuracy (G2), property tests (G5), audit tool logic (G6/R11), template repetition (R10), Tamil localization (R12), divisional chart accuracy (R4), and Prasna logic (R5).
+- Confirmed that the Tamil report is mostly English due to rule ID mismatches and missing KB entries.
+- Documented all discrepancies in `QA_ISSUES.md`.
+Status: **FAILED (Blockers remain)**

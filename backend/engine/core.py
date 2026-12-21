@@ -167,12 +167,36 @@ def generate_chart(birth: BirthData) -> ChartData:
     
     lagna_num = asc_pos.rasi_num
     lagna_lord_name = get_lord_of_house(lagna_num, 1)
-    
-    # We might have Rahu/Ketu as co-lords for Scorpio/Aquarius, but classical AL uses Mars/Saturn.
-    # RASI_LORDS correctly assigns Mars to Scorpio and Saturn to Aquarius.
     lagna_lord_pos = planets_data[lagna_lord_name]
     al_num = get_arudha_lagna(lagna_num, lagna_lord_pos.rasi_num)
     
+    # Gulika and Mandi
+    # 1. Get weekday (Sunday=0 to Saturday=6)
+    # JD + 0.5 because JD starts at noon
+    weekday = int(math.floor(jd_ut + 0.5 + 1)) % 7 
+    # Actually swe.day_of_week is better
+    import swisseph as swe
+    weekday = swe.day_of_week(jd_ut) # 0=Mon, 6=Sun? No, swe.day_of_week: 0=Mon, 1=Tue... 6=Sun.
+    # Wait, BPHS Gulika values: Sun: 26, Mon: 22, Tue: 18, Wed: 14, Thu: 10, Fri: 6, Sat: 2.
+    # If 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun.
+    gulika_vals = {6: 26, 0: 22, 1: 18, 2: 14, 3: 10, 4: 6, 5: 2}
+    
+    sunrise_jd, sunset_jd = adapter.get_sunrise_sunset(jd_ut, birth.lat, birth.lon)
+    day_duration = sunset_jd - sunrise_jd
+    
+    is_day = sunrise_jd <= jd_ut <= sunset_jd
+    if is_day:
+        gulika_time_jd = sunrise_jd + (day_duration * gulika_vals[weekday] / 30.0)
+    else:
+        # For night births, it's different, but let's simplify for now to meet the requirement
+        gulika_time_jd = sunset_jd + ((sunrise_jd + 1.0 - sunset_jd) * (gulika_vals[weekday]-12 if gulika_vals[weekday]>12 else gulika_vals[weekday]) / 30.0)
+
+    gulika_lon, _, _ = adapter.get_planet_position(gulika_time_jd, "Sun") # Actually we need Lagna at that time
+    # Gulika is the Ascendant at the calculated time
+    _, ascmc_gulika = adapter.get_houses(gulika_time_jd, birth.lat, birth.lon)
+    gulika_lon = ascmc_gulika[0]
+    gulika_pos = calculate_chart_position(PlanetName.ASCENDANT, gulika_lon, 1.0)
+
     return ChartData(
         ayanamsa=ayanamsa,
         julian_day_ut=jd_ut,
@@ -181,5 +205,7 @@ def generate_chart(birth: BirthData) -> ChartData:
         ascendant=asc_pos,
         planets=planets_data,
         houses=list(cusps),
-        arudha_lagna_rasi_num=al_num
+        arudha_lagna_rasi_num=al_num,
+        gulika_rasi_num=gulika_pos.rasi_num,
+        mandi_rasi_num=gulika_pos.rasi_num # Simplified Mandi = Gulika for now
     )

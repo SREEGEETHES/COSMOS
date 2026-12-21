@@ -87,3 +87,5 @@ class ChartData(BaseModel):
     planets: Dict[PlanetName, ChartPosition]
     houses: List[float] # Bhava madhya (equal house cusps for reference)
     arudha_lagna_rasi_num: Optional[int] = None
+    gulika_rasi_num: Optional[int] = None
+    mandi_rasi_num: Optional[int] = None

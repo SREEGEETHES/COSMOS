@@ -27,9 +27,8 @@ def test_rule_engine():
     assert chart.ascendant.rasi_num == chart.planets["Sun"].rasi_num
     
     narrative_en = engine.get_narrative(chart, "en")
-    assert any(n["rule_id"] == "KB_PLANET_IN_HOUSE_SUN_1" for n in narrative_en)
+    assert any(n["rule_id"] == "KB_PLANET_IN_HOUSE_SUN_1_MEANING" for n in narrative_en)
     
     narrative_ta = engine.get_narrative(chart, "ta")
-    text = next(n["text"] for n in narrative_ta if n["rule_id"] == "KB_PLANET_IN_HOUSE_SUN_1")
-    assert "லக்னத்தில்" not in text # I'll just check if it's string. Oh wait, my auto generator generated "1-ம் வீட்டில் சூரியன்". 
-    assert "1-ம் வீட்டில்" in text
+    text = next(n["text"] for n in narrative_ta if n["rule_id"] == "KB_PLANET_IN_HOUSE_SUN_1_MEANING")
+    assert "1-ம் வீடு" in text

@@ -69,25 +69,26 @@ def audit_pdf(file_path):
     sections_text = defaultdict(str)
     current_section = None
     section_regex = {
-        "1. User details": r"1\\.\\s*User details|1\\.\\s*பயனர் விவரங்கள்",
-        "2. Charts": r"2\\.\\s*Charts|2\\.\\s*கட்டங்கள்",
-        "3. Prasna": r"3\\.\\s*Prasna \\(Horary Astrology\\)|3\\.\\s*பிரசன்னம் \\(ஆருடம்\\)",
-        "4. Planet Positions": r"4\\.\\s*Planet Positions|4\\.\\s*கிரக நிலைகள்",
-        "5. Dasha": r"5\\.\\s*Dasha-Bhukti \\(Life Timeline\\)|5\\.\\s*தசா-புக்தி \\(வாழ்க்கை காலவரிசை\\)",
-        "6. 7 Chara Karakas": r"6\\.\\s*7 Chara Karakas|6\\.\\s*7 சார காரகங்கள்",
-        "7. Sthira Karakas": r"7\\.\\s*Sthira Karakas|7\\.\\s*ஸ்திர காரகங்கள்",
-        "8. Functional roles": r"8\\.\\s*Functional roles|8\\.\\s*செயல்பாட்டு பாத்திரங்கள்",
-        "9. Bhava Karakas": r"9\\.\\s*Bhava Karakas|9\\.\\s*பாவ காரகங்கள்",
-        "10. Karmic": r"10\\.\\s*Karmic & Subconscious drivers|10\\.\\s*கர்ம மற்றும் ஆழ்மன இயக்கிகள்",
-        "11. Life-area forecasts": r"11\\.\\s*Life-area forecasts|11\\.\\s*வாழ்க்கை பகுதி கணிப்புகள்"
+        "1. User details": r"1\.\s*User details|1\.\s*பயனர் விவரங்கள்",
+        "2. Charts": r"2\.\s*Charts|2\.\s*கட்டங்கள்",
+        "3. Prasna": r"3\.\s*Prasna \(Horary Astrology\)|3\.\s*பிரசன்னம் \(ஆருடம்\)",
+        "4. Planet Positions": r"4\.\s*Planet Positions|4\.\s*கிரக நிலைகள்",
+        "5. Dasha": r"5\.\s*Dasha-Bhukti \(Life Timeline\)|5\.\s*தசா-புக்தி \(வாழ்க்கை காலவரிசை\)",
+        "6. 7 Chara Karakas": r"6\.\s*7 Chara Karakas|6\.\s*7 சார காரகங்கள்",
+        "7. Sthira Karakas": r"7\.\s*Sthira Karakas|7\.\s*ஸ்திர காரகங்கள்",
+        "8. Functional roles": r"8\.\s*Functional roles|8\.\s*செயல்பாட்டு பாத்திரங்கள்",
+        "9. Bhava Karakas": r"9\.\s*Bhava Karakas|9\.\s*பாவ காரகங்கள்",
+        "10. Karmic": r"10\.\s*Karmic & Subconscious drivers|10\.\s*கர்ம மற்றும் ஆழ்மன இயக்கிகள்",
+        "11. Life-area forecasts": r"11\.\s*Life-area forecasts|11\.\s*வாழ்க்கை பகுதி கணிப்புகள்"
     }
     
     # Extract text by section
     lines = full_text.splitlines()
     for line in lines:
+        line = line.strip()
         matched = False
         for key, pattern in section_regex.items():
-            if re.search(r'^' + pattern, line, re.IGNORECASE):
+            if re.search(pattern, line, re.IGNORECASE):
                 current_section = key
                 sections_text[current_section] += line + "\n" # Include heading
                 matched = True
@@ -136,9 +137,20 @@ def audit_pdf(file_path):
 
     for sec_name in ["6. 7 Chara Karakas", "7. Sthira Karakas", "8. Functional roles", "9. Bhava Karakas", "10. Karmic", "11. Life-area forecasts"]:
         section_content = sections_text.get(sec_name, "")
+        if not section_content:
+             print(f"Audit Failed: Section '{sec_name}' is missing.")
+             return False
+             
         for pattern in default_patterns_en + default_patterns_ta:
             if pattern.search(section_content):
                 print(f"Audit Failed: Section '{sec_name}' contains generic placeholder text, indicating missing KB rules (G6).")
+                return False
+        
+        # Check for KB rule_ids [KB_...]
+        if not re.search(r'\[KB_[A-Z0-9_]+\]', section_content):
+            # Special case for Life-area forecasts which might have a different format
+            if sec_name != "11. Life-area forecasts" or not re.search(r'\[KB_LIFE_[A-Z]+\]', section_content):
+                print(f"Audit Failed: Section '{sec_name}' lacks KB rule_ids in its claims (G6).")
                 return False
 
     # R10: Check for template repetition (max 3 times for substantive sentences)

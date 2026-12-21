@@ -57,6 +57,16 @@ class EpheAdapter:
         # res = (lon, lat, dist, speed_lon, speed_lat, speed_dist)
         return (res[0], res[1], res[3])
 
+    def get_sunrise_sunset(self, jd_ut: float, lat: float, lon: float) -> Tuple[float, float]:
+        """Returns (sunrise_jd, sunset_jd) for the given day/location"""
+        # Search for sunrise
+        res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, swe.FLG_SWIEPH)
+        sunrise_jd = tret[0]
+        # Search for sunset
+        res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, swe.FLG_SWIEPH)
+        sunset_jd = tret[0]
+        return sunrise_jd, sunset_jd
+
     def get_houses(self, jd_ut: float, lat: float, lon: float) -> Tuple[Tuple[float, ...], Tuple[float, ...]]:
         """
         Returns (cusps, ascmc).

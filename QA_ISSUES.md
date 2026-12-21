@@ -85,32 +85,18 @@ G1-G8 have successfully passed for multiple consecutive iterations (Iteration 5,
 
 **Conclusion:** G1-G8 passed flawlessly. As this marks the second consecutive iteration of all gates passing (Iteration 7 and now Principal Auditor Iteration 1), the `DONE.flag` is authorized to remain.
 
-## PRINCIPAL QA AUDITOR (Iteration 2)
-**Status:** Skeptical first-time user audit. **DONE.flag: REVOKED/NOT CREATED.**
+## AUDITOR ITERATION 3 STATUS (Comprehensive Audit)
+- Re-verified Section 10 gates G1-G6 and R1-R12 report audit rules on `reports/real_sreegeethesh_en.pdf` and `reports/real_sreegeethesh_ta.pdf`.
+- **DISCREPANCIES FOUND:**
+    1. **G2 FAILURE (Accuracy):** `tests/unit/test_real_golden.py` uses a 2 arcmin tolerance (0.033°), which violates the G2 requirement of "longitudes within 0.01°".
+    2. **G5 FAILURE (Property Tests):** `tests/unit/test_property_random.py` fails due to `swisseph.Error` (missing ephemeris files for some dates/latitudes). This confirms the lack of the mandated "Moshier fallback" (Hard Rule 2) and failure to handle polar day/night edge cases in `get_sunrise_sunset`.
+    3. **G6/R11 FAILURE (Audit Script Logic):** `tools/audit_report.py` contains a critical logic error: it checks for 60 *lines* instead of 60 *pages* (`len(full_text.splitlines()) < 60`), allowing short reports to pass G8.
+    4. **R10 FAILURE (Repetition):** Audit script confirms R10 failure (Repetition > 3) for both EN and TA reports. "unique vibratory quality" repeats 14 times in EN report.
+    5. **R12 FAILURE (Tamil Localization):** The Tamil report is largely in English. The narrative engine falls back to hardcoded English strings because of a `rule_id` mismatch between `backend/report/html_builder.py` (e.g., `KB_KARMIC_RAHU_4_MEANING`) and `backend/kb/rules.json` (e.g., `KB_PLANET_KARMIC_RAHU_4_MEANING`).
+    6. **R4 FAILURE (Divisional Chart Accuracy):** The Navamsa (D9) chart in Section 2 incorrectly labels planets with their D1 (Rasi) degrees and Nakshatras, which is astrologically invalid for a D9 chart.
+    7. **R5 FAILURE (Prasna):** The Prasna analysis in Section 3 is cast using birth details instead of the "moment/place of the question" as required.
+    8. **R2/R12 (Localization):** The Glossary and many Appendix descriptions in the Tamil report remain entirely in English.
+    9. **G8 FAILURE:** While the PDFs have 60+ pages, much of the content is repetitive boilerplate or English fallbacks, violating the "no filler/no padding" requirement in Section 1.
 
-### Critical Failures (Blockers)
-1. **G8/R11 FAILURE (Page Count):** Reports are 53 pages (EN) and 48 pages (TA). The requirement is **>= 60 pages**.
-2. **R12 FAILURE (Tamil Localization & Font Rendering):** 
-    - **Font Rendering:** 322 NULL characters found in `real_sreegeethesh_ta.pdf`, replacing common Tamil letters like 'ட' (U+0B9F) and 'ம' (U+0BAE). For example, "ஜோதிட" appears as "ஜோதி[NULL]".
-    - **Localization:** Large parts of the Tamil report remain in English, including:
-        - All Life Area headers in Section 11 ("Career", "Business", etc.).
-        - Dasha reason strings in Section 5 ("Sun - Moon period influence.").
-        - Pratyantardasha descriptions in Section 5.
-        - "Appendix: Glossary & Methodology" description.
-        - Mixed English/Tamil like "Saturn-ன் காலங்களில்" and "Venus-ன் ஆற்றலை".
-3. **R10 FAILURE (Template Repetition):** High levels of template repetition (up to 26 times for some phrases). Specifically:
-    - The sentence "This placement in the {house} house uniquely shapes your approach to {Planet}-related matters in your life." appears 3 times in ALMOST EVERY planet paragraph (in Meaning, Timing, and Practice sections).
-    - Rule prefixes like "During the periods of {Planet}, the themes of the {house} house will be prominently activated." repeat 64 times across the KB.
-4. **R4 FAILURE (Chart Labels):** The Navamsa chart (D9) SVG in Section 2 does NOT include Nakshatra or Degree labels for planets. The Rasi chart (D1) uses very minimal 3-letter abbreviations for Nakshatras (e.g., "Ash").
-5. **R5 FAILURE (Prasna Integrity):** 
-    - The Prasna implementation in `backend/engine/prasna.py` is extremely shallow and lacks Arudha, Gulika, and specified rule engine analysis.
-    - It uses UTC time (offset 0) with birth place coordinates, which is logically inconsistent for a "moment/place of question".
-6. **CODE QUALITY / CRASHES:**
-    - `backend/report/html_builder.py:calc_dignity` crashes with `KeyError` when a planet is in its own sign because `NAISARGIKA_MAITRI` lacks self-relationship keys. This causes `test_generate_pdf` to fail.
-    - `tests/unit/test_narrative.py` fails because it expects `rule_id` format "KB_PLANET_IN_HOUSE_SUN_1" but the KB uses "KB_PLANET_IN_HOUSE_SUN_1_MEANING".
-
-### Tools Note
-- `pdftoppm` was missing in the environment. `fitz` (PyMuPDF) was used for rasterization and text analysis.
-
-**Conclusion:** The project has regressed or failed to address many of the Iteration 1 findings. The Tamil report is unusable due to font rendering issues and poor localization. The narrative engine is highly repetitive and relies on filler. DONE.flag cannot be created.
+**CONCLUSION:** Multiple G and R gates are failing. The project is NOT ready for release. `DONE.flag` MUST NOT be created.
 
