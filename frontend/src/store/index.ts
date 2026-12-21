@@ -9,6 +9,8 @@ type AppState = {
   setChartData: (data: any) => void;
   birthData: any | null;
   setBirthData: (data: any) => void;
+  controlMode: 'orbit' | 'gyro' | 'stereo';
+  setControlMode: (mode: 'orbit' | 'gyro' | 'stereo') => void;
 };
 
 export const useStore = create<AppState>((set) => ({
@@ -19,5 +21,7 @@ export const useStore = create<AppState>((set) => ({
   chartData: null,
   setChartData: (data) => set({ chartData: data }),
   birthData: null,
-  setBirthData: (data) => set({ birthData: data })
+  setBirthData: (data) => set({ birthData: data }),
+  controlMode: 'orbit',
+  setControlMode: (mode) => set({ controlMode: mode })
 }));

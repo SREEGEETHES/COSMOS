@@ -1,5 +1,3 @@
-import { useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
 import { OrbitControls, DeviceOrientationControls, Stars, Text, Line } from '@react-three/drei';
 import { useStore } from '../store';
 import * as THREE from 'three';

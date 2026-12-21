@@ -74,13 +74,13 @@ Status: **COMPLETED**
 
 Status: **IN PROGRESS**
 
-## Iteration: QA Gates G1-G6 (Deep Verification)
+## Iteration 1: QA Audit & Deep Verification
 - Conducted deep verification of mathematical boundaries for nakshatras, padas, and Navamsa index computation.
-- Discovered and fixed a critical floating-point precision bug (`//` vs `math.floor` / correct multipliers) in `backend/engine/core.py` which failed at exact boundary degrees (e.g. 40.0 degrees).
-- Appended the discrepancy to `QA_ISSUES.md` with detailed chart inputs and expected vs actual values.
-- Verified Lagna degrees, Aspect logic exact angles and orbs, Vimshottari fractional balance dates, Chara Karakas, and Functional Roles (Yogakaraka/Maraka) manual calculations.
-- Added tie-handling conventions for Chara Karakas to `docs/CONVENTIONS.md`.
-- Wrote and verified `tests/unit/test_dasha_sum.py` checking the sum of Pratyantardashas matching Antardasha lengths.
-- PyJHora installation failed natively on Python 3.14 (due to numpy source build), so heavily relied on `pyswisseph` independent mathematical proofs and formulas.
+- Fixed a critical floating-point precision bug (`//` vs `math.floor`) in `backend/engine/core.py` and `backend/engine/transit.py` which failed at exact boundary degrees.
+- Fixed TypeScript build errors in frontend (`ChartModal.tsx` unused variables, `CosmicScene.tsx` missing `controlMode` in store).
+- Added workaround note for frontend dependency conflict (`three` vs `postprocessing`).
+- Audited API endpoints: `/api/timing` uses a hardcoded stub, failing the ZERO MOCK DATA rule.
+- Audited PDF generation: Fails Section 7 and G8. The generated PDF lacks the 11 required sections. `libnspr4.so` missing prevents Chromium Playwright from rendering HTML, and ReportLab fallback only prints a single line of text.
+- Logged all findings as a prioritized list into `QA_ISSUES.md`.
 
-Status: **COMPLETED**
+Status: **COMPLETED (Audit)**

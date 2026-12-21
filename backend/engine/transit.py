@@ -12,7 +12,7 @@ def get_transit_positions(date_jd: float) -> dict:
         lon, _, _ = adapter.get_planet_position(date_jd, p.value)
         transits[p] = {
             "norm_degree": lon,
-            "rasi_num": int(lon // 30.0) + 1
+            "rasi_num": int(math.floor(lon / 30.0)) + 1
         }
     return transits
 

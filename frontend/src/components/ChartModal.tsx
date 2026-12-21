@@ -19,13 +19,13 @@ export default function ChartModal({ onClose }: { onClose: () => void }) {
       </div>
       
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        {style === 'south' ? <SouthIndianChart chartData={chartData} language={language} /> : <NorthIndianChart chartData={chartData} language={language} />}
+        {style === 'south' ? <SouthIndianChart chartData={chartData} /> : <NorthIndianChart chartData={chartData} />}
       </div>
     </div>
   );
 }
 
-function SouthIndianChart({ chartData, language }: { chartData: any, language: string }) {
+function SouthIndianChart({ chartData }: { chartData: any }) {
   // 4x4 grid representation
   // Indices mapped to Rasi 1 (Aries) to 12 (Pisces).
   // Grid layout (row, col) from 0 to 3
@@ -83,7 +83,7 @@ function SouthIndianChart({ chartData, language }: { chartData: any, language: s
   );
 }
 
-function NorthIndianChart({ chartData, language }: { chartData: any, language: string }) {
+function NorthIndianChart({ chartData }: { chartData: any }) {
   // Placeholder for North Indian chart
-  return <div style={{ color: 'white' }}>North Indian Chart (WIP)</div>;
+  return <div style={{ color: 'white' }}>North Indian Chart (WIP, Data: {chartData ? 'Loaded' : 'None'})</div>;
 }

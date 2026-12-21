@@ -57,8 +57,9 @@ def calculate_nakshatra(norm_degree: float) -> NakshatraData:
     )
 
 def calculate_chart_position(name: PlanetName, norm_degree: float, speed: float) -> ChartPosition:
-    rasi_idx = int(norm_degree // 30.0)
-    degree_in_rasi = norm_degree % 30.0
+    # Use math.floor to avoid floating point issues at exact boundaries
+    rasi_idx = int(math.floor(norm_degree / 30.0))
+    degree_in_rasi = norm_degree - (rasi_idx * 30.0)
     rasi = RASI_NAMES[rasi_idx]
     
     is_retrograde = speed < 0
