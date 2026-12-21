@@ -1,13 +1,33 @@
-# QA Issues - Iteration 2
+# QA Issues - Iteration 3
 
 ## NEEDS HUMAN
 - We need golden chart JSON files under `tests/fixtures/golden/*.json` containing JHora outputs (with coordinates, time, and planet longitudes) for cross-checking in `test_verification_gates.py`. (Fails G1)
-- **Environment Blocker**: Playwright headless browser fails to launch due to missing OS dependencies (`libnspr4.so`). Without this, we cannot automatically generate UI screenshots (stereo mode/Tamil toggle) or run WebXR smoke tests.
+- **Environment Blocker**: Playwright headless browser fails to launch due to missing OS dependencies (`libnspr4.so`). Without this, we cannot automatically generate UI screenshots (stereo mode/Tamil toggle) or run WebXR smoke tests. Furthermore, Playwright PDF generation completely fails.
 
 ## PRIORITIZED LIST
-(All Iteration 1 issues resolved.)
 
-## ITERATION 2 DISCREPANCIES LOG
-- **Nakshatra Pada Boundary Modulo Bug**: When a planet was placed at exactly a nakshatra boundary (e.g., 40.0 degrees, the start of Nakshatra 4), it resulted in Pada 5 instead of Pada 1. Expected: Pada 1, Actual: Pada 5. Cause: floating-point modulo (`40.0 % (360.0 / 27.0)`) yielded ~13.333333 due to division float errors, instead of 0.0. Fixed in `core.py` by calculating `degree_in_nak` using integer multiplication rather than `%`, and clamping `pada = min(4, pada)`.
-- **Navamsa Boundary Bleed**: For degrees infinitesimally close to a sign boundary (e.g., 29.99999999 degrees in Aries), the Navamsa calculation `part_in_rasi` yielded 9 instead of 8. Expected: Aries Navamsa 9 (Sagittarius). Actual: Aries Navamsa 10 (Capricorn). Cause: `(degree_in_rasi * 108.0 / 360.0) + 1e-9` resulted in `>= 9.0`, pushing the Navamsa out of bounds. Fixed by clamping `part_in_rasi = min(8, part_in_rasi)`.
-- **Golden File Verification (G1)**: JHora golden charts are missing. PyJHora is not installed. As a fallback, `tests/fixtures/golden/fallback_sample.json` was generated using PySwisseph directly to test the verification pipeline. Test passes using the fallback, but human verification against JHora is still required (noted in NEEDS HUMAN).
+### 1. API Endpoint Crashes (ZERO MOCK DATA / FAKE STUBS Violation)
+- `/api/timing` fails with a 400 error containing: `{"detail":"'ChartPosition' object has no attribute 'dignity'"}`. `ChartPosition` does not have `dignity` assigned to it in `core.py` nor in `models.py`. 
+- `/api/prasna` requires `question_house` in the request body but this was not documented, leading to an easy 422 error if omitted.
+
+### 2. PDF Report Missing Mandatory Sections and Content (Fails G8 & Section 7)
+- The generated PDF (using the ReportLab fallback) is only **2 pages long**. The requirement strictly states it must be **>= 60 pages**.
+- The `html_builder.py` produces an extremely short HTML. Sections 10 (Karmic & Subconscious drivers) and 11 (Life-area forecasts) are completely empty, containing only a single hardcoded sentence instead of the detailed, rule-based text required by the SPEC. 
+- Section 5 (Dasha-Bhukti) is also an empty stub instead of year-wise periods.
+
+### 3. Report Audit Tool is a Fake Stub (Fails G6)
+- The script `tools/audit_report.py` is a weak stub. It only checks if the section titles appear in the HTML and if the string `data-rule-id` appears *anywhere* in the document. It does NOT fail "if any sentence in sections 6-11 lacks a KB rule_id or mentions a planet/degree/house not in the chart" as strictly required by G6.
+
+### 4. Playwright Fallback is Broken (Fails G7 & G8)
+- As noted in NEEDS HUMAN, Playwright cannot launch. The fallback to ReportLab produces a generic font (meaning Tamil shaping may be incorrect or missing), does not support the same layout or tables, and results in a truncated PDF.
+- Because Playwright is missing, we cannot verify G7 (Frontend Playwright screenshots, Android VR stereo mode, Tamil toggle, zero console errors).
+
+## ITERATION 3 STATUS
+- G1: **FAIL** (Missing JHora golden charts)
+- G2: **UNKNOWN** (Blocked by G1)
+- G3-G5: Pass based on property tests, but require human review.
+- G6: **FAIL** (Audit script is a stub that doesn't actually check sentences)
+- G7: **FAIL** (Playwright missing; no screenshots generated; unable to run headless)
+- G8: **FAIL** (PDF is only 2 pages, not 60+; sections missing; Tamil rendering broken in fallback)
+
+**CONCLUSION:** Iteration 2 did NOT pass the gates. `DONE.flag` cannot be created.

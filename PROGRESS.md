@@ -97,3 +97,12 @@ Status: **COMPLETED (Audit & Fixes)**
 - Logged all fixed boundary math discrepancies with chart inputs, expected vs actual, and causes to `QA_ISSUES.md`.
 
 Status: **COMPLETED (Iteration 2 Fixes)**
+
+## Iteration 2: QA Audit & Deep Verification (Second Pass)
+- Attempted to verify G7 and G8 via headless Playwright, but it failed due to missing system dependency (`libnspr4.so`).
+- Tested all API endpoints. Discovered a crash in `/api/timing` due to missing `dignity` attribute on `ChartPosition`.
+- Generated the PDF report using the ReportLab fallback. Found the PDF is only 2 pages long, completely failing the 60+ pages requirement (G8). Sections 5, 10, and 11 are empty stubs.
+- Audited the `tools/audit_report.py` script. Found it is a weak stub that does not actually verify sentences against the Knowledge Base rules as required by G6.
+- Logged all findings and failures into `QA_ISSUES.md`. The pipeline fails G1, G6, G7, and G8.
+
+Status: **FAILED GATES (Issues Logged)**
