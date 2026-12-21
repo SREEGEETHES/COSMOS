@@ -85,24 +85,25 @@ export default function Portal() {
         {language === 'ta' ? 'ஜோதிட பிரபஞ்சம்' : 'Jyotish Cosmos'}
       </h1>
       <div style={{ marginBottom: '30px', display: 'flex', gap: '10px' }}>
-        <button onClick={() => setLanguage('ta')} style={{ background: language === 'ta' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' }}>தமிழ்</button>
-        <button onClick={() => setLanguage('en')} style={{ background: language === 'en' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' }}>English</button>
+        <button aria-label="Tamil Language" onClick={() => setLanguage('ta')} style={{ background: language === 'ta' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' }}>தமிழ்</button>
+        <button aria-label="English Language" onClick={() => setLanguage('en')} style={{ background: language === 'en' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', borderRadius: '5px', cursor: 'pointer' }}>English</button>
       </div>
       
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', width: '300px', background: 'rgba(255,255,255,0.1)', padding: '30px', borderRadius: '10px', backdropFilter: 'blur(10px)' }}>
-        <input placeholder={language === 'ta' ? "பெயர்" : "Name"} value={name} onChange={e => setName(e.target.value)} style={inputStyle} />
+        <input aria-label="Name" placeholder={language === 'ta' ? "பெயர்" : "Name"} value={name} onChange={e => setName(e.target.value)} style={inputStyle} />
         
-        <select value={gender} onChange={e => setGender(e.target.value)} style={inputStyle}>
+        <select aria-label="Gender" value={gender} onChange={e => setGender(e.target.value)} style={inputStyle}>
           <option value="male">{language === 'ta' ? "ஆண்" : "Male"}</option>
           <option value="female">{language === 'ta' ? "பெண்" : "Female"}</option>
           <option value="other">{language === 'ta' ? "மற்றவை" : "Other"}</option>
         </select>
         
-        <input type="date" value={date} onChange={e => setDate(e.target.value)} style={inputStyle} />
-        <input type="time" value={time} onChange={e => setTime(e.target.value)} style={inputStyle} />
+        <input type="date" aria-label="Birth Date" value={date} onChange={e => setDate(e.target.value)} style={inputStyle} />
+        <input type="time" aria-label="Birth Time" value={time} onChange={e => setTime(e.target.value)} style={inputStyle} />
         
         <div style={{ position: 'relative' }}>
           <input 
+            aria-label="Birth Place"
             placeholder={language === 'ta' ? "பிறந்த இடம்" : "Birth Place"} 
             value={cityQuery} 
             onChange={e => {
@@ -124,7 +125,7 @@ export default function Portal() {
 
         {error && <div style={{ color: '#ff5555', fontSize: '0.9rem' }}>{error}</div>}
 
-        <button onClick={startJourney} disabled={loading} style={{ background: '#6200ea', color: 'white', border: 'none', padding: '12px', borderRadius: '5px', cursor: 'pointer', fontSize: '1.1rem', marginTop: '10px', fontWeight: 'bold' }}>
+        <button aria-label="Enter Cosmos" onClick={startJourney} disabled={loading} style={{ background: '#6200ea', color: 'white', border: 'none', padding: '12px', borderRadius: '5px', cursor: 'pointer', fontSize: '1.1rem', marginTop: '10px', fontWeight: 'bold' }}>
           {loading ? '...' : (language === 'ta' ? 'பிரபஞ்சத்தில் நுழைய' : 'Enter Cosmos')}
         </button>
       </div>
