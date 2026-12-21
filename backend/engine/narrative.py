@@ -61,6 +61,9 @@ class RuleEngine:
         elif cond_type == "chara_karaka":
             from backend.engine.astrology import get_chara_karakas
             karakas = get_chara_karakas(chart.planets)
-            return karakas.get(condition["karaka"], "").value == condition["planet"]
+            p = karakas.get(condition["karaka"])
+            if p and hasattr(p, "value"):
+                return p.value == condition["planet"]
+            return False
             
         return False

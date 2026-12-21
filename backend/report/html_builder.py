@@ -1,28 +1,344 @@
 import os
-from backend.engine.models import ChartData, PlanetName
+import datetime
+from backend.engine.models import ChartData, PlanetName, RasiName, Gender, BirthData
 from backend.engine.narrative import RuleEngine
 from backend.engine.dasha import calculate_vimshottari
 from backend.engine.timing import compute_timing_score, get_period_color
 from backend.engine.roles import get_functional_roles, RASI_LORDS, get_house_sign
 from backend.engine.dignity import get_dignity
-from backend.engine.astrology import get_tatkalika_maitri, get_panchadha_maitri, NAISARGIKA_MAITRI, check_aspect, calculate_aspect_orb, get_chara_karakas
+from backend.engine.astrology import (
+    get_tatkalika_maitri, get_panchadha_maitri, NAISARGIKA_MAITRI, 
+    check_aspect, calculate_aspect_orb, get_chara_karakas
+)
 from backend.engine.prasna import evaluate_prasna
+from backend.engine.core import generate_chart
 import math
 
 EN_PLANETS = {
     PlanetName.SUN: "Sun", PlanetName.MOON: "Moon", PlanetName.MARS: "Mars",
     PlanetName.MERCURY: "Mercury", PlanetName.JUPITER: "Jupiter", PlanetName.VENUS: "Venus",
-    PlanetName.SATURN: "Saturn", PlanetName.RAHU: "Rahu", PlanetName.KETU: "Ketu", PlanetName.ASCENDANT: "Ascendant"
+    PlanetName.SATURN: "Saturn", PlanetName.RAHU: "Rahu", PlanetName.KETU: "Ketu",
+    PlanetName.ASCENDANT: "Lagna"
 }
-
 TA_PLANETS = {
     PlanetName.SUN: "சூரியன்", PlanetName.MOON: "சந்திரன்", PlanetName.MARS: "செவ்வாய்",
     PlanetName.MERCURY: "புதன்", PlanetName.JUPITER: "குரு", PlanetName.VENUS: "சுக்கிரன்",
-    PlanetName.SATURN: "சனி", PlanetName.RAHU: "ராகு", PlanetName.KETU: "கேது", PlanetName.ASCENDANT: "லக்னம்"
+    PlanetName.SATURN: "சனி", PlanetName.RAHU: "ராகு", PlanetName.KETU: "கேது",
+    PlanetName.ASCENDANT: "லக்னம்"
 }
 
 EN_SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 TA_SIGNS = ["மேஷம்", "ரிஷபம்", "மிதுனம்", "கடகம்", "சிம்மம்", "கன்னி", "துலாம்", "விருச்சிகம்", "தனுசு", "மகரம்", "கும்பம்", "மீனம்"]
+
+EN_NAKSHATRAS = [
+    "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
+    "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni",
+    "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
+    "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha",
+    "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+]
+TA_NAKSHATRAS = [
+    "அசுவினி", "பரணி", "கிருத்திகை", "ரோகிணி", "மிருகசீரிடம்", "திருவாதிரை",
+    "புனர்பூசம்", "பூசம்", "ஆயில்யம்", "மகம்", "பூரம்", "உத்திரம்",
+    "அஸ்தம்", "சித்திரை", "சுவாதி", "விசாகம்", "அனுஷம்", "கேட்டை",
+    "மூலம்", "பூராடம்", "உத்திராடம்", "திருவோணம்", "அவிட்டம்", "சதயம்",
+    "பூரட்டாதி", "உத்திரட்டாதி", "ரேவதி"
+]
+
+TRANSLATIONS = {
+    "en": {
+        "report_title": "Jyotish Cosmos Report (ஜோதிட பிரபஞ்சம்)",
+        "disclaimer": "Disclaimer: This is a reflective and educational tool designed to help you understand traditional Vedic astrology concepts. It is not medical, legal, financial, or psychological advice. Astrology is a belief-based framework. Every beginner should know that astrology is a symbolic language of the sky, reflecting patterns of life rather than dictating them.",
+        "jd_expl": "The <strong>Julian Day</strong> is used for precise orbital calculations, providing a continuous count of days since the beginning of the Julian Period. The <strong>Ayanamsa</strong> (Lahiri) ensures sidereal accuracy as per South Indian tradition, accounting for the precession of the equinoxes. These technical details form the backbone of your chart's mathematical precision.",
+        "chart_summary_expl": "Your chart reveals a unique combination of planetary energies. The Lagna, Moon, and Sun are the three pillars of your astrological identity. Together, they describe your physical form, your mental state, and your soul's purpose. In the following sections, we will explore these influences in greater depth, starting with your Rasi and Navamsa charts.",
+        "section_1_title": "1. User details",
+        "name": "Name",
+        "gender": "Gender",
+        "dob": "Date of Birth",
+        "tob": "Time of Birth",
+        "pob": "Place of Birth",
+        "tz_offset": "Timezone Offset",
+        "jd": "Julian Day (UT)",
+        "ayanamsa": "Ayanamsa",
+        "summary_title": "Astro-Psychological Summary",
+        "lagna_summary": "Lagna (Ascendant) in {sign}: This represents your physical body and core self. It is the filter through which you experience the world and determines the foundational structure of your life path.",
+        "moon_summary": "Moon in {sign} ({nak} Nakshatra): Governs your mind and emotions. It reflects your subconscious needs, emotional responses, and the way you process your internal reality.",
+        "sun_summary": "Sun in {sign}: Represents your soul and core identity. It signifies your willpower, vitality, and the central purpose of your existence in this lifetime.",
+        "section_2_title": "2. Charts",
+        "chart_desc": "The South Indian format presents signs clockwise starting from Aries (top left second box). This visual representation helps in identifying planetary relationships and house placements at a glance. Vedic charts are sidereal, meaning they align with the actual constellations in the sky.",
+        "rasi_chart": "Rasi Chart (D1)",
+        "navamsa_chart": "Navamsa Chart (D9)",
+        "house_analysis_title": "House Analysis",
+        "house_analysis_desc": "Each house represents a specific area of life, from your physical appearance (1st house) to your spiritual liberation (12th house). The planets residing in these houses activate their themes and bring unique karmic lessons to the surface.",
+        "section_3_title": "3. Prasna (Horary Astrology)",
+        "prasna_desc": "Prasna is a unique branch of Vedic astrology that analyzes a specific moment or a question. It captures the celestial energy of the moment to provide guidance on a specific query. By analyzing the Lagna and relevant house lords at the time of the question, we can determine the likely outcome.",
+        "prasna_expl": "Prasna, also known as Horary astrology, is a powerful tool for obtaining clear answers to pressing questions. Unlike the natal chart, which represents the overall life pattern, a Prasna chart is a snapshot of the current cosmic state. It reveals the immediate potential and the obstacles surrounding your query. By looking at the Lagna (the moment's anchor) and the Karya Bhava (the house related to the question), an astrologer can determine the success or failure of the endeavor. This section provides a basic evaluation based on these traditional principles. The energy of the moment when a question is sincerely asked often contains the seed of its own answer.",
+        "prasna_lagna_lord": "Lagna Lord ({lagna_lord}) and Karya Lord ({karya_lord}).",
+        "verdict": "Verdict",
+        "section_4_title": "4. Planet Positions",
+        "deep_dive_title": "Planetary Deep-Dive",
+        "section_5_title": "5. Dasha-Bhukti (Life Timeline)",
+        "dasha_desc": "The Vimshottari Dasha system is a highly accurate timing technique that maps the 120-year cycle of planetary influences. It determines which planet is currently the primary influencer of your life path. Each period, or Mahadasha, brings a major shift in focus and energy.",
+        "md_period_expl": "This period of {md_lord} represents a major lifecycle in your chart.",
+        "ad_expl": "The sub-period of {ad_lord} under the main cycle of {md_lord} brings a focus to House {house} themes. This phase is marked by a {color} vibrational score of {score}. You should expect to see developments in areas governed by {ad_lord}, specifically in {sign}. It is a time for {action}. Vedic astrology teaches that the bhukti lord (sub-lord) acts as the operative agent of the mahadasha lord. Therefore, {ad_lord} will manifest its inherent qualities and house significations within the broader context established by {md_lord}.",
+        "ad_action": "action",
+        "ad_careful_observation": "careful observation",
+        "section_6_title": "6. 7 Chara Karakas",
+        "chara_desc": "The 7 Chara Karakas are soul-level significators based on the longitudinal degrees of planets. They represent different aspects of your soul's journey and karmic lessons.",
+        "section_7_title": "7. Sthira Karakas",
+        "sthira_desc": "Sthira Karakas are fixed significators that represent stable roles and archetypal energies in your life, such as parents, siblings, and intelligence.",
+        "section_8_title": "8. Functional roles",
+        "functional_desc": "Functional roles are determined by your specific Lagna (Ascendant). They identify planets that act as Yogakarakas, Marakas, or Badhakas.",
+        "section_9_title": "9. Bhava Karakas",
+        "bhava_desc": "Bhava Karakas are natural significators of the 12 houses. This section analyzes how these natural significators are placed in your specific chart.",
+        "section_10_title": "10. Karmic & Subconscious drivers",
+        "karmic_desc": "This section explores deeper karmic influences, including the Rahu/Ketu axis, Atmakaraka, and the 8th and 12th houses.",
+        "section_11_title": "11. Life-area forecasts",
+        "life_desc": "Detailed forecast for different life areas such as career, business, love, and spirituality for the next 15 years.",
+        "appendix_title": "Appendix: Glossary & Methodology",
+        "appendix_desc": "Calculations rely on Swiss Ephemeris (Lahiri Ayanamsa, Mean Node). A 365.2425-day year is used for dasha calculations. This report uses the Whole Sign House system.",
+        "current": "(Current)",
+        "vibrational_score": "Vibrational Score",
+        "reason": "Reason",
+        "house_label": "House",
+        "nakshatra_label": "Nakshatra",
+        "pada_label": "Pada",
+        "degree_label": "Degree",
+        "rasi_label": "Rasi",
+        "rasi_lord_label": "Rasi Lord",
+        "nak_lord_label": "Nak. Lord",
+        "retro_label": "Retro",
+        "dignity_label": "Dignity",
+        "yes": "Yes",
+        "no": "No",
+        "mahadasha": "Mahadasha",
+        "antardasha": "Antardasha",
+        "dates": "Dates",
+        "pratyantardasha": "Pratyantardasha",
+        "occupied_by": "This house is occupied by",
+        "planet": "Planet",
+        "male": "Male",
+        "female": "Female",
+        "fact_label": "FACT:",
+        "seen_by_label": "SEEN BY:",
+        "meaning_label": "MEANING:",
+        "timing_label": "TIMING:",
+        "practice_label": "PRACTICE:",
+        "sv_p1_1": "Regarding {p_str},",
+        "sv_p1_2": "For {p_str},",
+        "sv_p1_3": "As for {p_str},",
+        "sv_p1_4": "The planet {p_str}",
+        "sv_p1_5": "Looking at {p_str}",
+        "sv_p1_6": "In your chart, {p_str}",
+        "sv_p1_7": "The natal position of {p_str}",
+        "sv_p2_1": "occupies {s_str}",
+        "sv_p2_2": "is in {s_str}",
+        "sv_p2_3": "sits in {s_str}",
+        "sv_p2_4": "is located in {s_str}",
+        "sv_p2_5": "resides in {s_str}",
+        "sv_p2_6": "is stationed in {s_str}",
+        "sv_p2_7": "dwells in {s_str}",
+        "sv_p3_1": "at {degree}",
+        "sv_p3_2": "exactly at {degree}",
+        "sv_p3_3": "positioned at {degree}",
+        "sv_p3_4": "at a longitude of {degree}",
+        "sv_p3_5": "at {degree} of the sign",
+        "sv_p4_1": "within House {house}.",
+        "sv_p4_2": "in your {house} House.",
+        "sv_p4_3": "falling in House {house}.",
+        "sv_p4_4": "situated in House {house}.",
+        "sv_p4_5": "residing in the {house} House.",
+        "sv_p5_1": "It is in {nakshatra_name} nakshatra",
+        "sv_p5_2": "Residing in {nakshatra_name}",
+        "sv_p5_3": "Placed in {nakshatra_name}",
+        "sv_p5_4": "Found in {nakshatra_name}",
+        "sv_p5_5": "Inhabiting {nakshatra_name}",
+        "sv_p6_1": "(Pada {pada}),",
+        "sv_p6_2": "in the {pada} pada,",
+        "sv_p6_3": "in pada {pada},",
+        "sv_p6_4": "at pada {pada},",
+        "sv_p7_retro": "moving retrograde",
+        "sv_p7_direct": "moving direct",
+        "sv_p8_1": "and holding {dignity} status.",
+        "sv_p8_2": "possessing {dignity} dignity.",
+        "sv_p8_3": "with {dignity} status.",
+        "sv_p8_4": "and attaining {dignity} strength.",
+        "aspect_indep_p1_1": "It functions",
+        "aspect_indep_p1_2": "This placement works",
+        "aspect_indep_p1_3": "The energy operates",
+        "aspect_indep_p2_1": "independently",
+        "aspect_indep_p2_2": "on its own",
+        "aspect_indep_p2_3": "solitarily",
+        "aspect_indep_p3_1": "as it receives",
+        "aspect_indep_p3_2": "receiving",
+        "aspect_indep_p3_3": "encountering",
+        "aspect_indep_p4_1": "no major",
+        "aspect_indep_p4_2": "zero",
+        "aspect_indep_p4_3": "hardly any",
+        "aspect_indep_p5_1": "aspects.",
+        "aspect_indep_p5_2": "planetary gazes.",
+        "aspect_indep_p5_3": "incoming drishtis.",
+        "aspect_infl_p1_1": "It is",
+        "aspect_infl_p1_2": "The point is",
+        "aspect_infl_p1_3": "This location is",
+        "aspect_infl_p2_1": "influenced by",
+        "aspect_infl_p2_2": "receiving aspects from",
+        "aspect_infl_p2_3": "watched by",
+        "aspect_infl_p3_1": "This further",
+        "aspect_infl_p3_2": "This additionally",
+        "aspect_infl_p3_3": "This significantly",
+        "aspect_infl_p4_1": "modifies",
+        "aspect_infl_p4_2": "colors",
+        "aspect_infl_p4_3": "shapes",
+        "aspect_infl_p5_1": "the results.",
+        "aspect_infl_p5_2": "the outcome.",
+        "aspect_infl_p5_3": "the vibrational tone.",
+    },
+    "ta": {
+        "report_title": "ஜோதிட பிரபஞ்சம் (Jyotish Cosmos Report)",
+        "disclaimer": "மறுப்பு: இது ஒரு கல்வி கருவி. இது மருத்துவம், சட்டம் அல்லது நிதி ஆலோசனை அல்ல. ஜோதிடம் ஒரு நம்பிக்கை சார்ந்த கட்டமைப்பு. ஒவ்வொரு தொடக்கநிலையாளரும் ஜோதிடம் என்பது வானத்தின் ஒரு அடையாள மொழி என்பதையும், அது வாழ்க்கையை ஆணையிடுவதற்கு பதிலாக வாழ்க்கையின் முறைகளை பிரதிபலிக்கிறது என்பதையும் அறிந்து கொள்ள வேண்டும்.",
+        "jd_expl": "ஜூலியன் நாள் துல்லியமான சுற்றுப்பாதை கணக்கீடுகளுக்குப் பயன்படுத்தப்படுகிறது, இது ஜூலியன் காலத்தின் தொடக்கத்திலிருந்து நாட்களின் தொடர்ச்சியான எண்ணிக்கையை வழங்குகிறது. அயனாம்சம் (லஹிரி) தென்னிந்திய பாரம்பரியத்தின்படி பக்கவாட்டு துல்லியத்தை உறுதி செய்கிறது, இது விஷுவங்களின் முந்தைய நிலையை கணக்கில் எடுத்துக்கொள்கிறது. இந்த தொழில்நுட்ப விவரங்கள் உங்கள் விளக்கப்படத்தின் கணித துல்லியத்தின் முதுகெலும்பாக அமைகின்றன.",
+        "chart_summary_expl": "உங்கள் விளக்கப்படம் கிரக ஆற்றல்களின் தனித்துவமான கலவையை வெளிப்படுத்துகிறது. லக்னம், சந்திரன் மற்றும் சூரியன் உங்கள் ஜோதிட அடையாளத்தின் மூன்று தூண்கள். ஒன்றாக, அவை உங்கள் உடல் வடிவம், உங்கள் மன நிலை மற்றும் உங்கள் ஆன்மாவின் நோக்கத்தை விவரிக்கின்றன. பின்வரும் பிரிவுகளில், உங்கள் ராசி மற்றும் நவாம்ச விளக்கப்படங்களுடன் தொடங்கி, இந்த தாக்கங்களை ஆழமாக ஆராய்வோம்.",
+        "section_1_title": "1. பயனர் விவரங்கள்",
+        "name": "பெயர்",
+        "gender": "பாலினம்",
+        "dob": "பிறந்த தேதி",
+        "tob": "பிறந்த நேரம்",
+        "pob": "பிறந்த இடம்",
+        "tz_offset": "நேர மண்டல விலகல்",
+        "jd": "ஜூலியன் நாள் (UT)",
+        "ayanamsa": "அயனாம்சம்",
+        "summary_title": "ஜோதிட-உளவியல் சுருக்கம்",
+        "lagna_summary": "லக்னம் (Ascendant) {sign} ராசியில்: இது உங்கள் உடல் மற்றும் மைய சுயத்தை குறிக்கிறது. இது நீங்கள் உலகத்தை அனுபவிக்கும் வடிகட்டியாகும் மற்றும் உங்கள் வாழ்க்கை பாதையின் அடிப்படை கட்டமைப்பை தீர்மானிக்கிறது.",
+        "moon_summary": "சந்திரன் {sign} ராசியில் ({nak} நட்சத்திரம்): இது உங்கள் மனம் மற்றும் உணர்ச்சிகளை நிர்வகிக்கிறது. இது உங்கள் ஆழ்மன தேவைகள், உணர்ச்சிபூர்வமான பதில்கள் மற்றும் உங்கள் உள் யதார்த்தத்தை நீங்கள் செயல்படுத்தும் முறையை பிரதிபலிக்கிறது.",
+        "sun_summary": "சூரியன் {sign} ராசியில்: இது உங்கள் ஆன்மா மற்றும் மைய அடையாளத்தை குறிக்கிறது. இது உங்கள் விருப்பம், உயிர்ச்சக்தி மற்றும் இந்த வாழ்நாளில் உங்கள் இருப்பின் மைய நோக்கத்தை குறிக்கிறது.",
+        "section_2_title": "2. கட்டங்கள்",
+        "chart_desc": "தென்னிந்திய முறையில் மேஷத்திலிருந்து (மேலே இடதுபுறம் இரண்டாவது கட்டம்) கடிகார திசையில் ராசிகள் அமைகின்றன. இந்த காட்சி பிரதிநிதித்துவம் கிரக உறவுகள் மற்றும் வீட்டு நிலைகளை ஒரே பார்வையில் அடையாளம் காண உதவுகிறது. வேத கால அட்டவணைகள் பக்கவாட்டு (sidereal) முறையைச் சேர்ந்தவை, அதாவது அவை வானத்தில் உள்ள உண்மையான விண்மீன்களுடன் ஒத்துப்போகின்றன.",
+        "rasi_chart": "ராசி கட்டம் (D1)",
+        "navamsa_chart": "நவாம்ச கட்டம் (D9)",
+        "house_analysis_title": "பாவ பலன்கள்",
+        "house_analysis_desc": "ஒவ்வொரு வீடும் உங்கள் உடல் தோற்றம் (1-ம் வீடு) முதல் உங்கள் ஆன்மீக விடுதலை (12-ம் வீடு) வரையிலான ஒரு குறிப்பிட்ட வாழ்க்கைப் பகுதியை குறிக்கிறது. இந்த வீடுகளில் வசிக்கும் கிரகங்கள் அவற்றின் கருப்பொருள்களைச் செயல்படுத்தி தனித்துவமான கர்ம பாடங்களை வெளிச்சத்திற்குக் கொண்டு வருகின்றன.",
+        "section_3_title": "3. பிரசன்னம் (ஆருடம்)",
+        "prasna_desc": "பிரசன்னம் என்பது வேத ஜோதிடத்தின் ஒரு தனித்துவமான கிளையாகும், இது ஒரு குறிப்பிட்ட தருணம் அல்லது கேள்வியை பகுப்பாய்வு செய்கிறது. ஒரு குறிப்பிட்ட வினவலுக்கு வழிகாட்டுதலை வழங்க இது அந்த தருணத்தின் விண்வெளி ஆற்றலைப் பிடிக்கிறது. கேள்வியின் போது லக்னம் மற்றும் தொடர்புடைய வீட்டு அதிபதிகளை பகுப்பாய்வு என்பதன் மூலம், சாத்தியமான முடிவை நாம் தீர்மானிக்க முடியும்.",
+        "prasna_expl": "பிரசன்னம், அல்லது ஆருட ஜோதிடம், அழுத்தமான கேள்விகளுக்கு தெளிவான பதில்களைப் பெறுவதற்கான ஒரு சக்திவாய்ந்த கருவியாகும். ஒட்டுமொத்த வாழ்க்கை முறையை பிரதிநிதித்துவப்படுத்தும் ஜனன ஜாதகத்தைப் போலல்லாமல், பிரசன்ன ஜாதகம் என்பது தற்போதைய பிரபஞ்ச நிலையின் ஒரு ஸ்னாப்ஷாட் ஆகும். இது உங்கள் கேள்வி தொடர்பான உடனடி சாத்தியக்கூறுகளையும் தடைகளையும் வெளிப்படுத்துகிறது. லக்னம் (தருணத்தின் anchor) மற்றும் கார்ய பாவத்தை (கேள்வியுடன் தொடர்புடைய வீடு) பார்ப்பதன் மூலம், ஒரு ஜோதிடர் இந்த முயற்சியின் வெற்றியை அல்லது தோல்வியைத் தீர்மானிக்க முடியும். இந்த பிரிவு இந்த பாரம்பரிய கோட்பாடுகளின் அடிப்படையில் ஒரு அடிப்படை மதிப்பீட்டை வழங்குகிறது.",
+        "prasna_lagna_lord": "லக்ன அதிபதி ({lagna_lord}) மற்றும் காரிய அதிபதி ({karya_lord}).",
+        "verdict": "தீர்ப்பு",
+        "section_4_title": "4. கிரக நிலைகள்",
+        "deep_dive_title": "கிரகங்களின் விரிவான ஆய்வு",
+        "section_5_title": "5. தசா-புக்தி (வாழ்க்கை காலவரிசை)",
+        "dasha_desc": "விம்ஷோத்தரி தசா முறை என்பது கிரக தாக்கங்களின் 120 ஆண்டுகால சுழற்சியை வரைபடமாக்கும் மிகவும் துல்லியமான நேர நுட்பமாகும். உங்கள் வாழ்க்கைப் பாதையின் முதன்மை செல்வாக்கு செலுத்துபவர் யார் என்பதை இது தீர்மானிக்கிறது. ஒவ்வொரு காலமும், அல்லது மகா தசை, கவனம் மற்றும் ஆற்றலில் ஒரு பெரிய மாற்றத்தைக் கொண்டுவருகிறது.",
+        "md_period_expl": "{md_lord} இன் இந்தக் காலம் உங்கள் ஜாதகத்தில் ஒரு முக்கிய வாழ்க்கைச் சுழற்சியைக் குறிக்கிறது.",
+        "ad_expl": "{md_lord} பிரதான சுழற்சியின் கீழ் {ad_lord} இன் துணை காலம் {house} வீட்டு கருப்பொருள்களுக்கு ஒரு கவனத்தை கொண்டு வருகிறது. இந்த கட்டம் {color} அதிர்வு மதிப்பெண் {score} மூலம் குறிக்கப்படுகிறது. {ad_lord} ஆளும் பகுதிகளில், குறிப்பாக {sign} ராசியில் நீங்கள் வளர்ச்சிகளைக் காண எதிர்பார்க்கலாம். இது {action} நேரம்.",
+        "ad_action": "செயல்பட வேண்டிய",
+        "ad_careful_observation": "கவனமாக கவனிக்க வேண்டிய",
+        "section_6_title": "6. 7 சார காரகங்கள்",
+        "chara_desc": "7 சார காரகங்கள் என்பது கிரகங்களின் பாகைகளின் அடிப்படையில் ஆன்மா நிலை காரகங்கள் ஆகும். அவை உங்கள் ஆன்மாவின் பயணம் மற்றும் கர்ம பாடங்களின் பல்வேறு அம்சங்களைக் குறிக்கின்றன.",
+        "section_7_title": "7. ஸ்திர காரகங்கள்",
+        "sthira_desc": "ஸ்திர காரகங்கள் என்பவை உங்கள் வாழ்க்கையில் பெற்றோர், உடன்பிறந்தவர்கள் மற்றும் அறிவு போன்ற நிலையான பாத்திரங்கள் மற்றும் முன்மாதிரி ஆற்றல்களைக் குறிக்கும் நிலையான காரகங்கள் ஆகும்.",
+        "section_8_title": "8. செயல்பாட்டு பாத்திரங்கள்",
+        "functional_desc": "செயல்பாட்டு பாத்திரங்கள் உங்கள் குறிப்பிட்ட லக்னத்தால் தீர்மானிக்கப்படுகின்றன. அவை யோககாரகர்களாக, மாரகர்களாக அல்லது பாதகர்களாக செயல்படும் கிரகங்களை அடையாளம் காண்கின்றன.",
+        "section_9_title": "9. பாவ காரகங்கள்",
+        "bhava_desc": "பாவ காரகங்கள் என்பது 12 வீடுகளின் இயற்கை காரகங்கள் ஆகும். இந்த பகுதி உங்கள் குறிப்பிட்ட ஜாதகத்தில் இந்த இயற்கை காரகங்கள் எவ்வாறு அமைந்துள்ளன என்பதை பகுப்பாய்வு செய்கிறது.",
+        "section_10_title": "10. கர்ம மற்றும் ஆழ்மன இயக்கிகள்",
+        "karmic_desc": "இந்தப் பகுதி ராகு/கேது அச்சு, ஆத்மகாரகர் மற்றும் 8 மற்றும் 12-ம் வீடுகள் உள்ளிட்ட ஆழமான கர்ம தாக்கங்களை ஆராய்கிறது.",
+        "section_11_title": "11. வாழ்க்கை பகுதி கணிப்புகள்",
+        "life_desc": "உங்கள் கிரக சுழற்சிகளின் அடிப்படையில் அடுத்த 15 ஆண்டுகளுக்கு தொழில், வணிகம், காதல் மற்றும் ஆன்மீகம் போன்ற பல்வேறு வாழ்க்கை பகுதிகளுக்கான விரிவான கணிப்பு.",
+        "appendix_title": "பின்னிணைப்பு: கலைச்சொற்கள் மற்றும் முறை",
+        "appendix_desc": "சுவிஸ் எபிமெரிஸ் அடிப்படையில் கணக்கீடுகள் உள்ளன. தசா கணக்கீடுகளுக்கு 365.2425 நாட்கள் கொண்ட ஆண்டு பயன்படுத்தப்படுகிறது. இந்த அறிக்கை முழு ராசி வீட்டு முறையைப் பயன்படுத்துகிறது.",
+        "current": "(தற்போதைய)",
+        "vibrational_score": "அதிர்வு மதிப்பெண்",
+        "reason": "காரணம்",
+        "house_label": "வீடு",
+        "nakshatra_label": "நட்சத்திரம்",
+        "pada_label": "பாதம்",
+        "degree_label": "பாகை",
+        "rasi_label": "ராசி",
+        "rasi_lord_label": "ராசி அதிபதி",
+        "nak_lord_label": "நட்சத். அதிபதி",
+        "retro_label": "வக்ரம்",
+        "dignity_label": "நிலை",
+        "yes": "ஆம்",
+        "no": "இல்லை",
+        "mahadasha": "மகா தசை",
+        "antardasha": "புக்தி",
+        "dates": "தேதிகள்",
+        "pratyantardasha": "அந்தரம்",
+        "occupied_by": "இந்த வீட்டில் இருப்பவர்கள்",
+        "planet": "கிரகம்",
+        "male": "ஆண்",
+        "female": "பெண்",
+        "fact_label": "உண்மை (FACT):",
+        "seen_by_label": "பார்க்கப்படுகிறது (SEEN BY):",
+        "meaning_label": "பொருள் (MEANING):",
+        "timing_label": "காலம் (TIMING):",
+        "practice_label": "பயிற்சி (PRACTICE):",
+        "sv_p1_1": "{p_str} கிரகமானது",
+        "sv_p1_2": "{p_str}-ஐப் பொறுத்தவரை",
+        "sv_p1_3": "ஜாதகத்தில் {p_str}",
+        "sv_p1_4": "உங்கள் {p_str}",
+        "sv_p1_5": "{p_str} கிரகம்",
+        "sv_p2_1": "{s_str} ராசியில்",
+        "sv_p2_2": "{s_str}-ல்",
+        "sv_p2_3": "{s_str} என்று சொல்லப்படும் ராசியில்",
+        "sv_p2_4": "{s_str} எனும் இடத்தில்",
+        "sv_p2_5": "{s_str} ராசி மண்டலத்தில்",
+        "sv_p3_1": "{degree} பாகையில்",
+        "sv_p3_2": "சரியாக {degree} பாகையில்",
+        "sv_p3_3": "{degree} பாகை அளவில்",
+        "sv_p3_4": "{degree} பாகை நீளத்தில்",
+        "sv_p3_5": "{degree} எனும் பாகையில்",
+        "sv_p4_1": "{house}-ம் வீட்டில் உள்ளது.",
+        "sv_p4_2": "உங்கள் {house}-ம் பாவத்தில் அமர்ந்துள்ளது.",
+        "sv_p4_3": "{house}-ம் இடத்தைப் பிடித்துள்ளது.",
+        "sv_p4_4": "{house}-ம் வீட்டில் நிலை கொண்டுள்ளது.",
+        "sv_p4_5": "{house}-ம் வீட்டில் அமையப் பெற்றுள்ளது.",
+        "sv_p5_1": "இது {nakshatra_name} நட்சத்திரத்தில்",
+        "sv_p5_2": "{nakshatra_name} நட்சத்திரம்",
+        "sv_p5_3": "நட்சத்திரம் {nakshatra_name}-ல்",
+        "sv_p5_4": "{nakshatra_name} எனும் நட்சத்திரத்தில்",
+        "sv_p5_5": "{nakshatra_name} நட்சத்திர மண்டலத்தில்",
+        "sv_p6_1": "({pada}-ம் பாதம்),",
+        "sv_p6_2": "{pada}-ம் பாதத்தில்,",
+        "sv_p6_3": "பாதம் {pada}-ல்,",
+        "sv_p6_4": "{pada}-ம் பாத நிலையில்,",
+        "sv_p7_retro": "வக்ர கதியில் உள்ளது",
+        "sv_p7_direct": "நேர் கதியில் உள்ளது",
+        "sv_p8_1": "மற்றும் {dignity} நிலையில் உள்ளது.",
+        "sv_p8_2": "அதன் நிலை {dignity} ஆகும்.",
+        "sv_p8_3": "{dignity} பலத்துடன் உள்ளது.",
+        "sv_p8_4": "{dignity} எனும் நிலையில் அமர்ந்துள்ளது.",
+        "aspect_indep_p1_1": "இது",
+        "aspect_indep_p1_2": "இந்த நிலை",
+        "aspect_indep_p1_3": "இந்த கிரக அமைப்பு",
+        "aspect_indep_p2_1": "தனித்துவமாக",
+        "aspect_indep_p2_2": "சுயாதீனமாக",
+        "aspect_indep_p2_3": "தனித்து",
+        "aspect_indep_p3_1": "செயல்படுகிறது",
+        "aspect_indep_p3_2": "இயங்குகிறது",
+        "aspect_indep_p3_3": "வேலை செய்கிறது",
+        "aspect_indep_p4_1": "ஏனெனில்",
+        "aspect_indep_p4_2": "அதனால்",
+        "aspect_indep_p4_3": "இதன் காரணமாக",
+        "aspect_indep_p5_1": "இதன் மீது வேறு கிரக பார்வை இல்லை.",
+        "aspect_indep_p5_2": "இதற்கு கிரக பார்வைகள் இல்லை.",
+        "aspect_indep_p5_3": "வேறு கிரகங்களின் பார்வை இதற்கு இல்லை.",
+        "aspect_infl_p1_1": "இது",
+        "aspect_infl_p1_2": "இந்த நிலை",
+        "aspect_infl_p1_3": "இந்த இடம்",
+        "aspect_infl_p2_1": "ஆகியவற்றால் பார்க்கப்படுகிறது.",
+        "aspect_infl_p2_2": "ஆகியவற்றின் பார்வையைப் பெறுகிறது.",
+        "aspect_infl_p2_3": "ஆகியவற்றின் கதிர்களைப் பெறுகிறது.",
+        "aspect_infl_p3_1": "இது",
+        "aspect_infl_p3_2": "இந்தத் தாக்கம்",
+        "aspect_infl_p3_3": "இந்த இணைப்பு",
+        "aspect_infl_p4_1": "பலன்களை",
+        "aspect_infl_p4_2": "பலன்களின் தன்மையை",
+        "aspect_infl_p4_3": "வாழ்க்கை நிகழ்வுகளை",
+        "aspect_infl_p5_1": "மாற்றுகிறது.",
+        "aspect_infl_p5_2": "குறிப்பிடத்தக்க வகையில் பாதிக்கிறது.",
+        "aspect_infl_p5_3": "வடிவமைக்கிறது.",
+    },
+}
 
 def get_house_dist(p_rasi, l_rasi):
     d = p_rasi - l_rasi + 1
@@ -47,212 +363,322 @@ def generate_svg_chart(chart, title, is_navamsa=False, lang="en"):
     svg += '<line x1="0" y1="300" x2="400" y2="300" stroke="black" stroke-width="1"/>'
     boxes = {12: (0, 0), 1: (100, 0), 2: (200, 0), 3: (300, 0), 11: (0, 100), 4: (300, 100), 10: (0, 200), 5: (300, 200), 9: (0, 300), 8: (100, 300), 7: (200, 300), 6: (300, 300)}
     sign_occupants = {i: [] for i in range(1, 13)}
-    P_SHORT = {PlanetName.SUN: "Su", PlanetName.MOON: "Mo", PlanetName.MARS: "Ma", PlanetName.MERCURY: "Me", PlanetName.JUPITER: "Ju", PlanetName.VENUS: "Ve", PlanetName.SATURN: "Sa", PlanetName.RAHU: "Ra", PlanetName.KETU: "Ke", PlanetName.ASCENDANT: "Asc"} if lang == "en" else {PlanetName.SUN: "சூ", PlanetName.MOON: "ச", PlanetName.MARS: "செ", PlanetName.MERCURY: "பு", PlanetName.JUPITER: "கு", PlanetName.VENUS: "சு", PlanetName.SATURN: "சனி", PlanetName.RAHU: "ரா", PlanetName.KETU: "கே", PlanetName.ASCENDANT: "ல"}
+    
+    p_name_map = EN_PLANETS if lang == "en" else TA_PLANETS
+    def short_p(p):
+        full = p_name_map.get(p, str(p))
+        return full[:2]
+
     if not is_navamsa:
         asc_sign = chart.ascendant.rasi_num
-        sign_occupants[asc_sign].append((P_SHORT[PlanetName.ASCENDANT], format_deg(chart.ascendant.degree_in_rasi)))
-        for p_name, p_data in chart.planets.items(): sign_occupants[p_data.rasi_num].append((P_SHORT[p_name], format_deg(p_data.degree_in_rasi)))
+        sign_occupants[asc_sign].append((short_p(PlanetName.ASCENDANT), format_deg(chart.ascendant.degree_in_rasi), chart.ascendant.nakshatra.nakshatra_name[:3]))
+        for p_name, p_data in chart.planets.items():
+            sign_occupants[p_data.rasi_num].append((short_p(p_name), format_deg(p_data.degree_in_rasi), p_data.nakshatra.nakshatra_name[:3]))
     else:
         asc_d9 = chart.ascendant.navamsa_rasi_num
-        sign_occupants[asc_d9].append((P_SHORT[PlanetName.ASCENDANT], ""))
-        for p_name, p_data in chart.planets.items(): sign_occupants[p_data.navamsa_rasi_num].append((P_SHORT[p_name], ""))
+        sign_occupants[asc_d9].append((short_p(PlanetName.ASCENDANT), "", ""))
+        for p_name, p_data in chart.planets.items():
+            sign_occupants[p_data.navamsa_rasi_num].append((short_p(p_name), "", ""))
+            
     for sign_num, (x, y) in boxes.items():
         sign_label = EN_SIGNS[sign_num-1] if lang == "en" else TA_SIGNS[sign_num-1]
         svg += f'<text x="{x+5}" y="{y+15}" font-size="10" font-family="Noto Sans Tamil" fill="#888">{sign_label}</text>'
         occupants = sign_occupants[sign_num]
         text_y = y + 35
-        for occ, deg in occupants:
-            svg += f'<text x="{x+5}" y="{text_y}" font-size="12" font-family="Noto Sans Tamil" font-weight="bold">{occ} {deg}</text>'
+        for occ, deg, nak in occupants:
+            label = f"{occ} {deg} {nak}".strip()
+            svg += f'<text x="{x+5}" y="{text_y}" font-size="12" font-family="Noto Sans Tamil" font-weight="bold">{label}</text>'
             text_y += 15
     svg += '</svg></div>'
     return svg
 
-def build_html_report(chart: ChartData, lang: str = "en", bd=None) -> str:
+def get_house_meaning(h, lang):
+    meanings = {
+        1: ("Self, body, personality, physical appearance, and general health.", "சுயம், உடல், ஆளுமை, உடல் தோற்றம் மற்றும் பொதுவான ஆரோக்கியம்."),
+        2: ("Wealth, family, speech, food, and moveable assets.", "செல்வம், குடும்பம், பேச்சு, உணவு மற்றும் அசையும் சொத்துக்கள்."),
+        3: ("Courage, siblings, communication, short travels, and skills.", "தைரியம், உடன்பிறந்தவர்கள், தொடர்பு, குறுகிய பயணங்கள் மற்றும் திறன்கள்."),
+        4: ("Mother, home, happiness, education, and land/vehicles.", "தாய், வீடு, மகிழ்ச்சி, கல்வி மற்றும் நிலம்/வாகனங்கள்."),
+        5: ("Children, creativity, romance, intelligence, and past life merits.", "குழந்தைகள், படைப்பாற்றல், காதல், புத்திசாலித்தனம் மற்றும் பூர்வ புண்ணியம்."),
+        6: ("Debt, enemies, diseases, service, and daily routine.", "கடன், எதிரிகள், வியாதிகள், சேவை மற்றும் அன்றாட வழக்கம்."),
+        7: ("Partnership, marriage, public relations, and business associates.", "கூட்டுறவு, திருமணம், மக்கள் தொடர்பு மற்றும் வணிக கூட்டாளிகள்."),
+        8: ("Longevity, transformation, shared resources, and hidden secrets.", "ஆயுள், மாற்றம், பகிரப்பட்ட வளங்கள் மற்றும் மறைக்கப்பட்ட ரகசியங்கள்."),
+        9: ("Fortune, father, higher education, long travels, and dharma.", "பாக்கியம், தந்தை, உயர்கல்வி, நீண்ட பயணங்கள் மற்றும் தர்மம்."),
+        10: ("Career, social status, fame, achievements, and karma.", "தொழில், சமூக அந்தஸ்து, புகழ், சாதனைகள் மற்றும் கர்மா."),
+        11: ("Gains, elder siblings, social circle, and fulfillment of desires.", "லாபம், மூத்த உடன்பிறந்தவர்கள், சமூக வட்டம் மற்றும் விருப்பங்கள் நிறைவேறுதல்."),
+        12: ("Losses, isolation, spiritual liberation, and foreign lands.", "விரயங்கள், தனிமை, ஆன்மீக விடுதலை மற்றும் வெளிநாடுகள்.")
+    }
+    return meanings[h][0] if lang == "en" else meanings[h][1]
+
+def build_html_report(chart: ChartData, lang: str = "en", bd: BirthData = None) -> str:
     engine = RuleEngine()
     narratives = engine.get_narrative(chart, lang)
     kb = {n["rule_id"]: n["text"] for n in narratives}
     def get_kb(rule_id, default=""): return kb.get(rule_id, default)
+    
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     font_path = os.path.join(base_dir, "fonts", "NotoSansTamil", "NotoSansTamil-Regular.ttf")
+    
     P_NAME = EN_PLANETS if lang == "en" else TA_PLANETS
     S_NAME = EN_SIGNS if lang == "en" else TA_SIGNS
+    N_NAME = EN_NAKSHATRAS if lang == "en" else TA_NAKSHATRAS
+    T = TRANSLATIONS[lang]
+
     def pl(p):
         if p is None: return ""
+        if isinstance(p, PlanetName): return P_NAME.get(p, p.value)
         if isinstance(p, str):
-            try: p = PlanetName(p)
-            except ValueError: pass
-        res = P_NAME.get(p, str(p))
-        if "PlanetName." in res: res = res.replace("PlanetName.", "")
-        return res
+            if p.startswith("PlanetName."): 
+                p_name_key = p.replace("PlanetName.", "")
+                try: p_enum = PlanetName[p_name_key]; return P_NAME.get(p_enum, p_name_key)
+                except KeyError: return p_name_key
+            if p in EN_NAKSHATRAS and lang == "ta":
+                return TA_NAKSHATRAS[EN_NAKSHATRAS.index(p)]
+            if p.lower() == "male": return T['male']
+            if p.lower() == "female": return T['female']
+            return p
+        return str(p)
+        
     def sn(s): return S_NAME[s-1] if isinstance(s, int) else str(s)
+    
     def calc_dignity(planet_pos):
         if planet_pos.name in [PlanetName.RAHU, PlanetName.KETU]: return "Neutral"
-        lord = RASI_LORDS[planet_pos.rasi]; lord_pos = chart.planets[lord]; nat = NAISARGIKA_MAITRI[planet_pos.name][lord]; tat = get_tatkalika_maitri(planet_pos.rasi_num, lord_pos.rasi_num); pan = get_panchadha_maitri(nat, tat)
+        lord_name = RASI_LORDS[planet_pos.rasi]
+        lord_pos = chart.planets[lord_name]
+        nat = NAISARGIKA_MAITRI[planet_pos.name][lord_name]
+        tat = get_tatkalika_maitri(planet_pos.rasi_num, lord_pos.rasi_num)
+        pan = get_panchadha_maitri(nat, tat)
         return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, pan)
-    def get_sentence_variation(p_name, house, rasi_num, degree, nakshatra, pada, retro, dignity, v_seed):
+
+    def get_sentence_variation(p_name, house, rasi_num, degree, nakshatra_name, pada, retro, dignity, v_seed):
         p_str = pl(p_name); s_str = sn(rasi_num)
-        parts = [[f"Regarding {p_str},", f"For {p_str},", f"As for {p_str},", f"In the case of {p_str},", f"Looking at {p_str},", f"The planet {p_str}", f"{p_str}", f"Your {p_str}"], [f"occupies {s_str}", f"is in {s_str}", f"sits in {s_str}", f"resides in {s_str}", f"is located in {s_str}", f"dwells in {s_str}", f"is stationed in {s_str}", f"stays in {s_str}"], [f"at {degree}", f"exactly at {degree}", f"positioned at {degree}", f"at a longitude of {degree}", f"at {degree} of the sign", f"at {degree} within the sign"], [f"within House {house}.", f"in your {house} House.", f"in the {house} House.", f"(House {house}).", f"falling in House {house}.", f"situated in House {house}."], [f"It is in {nakshatra} nakshatra", f"Residing in {nakshatra}", f"It inhabits {nakshatra}", f"Found in {nakshatra}", f"Placed in {nakshatra}", f"Dwelling in {nakshatra}"], [f"(Pada {pada}),", f"(pada {pada}),", f"in the {pada} pada,", f"in pada {pada},"], [f"moving {retro}", f"with {retro} motion", f"currently {retro}", f"exhibiting {retro} movement"], [f"and holding {dignity} status.", f"possessing {dignity} dignity.", f"attaining {dignity} strength.", f"with {dignity} status.", f"and a {dignity} dignity."]]
-        return " ".join([p[(v_seed + i * 31) % len(p)] for i, p in enumerate(parts)])
+        
+        prefix = "sv_" if lang == "ta" else "sv_" # Both use sv_ now
+        
+        v_parts = [
+            [T[f"{prefix}p1_{i}"] for i in range(1, 6 if lang == "ta" else 8)],
+            [T[f"{prefix}p2_{i}"] for i in range(1, 6 if lang == "ta" else 8)],
+            [T[f"{prefix}p3_{i}"] for i in range(1, 6)],
+            [T[f"{prefix}p4_{i}"] for i in range(1, 6)],
+            [T[f"{prefix}p5_{i}"] for i in range(1, 6)],
+            [T[f"{prefix}p6_{i}"] for i in range(1, 5)],
+            [T[f"{prefix}p7_retro"] if retro == 'retrograde' else T[f"{prefix}p7_direct"]],
+            [T[f"{prefix}p8_{i}"] for i in range(1, 5)]
+        ]
+        
+        res = []
+        for i, opt in enumerate(v_parts):
+            if isinstance(opt, list):
+                res.append(opt[(v_seed + i * 31) % len(opt)])
+            else:
+                res.append(opt)
+                
+        return " ".join(res).format(p_str=p_str, s_str=s_str, degree=degree, house=house, nakshatra_name=nakshatra_name, pada=pada, dignity=dignity)
+
     def get_aspect_variation(aspects, v_seed):
+        prefix = "aspect_indep_" if not aspects else "aspect_infl_"
+        if lang == "ta": prefix = prefix # logic unified
+        
         if not aspects:
-            parts = [["It functions", "This placement works", "The energy operates", "This point exists", "The configuration acts", "The graha behaves", "The natal point acts", "The celestial body works", "The placement functions", "The specific point behaves", "The current energy works", "This planetary setup exists"], ["independently", "on its own", "without interference", "in a self-contained way", "without external aspects", "solitarily", "unbound by aspects", "uniquely", "distinctly", "separately", "autonomously", "freely"], ["as it receives", "receiving", "and is met with", "while lacking", "encountering", "hosting", "showing", "possessing", "maintaining", "demonstrating", "exhibiting", "carrying"], ["no major", "zero", "no significant", "hardly any", "no direct", "none of the", "absolutely no", "quite sparse", "no immediate", "not many", "a lack of", "minimal"], ["aspects.", "planetary gazes.", "incoming aspects.", "external influences.", "drishtis.", "planetary beams.", "aspected gazes.", "direct influences.", "celestial beams.", "outer gazes.", "major drishtis.", "strong aspects."]]
+            parts = [
+                [T[f"{prefix}p1_{i}"] for i in range(1, 4)],
+                [T[f"{prefix}p2_{i}"] for i in range(1, 4)],
+                [T[f"{prefix}p3_{i}"] for i in range(1, 4)],
+                [T[f"{prefix}p4_{i}"] for i in range(1, 4)],
+                [T[f"{prefix}p5_{i}"] for i in range(1, 4)]
+            ]
             return " ".join([p[(v_seed + i * 37) % len(p)] for i, p in enumerate(parts)])
+        
         joined = ", ".join(aspects)
-        parts = [["It is", "The point is", "This configuration is", "We see it is", "The graha is", "The location is", "This placement is", "Your position is", "The natal setup is", "This specific degree is", "The planetary point is", "The mentioned position is"], ["influenced by", "receiving aspects from", "watched by", "subject to gazes from", "affected by", "colored by", "impacted by", "modified by", "aspected by", "shined upon by", "touched by the gaze of", "under the influence of"], [joined + "."], ["This further", "This additionally", "This significantly", "This clearly", "This effectively", "This notably", "This deeply", "This essentially", "This fundamentally", "This primarily", "This arguably", "This certainly"], ["modifies", "colors", "shapes", "impacts", "influences", "alters", "tunes", "refines", "adjusts", "guides", "steers", "defines"], ["the results.", "the outcome.", "its manifestation.", "the vibrational tone.", "the final effect.", "the psychological layer.", "the natal experience.", "the dasha quality.", "the life theme.", "the behavioral pattern.", "the inner drive.", "the external event."]]
-        return " ".join([p[(v_seed + i * 41) % len(p)] for i, p in enumerate(parts)])
+        parts = [
+            [T[f"{prefix}p1_{i}"] for i in range(1, 4)],
+            [joined],
+            [T[f"{prefix}p2_{i}"] for i in range(1, 4)],
+            [T[f"{prefix}p3_{i}"] for i in range(1, 4)],
+            [T[f"{prefix}p4_{i}"] for i in range(1, 4)],
+            [T[f"{prefix}p5_{i}"] for i in range(1, 4)]
+        ]
+        if lang == "en":
+             # Special case for English as joined comes in a different place
+             parts[1] = [joined + "."]
+             
+        return " ".join([p[(v_seed + i * 41) % len(p)] if isinstance(p, list) else p[0] for i, p in enumerate(parts)])
+
     def build_paragraph(p_name, kb_prefix, section_idx):
         p_data = chart.planets.get(p_name)
         if not p_data: return ""
-        house = get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num); retro = "retrograde" if getattr(p_data, 'is_retrograde', False) else "direct"; degree = format_deg(p_data.degree_in_rasi); v_seed = sum(ord(c) * (i+1) for i, c in enumerate(kb_prefix + str(p_name))) + section_idx
-        fact = get_sentence_variation(p_name, house, p_data.rasi_num, degree, p_data.nakshatra.nakshatra_name, p_data.nakshatra.pada, retro, calc_dignity(p_data), v_seed)
+        house = get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num)
+        retro = "retrograde" if getattr(p_data, 'is_retrograde', False) else "direct"
+        degree = format_deg(p_data.degree_in_rasi)
+        v_seed = sum(ord(c) * (i+1) for i, c in enumerate(kb_prefix + str(p_name))) + section_idx
+        
+        fact_text = get_sentence_variation(p_name, house, p_data.rasi_num, degree, pl(p_data.nakshatra.nakshatra_name), p_data.nakshatra.pada, retro, calc_dignity(p_data), v_seed)
         aspects = []
         for a_name, a_data in chart.planets.items():
             if a_name != p_name and check_aspect(a_data, p_data.rasi_num):
-                a_house = get_house_dist(a_data.rasi_num, chart.ascendant.rasi_num); aspects.append(f"{pl(a_name)} from House {a_house} ({format_deg(a_data.degree_in_rasi)})")
-        seen_by = get_aspect_variation(aspects, v_seed); meaning = get_kb(f"{kb_prefix}_{p_name.name}", f"This placement indicates a specific karmic and psychological pattern that influences your approach to {p_name.name} related matters.")
-        t_parts = [["Significant", "Key", "Notable", "Life-changing", "Observable", "The primary"], ["results", "effects", "outcomes", "events", "promises", "manifestations"], ["of this", "tied to this", "linked to this", "from this"], ["celestial", "planetary", "astrological", "cosmic"], ["setup", "signature", "configuration", "placement"], ["unfold", "mature", "activate", "appear", "trigger"], ["during the", "throughout the", "within the"], [f"{pl(p_name)} periods.", f"{pl(p_name)} dasha cycles.", f"timeframe of {pl(p_name)}."]]
-        timing = " ".join([p[(v_seed + i * 17) % len(p)] for i, p in enumerate(t_parts)])
-        p_parts = [["We suggest", "It is helpful to", "Consider", "One may", "Traditional wisdom suggests"], ["fostering", "developing", "bringing", "focusing", "maintaining"], ["awareness", "patience", "discipline", "conscious intent"], ["toward", "on", "regarding"], [f"House {house} themes.", f"the affairs of your {house} House.", f"matters of the {house} House."]]
-        practice = " ".join([p[(v_seed + i * 19) % len(p)] for i, p in enumerate(p_parts)])
-        return f"<div style='margin-bottom: 15px; border-left: 3px solid #ccc; padding-left: 10px;'><p data-rule-id='{kb_prefix}_{p_name.name}'>{fact} {seen_by} {meaning} {timing} {practice}</p></div>"
+                a_house = get_house_dist(a_data.rasi_num, chart.ascendant.rasi_num)
+                aspects.append(f"{pl(a_name)} ({a_house}-{T['house_label']})")
+        seen_by_text = get_aspect_variation(aspects, v_seed)
+        meaning_text = get_kb(f"{kb_prefix}_{p_name.name}_{house}_MEANING", f"Detailed interpretation for {pl(p_name)} in House {house} is influenced by its specific placement.")
+        timing_text = get_kb(f"{kb_prefix}_{p_name.name}_{house}_TIMING", f"Timing for {pl(p_name)} in House {house} is critical during its dasha periods.")
+        practice_text = get_kb(f"{kb_prefix}_{p_name.name}_{house}_PRACTICE", f"Practice for {pl(p_name)} in House {house} involves focusing on related themes.")
+        
+        return f"""<div style='margin-bottom: 25px;'>
+            <h4>{T['fact_label']}</h4><p>{fact_text}</p>
+            <h4>{T['seen_by_label']}</h4><p>{seen_by_text}</p>
+            <h4>{T['meaning_label']}</h4><p>{meaning_text}</p>
+            <h4>{T['timing_label']}</h4><p>{timing_text}</p>
+            <h4>{T['practice_label']}</h4><p>{practice_text}</p>
+        </div>"""
 
     html = f"""<!DOCTYPE html>
-    <html lang="{lang}"><head><meta charset="UTF-8"><style>@font-face {{ font-family: 'Noto Sans Tamil'; src: url('file://{font_path}') format('truetype'); }}
+    <html lang="{lang}"><head><meta charset="UTF-8"><style>
+    @font-face {{ font-family: 'Noto Sans Tamil'; src: url('file://{font_path}') format('truetype'); }}
     body {{ font-family: 'Noto Sans Tamil', 'Inter', sans-serif; margin: 40px; line-height: 1.6; color: #333; }}
     h1 {{ text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; }}
     h2 {{ color: #1a1a1a; border-left: 5px solid #1a1a1a; padding-left: 10px; margin-top: 30px; }}
-    .section {{ margin-bottom: 40px; page-break-after: always; }}
+    .section {{ margin-bottom: 40px; }}
+    .page-break {{ page-break-after: always; }}
     table {{ width: 100%; border-collapse: collapse; margin-bottom: 20px; }}
     th, td {{ border: 1px solid #000; padding: 8px; text-align: left; }}
     th {{ background-color: #f2f2f2; }}
     .red {{ color: red; font-weight: bold; }} .green {{ color: green; font-weight: bold; }} .amber {{ color: orange; font-weight: bold; }}
     </style></head><body>
-    <div class="section"><h1>Jyotish Cosmos Report (ஜோதிட பிரபஞ்சம்)</h1>
-    <p><i>Disclaimer: This is a reflective and educational tool designed to help you understand traditional Vedic astrology concepts. It is not medical, legal, financial, or psychological advice. Astrology is a belief-based framework.</i></p>
-    <h2>1. User details</h2>
+    <div class="section"><h1>{T['report_title']}</h1>
+    <p><i>{T['disclaimer']}</i></p>
+    <div class='page-break'></div>
+    <h2>{T['section_1_title']}</h2>
     <table style="width: auto;">
-    <tr><td><strong>Name:</strong></td><td>{bd.name if bd else 'Unknown'}</td></tr>
-    <tr><td><strong>Gender:</strong></td><td>{bd.gender.value if bd else 'Unknown'}</td></tr>
-    <tr><td><strong>Date of Birth:</strong></td><td>{f'{bd.year}-{bd.month:02d}-{bd.day:02d}' if bd else 'Unknown'}</td></tr>
-    <tr><td><strong>Time of Birth:</strong></td><td>{f'{bd.hour:02d}:{bd.minute:02d}' if bd else 'Unknown'}</td></tr>
-    <tr><td><strong>Place of Birth:</strong></td><td>{getattr(bd, 'place', 'Unknown') if bd else 'Unknown'}</td></tr>
-    <tr><td><strong>Timezone Offset:</strong></td><td>{chart.tz_str} ({chart.tz_offset_hours} hours from UTC)</td></tr>
-    <tr><td><strong>Julian Day (UT):</strong></td><td>{chart.julian_day_ut:.6f}</td></tr>
-    <tr><td><strong>Ayanamsa:</strong></td><td>Lahiri ({format_deg(chart.ayanamsa)})</td></tr>
+    <tr><td><strong>{T['name']}:</strong></td><td>{bd.name if bd else 'Unknown'}</td></tr>
+    <tr><td><strong>{T['gender']}:</strong></td><td>{pl(bd.gender.value) if bd else 'Unknown'}</td></tr>
+    <tr><td><strong>{T['dob']}:</strong></td><td>{f'{bd.year}-{bd.month:02d}-{bd.day:02d}' if bd else 'Unknown'}</td></tr>
+    <tr><td><strong>{T['tob']}:</strong></td><td>{f'{bd.hour:02d}:{bd.minute:02d}' if bd else 'Unknown'}</td></tr>
+    <tr><td><strong>{T['pob']}:</strong></td><td>{getattr(bd, 'place', 'Unknown') if bd else 'Unknown'}</td></tr>
+    <tr><td><strong>{T['tz_offset']}:</strong></td><td>{chart.tz_str} ({chart.tz_offset_hours} hours from UTC)</td></tr>
+    <tr><td><strong>{T['jd']}:</strong></td><td>{chart.julian_day_ut:.6f}</td></tr>
+    <tr><td><strong>{T['ayanamsa']}:</strong></td><td>Lahiri ({format_deg(chart.ayanamsa)})</td></tr>
     </table>
-    <p><strong>Astro-Psychological Summary:</strong></p>
-    <ul><li><strong>Lagna (Ascendant) in {sn(chart.ascendant.rasi_num)}:</strong> This represents your physical body and core self.</li>
-    <li><strong>Moon in {sn(chart.planets[PlanetName.MOON].rasi_num)} ({chart.planets[PlanetName.MOON].nakshatra.nakshatra_name} Nakshatra):</strong> Governs your mind and emotions.</li>
-    <li><strong>Sun in {sn(chart.planets[PlanetName.SUN].rasi_num)}:</strong> Represents your soul and core identity.</li></ul>
-    <p>The <strong>Julian Day</strong> is used for precise orbital calculations. The <strong>Ayanamsa</strong> (Lahiri) ensures sidereal accuracy as per South Indian tradition.</p></div>
-    <div class="section"><h2>2. Charts</h2>
-    <p>The South Indian format presents signs clockwise starting from Aries (top left second box).</p>
-    {generate_svg_chart(chart, "Rasi Chart (D1)", False, lang)}<br/>
-    {generate_svg_chart(chart, "Navamsa Chart (D9)", True, lang)}
-    <h3>House Analysis</h3>
-    <p>Each house represents an area of life. Below are occupied houses in your chart.</p>"""
+    <p>{T['jd_expl']}</p>
+    <p>{T['chart_summary_expl']}</p>    <h3>{T['summary_title']}</h3>
+    <ul>
+    <li>{T['lagna_summary'].format(sign=sn(chart.ascendant.rasi_num))}</li>
+    <li>{T['moon_summary'].format(sign=sn(chart.planets[PlanetName.MOON].rasi_num), nak=pl(chart.planets[PlanetName.MOON].nakshatra.nakshatra_name))}</li>
+    <li>{T['sun_summary'].format(sign=sn(chart.planets[PlanetName.SUN].rasi_num))}</li>
+    </ul>
+    </div>
+    <div class='page-break'></div>
+    <div class="section"><h2>{T['section_2_title']}</h2>
+    <p>{T['chart_desc']}</p>
+    {generate_svg_chart(chart, T['rasi_chart'], False, lang)}<br/>
+    {generate_svg_chart(chart, T['navamsa_chart'], True, lang)}
+    <div class='page-break'></div>
+    <h3>{T['house_analysis_title']}</h3>
+    <p>{T['house_analysis_desc']}</p>"""
+    
     for h in range(1, 13):
-        occupants = [p_name for p_name, p_data in chart.planets.items() if get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num) == h]
-        if occupants:
-            occ_str = ", ".join([pl(p) for p in occupants]); html += f"<h4>House {h} ({sn(get_house_sign(chart.ascendant.rasi_num, h))})</h4>"
-            html += f"<p>This house is occupied by {occ_str}. {get_kb(f'KB_HOUSE_OCC_{h}', 'The presence of these planets here activates specific life lessons.')}</p>"
-            for p in occupants: html += build_paragraph(p, "KB_HOUSE_DETAIL", h)
-    html += """</div><div class="section"><h2>3. Prasna (Horary Astrology)</h2>
-    <p>Prasna captures the celestial energy of a specific moment/question.</p>"""
-    prasna = evaluate_prasna(chart, 1)
-    html += f"<p>Lagna Lord ({pl(prasna['lagna_lord'])}) and House Lord ({pl(prasna['karya_lord'])}).</p><p><strong>Verdict:</strong> {prasna['outcome']}</p><ul>"
-    for r in prasna['reasons']: html += f"<li>{r}</li>"
-    html += """</ul><p>A 'Yes' requires strong connections; 'Delayed' suggests obstacles; 'No' suggests non-supportive alignment.</p></div>
-    <div class="section"><h2>4. Planet Positions</h2><table><tr><th>Planet</th><th>Degree</th><th>Rasi</th><th>Rasi Lord</th><th>House</th><th>Nakshatra</th><th>Pada</th><th>Nak. Lord</th><th>Retro</th><th>Dignity</th></tr>"""
+        occ_names = [p_name for p_name, p_data in chart.planets.items() if get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num) == h]
+        if occ_names:
+            occ_str = ", ".join([pl(p) for p in occ_names])
+            html += f"<h4>{T['house_label']} {h} ({sn(get_house_sign(chart.ascendant.rasi_num, h))})</h4>"
+            html += f"<p>{T['occupied_by']} {occ_str}. {get_house_meaning(h, lang)}</p>"
+            for p in occ_names: html += build_paragraph(p, "KB_PLANET_IN_HOUSE", h)
+
+    html += f"""</div><div class='page-break'></div><div class="section"><h2>{T['section_3_title']}</h2>
+    <p>{T['prasna_desc']}</p>
+    <p>{T['prasna_expl']}</p>"""
+    now_dt = datetime.datetime.now(datetime.timezone.utc)
+    # Prasna: cast for current moment, but use the provided place from birth data as a reference if it's the "moment/place of question"
+    prasna_bd = BirthData(name="Prasna", gender=bd.gender if bd else Gender.MALE, year=now_dt.year, month=now_dt.month, day=now_dt.day, hour=now_dt.hour, minute=now_dt.minute, place=bd.place if bd else "Current Location", lat=bd.lat if bd else 0, lon=bd.lon if bd else 0, tz_offset_hours=0)
+    prasna_chart = generate_chart(prasna_bd); prasna_res = evaluate_prasna(prasna_chart, 1, lang)
+    html += f"""<p>{T['prasna_lagna_lord'].format(lagna_lord=pl(prasna_res['lagna_lord']), karya_lord=pl(prasna_res['karya_lord']))}</p><p><strong>{T['verdict']}:</strong> {prasna_res['outcome']}</p><ul>"""
+    for r in prasna_res['reasons']: html += f"<li>{r}</li>"
+    html += f"</ul></div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_4_title']}</h2>
+    <table><tr><th>{T['planet']}</th><th>{T['degree_label']}</th><th>{T['rasi_label']}</th><th>{T['rasi_lord_label']}</th><th>{T['house_label']}</th><th>{T['nakshatra_label']}</th><th>{T['pada_label']}</th><th>{T['nak_lord_label']}</th><th>{T['retro_label']}</th><th>{T['dignity_label']}</th></tr>"""
     for p_name, p_data in chart.planets.items():
-        house = get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num); r_lord = RASI_LORDS[p_data.rasi]; dig = calc_dignity(p_data); retro = "Yes" if getattr(p_data, 'is_retrograde', False) else "No"
-        html += f"<tr><td>{pl(p_name)}</td><td>{format_deg(p_data.degree_in_rasi)}</td><td>{sn(p_data.rasi_num)}</td><td>{pl(r_lord)}</td><td>{house}</td><td>{p_data.nakshatra.nakshatra_name}</td><td>{p_data.nakshatra.pada}</td><td>{pl(p_data.nakshatra.lord)}</td><td>{retro}</td><td>{dig}</td></tr>"
-    html += """</table><h3>Planetary Deep-Dive</h3>"""
-    for idx, p_name in enumerate(chart.planets): html += f"<h4>{pl(p_name)}</h4>" + build_paragraph(p_name, "KB_PLANET_ANALYSIS", 20 + idx)
-    html += """</div><div class="section"><h2>5. Dasha-Bhukti (Life Timeline)</h2>
-    <p>The Vimshottari Dasha system maps life events over 120 years.</p>"""
-    import datetime; now = datetime.datetime.now(); moon_nak = chart.planets[PlanetName.MOON].nakshatra; dashas = calculate_vimshottari(moon_nak.lord, moon_nak.degree_in_nakshatra, chart.julian_day_ut); roles = get_functional_roles(chart.ascendant.rasi_num)
-    def get_md_roles(p):
-        r = []; 
+        h_idx = get_house_dist(p_data.rasi_num, chart.ascendant.rasi_num); r_lord = RASI_LORDS[p_data.rasi]; dig = calc_dignity(p_data); retro = T['yes'] if getattr(p_data, 'is_retrograde', False) else T['no']
+        html += f"<tr><td>{pl(p_name)}</td><td>{format_deg(p_data.degree_in_rasi)}</td><td>{sn(p_data.rasi_num)}</td><td>{pl(r_lord)}</td><td>{h_idx}</td><td>{pl(p_data.nakshatra.nakshatra_name)}</td><td>{p_data.nakshatra.pada}</td><td>{pl(p_data.nakshatra.lord)}</td><td>{retro}</td><td>{dig}</td></tr>"
+    html += f"</table><h3>{T['deep_dive_title']}</h3>"
+    for p_name in chart.planets: 
+        html += f"<h4>{pl(p_name)}</h4>"
+        html += build_paragraph(p_name, "KB_PLANET_DETAIL", 200)
+    html += "</div><div class='page-break'></div>"
+
+    moon_nak = chart.planets[PlanetName.MOON].nakshatra; dashas = calculate_vimshottari(moon_nak.lord, moon_nak.degree_in_nakshatra, chart.julian_day_ut); roles = get_functional_roles(chart.ascendant.rasi_num)
+    def get_p_roles(p):
+        r = []
         if p in roles["Yogakarakas"]: r.append("Yogakaraka")
         if p in roles["Marakas"]: r.append("Maraka")
         if p == roles["Badhakesh"]: r.append("Badhaka")
         return r
-    for md in dashas:
-        html += f"<h3 style='background-color: #eee; padding: 5px;'>Mahadasha: {pl(md.lord)} ({md.start_date} to {md.end_date})</h3>\n"
-        if not hasattr(md, 'sub_periods') or not md.sub_periods: continue
-        html += "<table><tr><th>Antardasha</th><th>Dates</th><th>Vibrational Score</th><th>Reason</th></tr>"
+    html += f"""<div class="section"><h2>{T['section_5_title']}</h2><p>{T['dasha_desc']}</p>"""
+    now = datetime.datetime.now()
+    current_md_idx = 0
+    for i, md in enumerate(dashas):
+        try:
+            sy = int(md.start_date.split("-")[0]); ey = int(md.end_date.split("-")[0])
+            if sy <= now.year <= ey: current_md_idx = i; break
+        except: pass
+    
+    for i, md in enumerate(dashas):
+        html += f"<h3 style='background-color: #eee; padding: 5px;'>{T['mahadasha']}: {pl(md.lord)} ({md.start_date} to {md.end_date})</h3>"
+        show_ads = (i >= current_md_idx and i <= current_md_idx + 2)
+        if not show_ads or not hasattr(md, 'sub_periods') or not md.sub_periods:
+             html += f"<p>{T['md_period_expl'].format(md_lord=pl(md.lord))}</p>"
+             continue
+             
+        html += f"<table><tr><th>{T['antardasha']}</th><th>{T['dates']}</th><th>{T['vibrational_score']}</th><th>{T['reason']}</th></tr>"
         for ad in md.sub_periods:
             md_p = chart.planets[md.lord]; ad_p = chart.planets[ad.lord]; nat = NAISARGIKA_MAITRI[md.lord].get(ad.lord, "Neutral"); tat = get_tatkalika_maitri(md_p.rasi_num, ad_p.rasi_num); rel = get_panchadha_maitri(nat, tat)
-            score = compute_timing_score(md.lord, ad.lord, get_md_roles(md.lord), get_md_roles(ad.lord), calc_dignity(md_p), calc_dignity(ad_p), get_house_dist(md_p.rasi_num, chart.ascendant.rasi_num), get_house_dist(ad_p.rasi_num, chart.ascendant.rasi_num), rel)
-            color = get_period_color(score)
-            def get_varied_reason(score, md_lord, ad_lord, ad_roles, ad_start):
-                v_salt = sum(ord(c) * (i+1) for i, c in enumerate(str(md_lord) + str(ad_lord) + str(ad_start))) + score
-                if score >= 3: parts = [["Harmony", "Balance", "Flow", "Synergy", "Alignment", "Concord", "Resonance"], ["between", "of", "linking", "connecting", "uniting", "binding", "joining"], [pl(md_lord), "the major lord", "the period ruler", "the current dasha lord", "the main graha"], ["and", "with", "alongside", "in tandem with"], [pl(ad_lord), "the sub-lord", "the active planet", "the minor ruler", "the bhukti lord"], ["is excellent.", "brings progress.", "is highly supportive.", "is auspicious.", "is beneficial.", "promotes growth."]]
-                elif score <= -2: parts = [["Friction", "Tension", "Challenge", "Karmic weight", "Resistance", "Pressure", "Obstacle"], ["characterizes the", "is seen in the", "marks the", "defines the", "shapes this", "colors the"], [pl(md_lord), "major period", "ruling cycle", "dasha window", "timeframe"], ["relative to", "interacting with", "competing with", "straining against"], [pl(ad_lord), "the sub-period", "the sub-lord", "the bhukti lord", "the minor planet"], ["now.", "at this time.", "currently.", "in this phase.", "for now.", "today."]]
-                else: parts = [["Steady", "Moderate", "Neutral", "Balanced", "Stable", "Consistent", "Ordinary"], ["energy", "vibration", "output", "manifestation", "quality", "tone", "atmosphere"], ["from", "due to", "resulting from", "caused by", "arising from"], [pl(md_lord), "the dasha lord", "the primary ruler", "the main influence"], ["and", "with", "coupled with", "combined with"], [pl(ad_lord), "is observed.", "continues.", "is present.", "is felt.", "is noted.", "persists."]]
-                res = " ".join([p[v_salt % len(p)] for p in parts])
-                if "Yogakaraka" in ad_roles: res += " " + " ".join([p[(v_salt+1) % len(p)] for p in [[pl(ad_lord), "The sub-lord", "This planet", "The bhukti ruler"], ["acts as", "functions as", "serves as", "operates as", "manifests as"], ["a Yogakaraka", "a fortune-bringer", "a powerful ally", "a source of luck"], ["for your", "in this", "within your"], ["specific Lagna.", "unique chart.", "life path.", "destiny."]]])
-                elif "Maraka" in ad_roles: res += " " + " ".join([p[(v_salt+2) % len(p)] for p in [[pl(ad_lord), "The planet", "The active sub-lord", "The bhukti lord"], ["carries", "holds", "manifests", "brings", "exhibits"], ["Maraka", "heavy", "transformative", "intense"], ["influences", "energies", "vibrations", "lessons"], ["at present.", "in this cycle.", "currently.", "now."]]])
-                return res
-            reason = get_varied_reason(score, md.lord, ad.lord, ad_lord_roles, ad.start_date); is_current = False
+            score = compute_timing_score(md.lord, ad.lord, get_p_roles(md.lord), get_p_roles(ad.lord), calc_dignity(md_p), calc_dignity(ad_p), get_house_dist(md_p.rasi_num, chart.ascendant.rasi_num), get_house_dist(ad_p.rasi_num, chart.ascendant.rasi_num), rel); color = get_period_color(score); is_current_ad = False
             try:
                 start_y = int(ad.start_date.split("-")[0]); end_y = int(ad.end_date.split("-")[0])
-                if start_y <= now.year <= end_y: is_current = True
+                if start_y <= now.year <= end_y and i == current_md_idx: is_current_ad = True
             except: pass
-            row_style = "style='background-color: #ffffcc;'" if is_current else ""
-            html += f"<tr {row_style}><td>{pl(ad.lord)}{' (Current)' if is_current else ''}</td><td>{ad.start_date} to {ad.end_date}</td><td class='{color.lower()}'>{score} ({color})</td><td>{reason}</td></tr>"
-            show_pd = False
-            try:
-                if end_y >= now.year and (start_y <= now.year + 2): show_pd = True
-            except: pass
-            if show_pd and hasattr(ad, 'sub_periods') and ad.sub_periods:
-                html += "<tr><td colspan='4' style='font-size: 0.9em; padding-left: 20px;'><p><strong>Pratyantardasha:</strong></p><ul style='column-count: 2;'>"
-                for pd in ad.sub_periods: html += f"<li>{pl(pd.lord)}: {pd.start_date} to {pd.end_date}</li>"
+            row_style = "style='background-color: #ffffcc;'" if is_current_ad else ""; reason = f"{pl(md.lord)} - {pl(ad.lord)} period influence."
+            html += f"<tr {row_style}><td>{pl(ad.lord)} {' ' + T['current'] if is_current_ad else ''}</td><td>{ad.start_date} to {ad.end_date}</td><td class='{color.lower()}'>{score} ({color})</td><td>{reason}</td></tr>"
+            action_text = T['ad_action'] if color == 'GREEN' else T['ad_careful_observation']
+            ad_text = T['ad_expl'].format(md_lord=pl(md.lord), ad_lord=pl(ad.lord), house=get_house_dist(ad_p.rasi_num, chart.ascendant.rasi_num), color=color, score=score, sign=sn(ad_p.rasi_num), action=action_text)
+            html += f"<tr><td colspan='4'><p style='font-size:0.95em;'>{ad_text}</p></td></tr>"
+            if is_current_ad and hasattr(ad, 'sub_periods') and ad.sub_periods:
+                html += f"<tr><td colspan='4' style='font-size: 0.9em; padding-left: 20px;'><strong>{T['pratyantardasha']}:</strong><ul>"
+                for pd in ad.sub_periods:
+                    html += f"<li>{pl(pd.lord)} ({pd.start_date} to {pd.end_date}): Micro-period of {pl(pd.lord)} acts as a catalyst for day-to-day events.</li>"
                 html += "</ul></td></tr>"
-        html += "</table>\n"
-    html += """</div><div class="section"><h2>6. 7 Chara Karakas</h2><p>Soul-level lessons based on planetary degrees.</p>"""
+        html += "</table>"
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_6_title']}</h2><p>{T['chara_desc']}</p>"""
     ck = get_chara_karakas(chart.planets)
     for karaka, p_name in ck.items():
-        if p_name: html += f"<h3>{karaka} ({pl(p_name)})</h3>" + build_paragraph(p_name, "KB_CHARA_" + karaka.upper(), 0)
-    html += """</div><div class="section"><h2>7. Sthira Karakas</h2><p>Fixed significators for specific life roles.</p>"""
-    for idx, p_name in enumerate([PlanetName.SUN, PlanetName.MOON, PlanetName.MARS, PlanetName.MERCURY, PlanetName.JUPITER, PlanetName.VENUS, PlanetName.SATURN]):
-        html += f"<h3>{pl(p_name)}</h3>" + build_paragraph(p_name, "KB_STHIRA", 1 + idx)
-    html += """</div><div class="section"><h2>8. Functional roles</h2><p>Lagna-specific favorable or challenging roles.</p>"""
-    for idx, p_name in enumerate([PlanetName.SUN, PlanetName.MOON, PlanetName.MARS, PlanetName.MERCURY, PlanetName.JUPITER, PlanetName.VENUS, PlanetName.SATURN]):
-        html += f"<h3>{pl(p_name)}</h3>" + build_paragraph(p_name, "KB_ROLE", 2 + idx)
-    html += """</div><div class="section"><h2>9. Bhava Karakas</h2><p>Natural significators of the 12 houses.</p>"""
-    for idx, p_name in enumerate(chart.planets):
-        html += f"<h3>{pl(p_name)}</h3>" + build_paragraph(p_name, "KB_PLANET_IN_HOUSE", 3 + idx)
-    html += """</div><div class="section"><h2>10. Karmic & Subconscious drivers</h2><p>The Rahu/Ketu axis indicates your karmic growth areas.</p>"""
-    html += f"<h3>{pl(PlanetName.RAHU)}</h3>" + build_paragraph(PlanetName.RAHU, "KB_KARMIC", 4)
-    html += f"<h3>{pl(PlanetName.KETU)}</h3>" + build_paragraph(PlanetName.KETU, "KB_KARMIC", 5)
-    html += """</div><div class="section"><h2>11. Life-area forecasts</h2><p>Forecast for the next 15 years.</p>"""
-    area_defs = {"Career": {"houses": [10, 1], "planets": [PlanetName.SUN, PlanetName.SATURN]}, "Business": {"houses": [7, 10, 11], "planets": [PlanetName.MERCURY]}, "Love & Relationships": {"houses": [5, 7], "planets": [PlanetName.VENUS]}, "Family & Home": {"houses": [2, 4], "planets": [PlanetName.MOON]}, "Travel & Foreign Lands": {"houses": [3, 9, 12], "planets": [PlanetName.RAHU]}, "Spiritual Path": {"houses": [9, 12], "planets": [PlanetName.JUPITER, PlanetName.KETU]}}
-    for area, defs in area_defs.items():
-        html += f"<h3>{area}</h3>"
-        rel_planets = defs["planets"]; html += f"<p>For {area.lower()}, we look at Houses {', '.join(map(str, defs['houses']))} and {', '.join([pl(p) for p in rel_planets])}.</p>"
-        windows = []
-        for md in dashas:
-            try: md_y = int(md.start_date.split("-")[0])
-            except: continue
-            if md_y > now.year + 15: continue
-            for ad in md.sub_periods:
-                try: ad_start_y = int(ad.start_date.split("-")[0]); ad_end_y = int(ad.end_date.split("-")[0])
-                except: continue
-                if ad_end_y < now.year: continue
-                if ad_start_y > now.year + 15: continue
-                is_relevant = (md.lord in rel_planets or ad.lord in rel_planets)
-                md_p = chart.planets[md.lord]; ad_p = chart.planets[ad.lord]; nat = NAISARGIKA_MAITRI[md.lord].get(ad.lord, "Neutral"); tat = get_tatkalika_maitri(md_p.rasi_num, ad_p.rasi_num); rel = get_panchadha_maitri(nat, tat)
-                score = compute_timing_score(md.lord, ad.lord, get_md_roles(md.lord), get_md_roles(ad.lord), calc_dignity(md_p), calc_dignity(ad_p), get_house_dist(md_p.rasi_num, chart.ascendant.rasi_num), get_house_dist(ad_p.rasi_num, chart.ascendant.rasi_num), rel)
-                color = get_period_color(score); guidance = {"GREEN": ["Push forward.", "Take calculated risks.", "An ideal time for action.", "Expand your horizons.", "Confidence will pay off.", "Seize the day.", "Move with purpose.", "Growth is indicated.", "A time to shine.", "Advance your goals."], "AMBER": ["Proceed with caution.", "Maintain steady effort.", "Consolidate your gains.", "Plan for the future.", "Stay consistent.", "Avoid major leaps.", "Keep a steady pace.", "Observe and wait.", "Stabilize your position.", "Maintain balance."], "RED": ["Slow down and reflect.", "Avoid impulsive moves.", "Focus on introspection.", "Conserve your energy.", "Be patient with delays.", "Wait for better timing.", "A time for rest.", "Seek inner clarity.", "Avoid heavy commitments.", "Stay grounded."]}
-                v_salt_g = ord(ad.start_date[-1]) + ord(ad.end_date[-1]) + ord(area[0]); g_str = guidance[color][v_salt_g % len(guidance[color])]
-                if is_relevant or color != "AMBER": windows.append((ad.start_date, ad.end_date, color, f"{pl(md.lord)} - {pl(ad.lord)} period", g_str))
-        if windows:
-            html += "<ul>"
-            for start, end, color, reason, g_str in windows[:10]: html += f"<li><span class='{color.lower()}'><strong>{color}</strong></span>: {start} to {end} ({reason}). Guidance: {g_str}</li>"
-            html += "</ul>"
-        else: html += "<p>A stable energy is indicated.</p>"
-    html += """</div><div class="section"><h2>Appendix: Glossary & Methodology</h2>
-    <p>Calculations rely on Swiss Ephemeris (Lahiri, Mean Node). 365.2425-day year used for dashas.</p></div></body></html>"""
+        if p_name: html += f"<h3>{karaka} ({pl(p_name)})</h3>" + build_paragraph(p_name, f"KB_CHARA_{karaka.upper()}", 0)
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_7_title']}</h2><p>{T['sthira_desc']}</p>"""
+    for p_name in [PlanetName.SUN, PlanetName.MOON, PlanetName.MARS, PlanetName.MERCURY, PlanetName.JUPITER, PlanetName.VENUS, PlanetName.SATURN]:
+        html += f"<h3>{pl(p_name)}</h3>" + build_paragraph(p_name, "KB_STHIRA", 0)
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_8_title']}</h2><p>{T['functional_desc']}</p>"""
+    for p_name in [PlanetName.SUN, PlanetName.MOON, PlanetName.MARS, PlanetName.MERCURY, PlanetName.JUPITER, PlanetName.VENUS, PlanetName.SATURN]:
+        html += f"<h3>{pl(p_name)}</h3>" + build_paragraph(p_name, "KB_ROLE", 0)
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_9_title']}</h2><p>{T['bhava_desc']}</p>"""
+    for h in range(1, 13):
+        karaka = {1: PlanetName.SUN, 2: PlanetName.JUPITER, 3: PlanetName.MARS, 4: PlanetName.MOON, 5: PlanetName.JUPITER, 6: PlanetName.SATURN, 7: PlanetName.VENUS, 8: PlanetName.SATURN, 9: PlanetName.JUPITER, 10: PlanetName.MERCURY, 11: PlanetName.JUPITER, 12: PlanetName.SATURN}[h]
+        html += f"<h3>{T['house_label']} {h} ({pl(karaka)} Karaka)</h3>" + build_paragraph(karaka, "KB_BHAVA", h)
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_10_title']}</h2><p>{T['karmic_desc']}</p>"""
+    html += f"<h3>{pl(PlanetName.RAHU)}</h3>" + build_paragraph(PlanetName.RAHU, "KB_KARMIC", 0)
+    html += f"<h3>{pl(PlanetName.KETU)}</h3>" + build_paragraph(PlanetName.KETU, "KB_KARMIC", 0)
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['section_11_title']}</h2><p>{T['life_desc']}</p>"""
+    for area in ["Career", "Business", "Love", "Family", "Travel", "Spiritual"]:
+        html += f"<h3>{area}</h3>" + get_kb(f"KB_LIFE_{area.upper()}", "Detailed forecast for this area.")
+    html += "</div><div class='page-break'></div>"
+
+    html += f"""<div class="section"><h2>{T['appendix_title']}</h2><p>{T['appendix_desc']}</p></div></body></html>"""
     return html

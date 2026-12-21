@@ -1,43 +1,23 @@
-import PyPDF2
-import re
+import fitz
 from collections import Counter
 
-def get_sentence_templates(text):
-    # Split into sentences
-    sentences = re.split(r'[.!?]\s+', text)
-    templates = []
-    for s in sentences:
-        s = s.strip()
-        if not s: continue
-        # Replace numbers
-        s = re.sub(r'\d+', 'NUM', s)
-        # Replace common planet names
-        planets = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
-        for p in planets:
-            s = s.replace(p, 'PLANET')
-        # Replace Rasi names
-        rasis = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
-        for r in rasis:
-            s = s.replace(r, 'RASI')
-        templates.append(s)
-    return templates
-
 def check_repeats(path):
-    print(f"Checking repeats in {path}...")
-    reader = PyPDF2.PdfReader(path)
-    full_text = ""
-    for page in reader.pages:
-        full_text += page.extract_text() + "\n"
+    doc = fitz.open(path)
+    lines = []
+    for page in doc:
+        text = page.get_text()
+        for line in text.split('\n'):
+            line = line.strip()
+            if len(line) > 50: # Longer lines are more likely to be templates
+                lines.append(line)
     
-    templates = get_sentence_templates(full_text)
-    counts = Counter(templates)
-    
-    repeated = [(t, c) for t, c in counts.items() if c > 3]
-    if repeated:
-        print(f"  Found {len(repeated)} templates repeated more than 3 times.")
-        for t, c in sorted(repeated, key=lambda x: x[1], reverse=True)[:5]:
-            print(f"    ({c} times): {t}")
-    else:
-        print("  No template repeats found.")
+    counts = Counter(lines)
+    repeated = [line for line, count in counts.items() if count > 3]
+    print(f"File: {path}")
+    print(f"Number of repeated templates (>3 times): {len(repeated)}")
+    for line in sorted(repeated, key=lambda x: counts[x], reverse=True)[:10]:
+        print(f"  [{counts[line]} times]: {line[:100]}")
 
 check_repeats("reports/real_sreegeethesh_en.pdf")
+print("-" * 20)
+check_repeats("reports/real_sreegeethesh_ta.pdf")

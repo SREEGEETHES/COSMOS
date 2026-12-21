@@ -91,18 +91,15 @@ Status: **COMPLETED**
 Status: **COMPLETED**
 
 
-## Principal QA Auditor (Iteration 1)
-- Rasterized reports/real_sreegeethesh_en.pdf and _ta.pdf via fitz (pdftoppm missing).
-- Verified 11 sections order in English report.
-- Verified absence of "PlanetName." strings.
-- Identified major failures:
-    - Page count (17/15 pages) vs requirement (>= 60 pages).
-    - Tamil report is not localized (English headers and narratives).
-    - Heavy template repetition (> 3 times).
-    - Charts missing Nakshatra labels.
-    - Prasna lacks horary integrity.
-    - KB rules are highly repetitive/padded.
-- Updated QA_ISSUES.md with critical blockers.
-- **DONE.flag not created.**
-
-Status: **FAILED AUDIT**
+## Principal QA Auditor (Iteration 2)
+- Rasterized reports using `fitz` (due to `pdftoppm` absence).
+- Verified 11 sections order: English is correct, Tamil is broken by font rendering in Section 2.
+- Verified absence of 'PlanetName.' strings.
+- **MAJOR FAILURES:**
+    - **Page Count:** EN (53), TA (48) < 60 required.
+    - **Tamil Font Rendering:** 322 NULL characters found, rendering report unreadable in parts.
+    - **Localization:** Report remains significantly in English (Life Areas, Dasha reasons, etc.).
+    - **Template Repetition:** Severe repetition (> 20 times for some templates).
+    - **Crashes:** `calc_dignity` crashes for planets in own sign.
+    - **Tests:** Core unit tests failing.
+- **DONE.flag NOT created.**
