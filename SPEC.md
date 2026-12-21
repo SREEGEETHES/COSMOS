@@ -1,0 +1,151 @@
+# PRODUCT: "Jyotish Cosmos" (ஜோதிட பிரபஞ்சம்) – Bilingual Tamil/English Gamified AR/VR Vedic (South Indian) Astro-Psychology App + Detailed PDF Report
+
+## 0. VISION & LANGUAGE
+A web app that teaches South Indian Vedic astrology + astro-psychology. Default language is Tamil (ta) with an instant English (en) toggle.
+The user enters birth details and then PLAYS through an interactive 3D/AR/VR experience (NOT a 360 video) standing at the centre of their own birth sky.
+They then get a very long, plain-language PDF report (Tamil or English). Audience: complete beginners who know zero astrology.
+Every claim in the report must cite the exact planet, degree, sign, house, aspect, nakshatra, or dasha that causes it.
+
+## 1. HARD RULES
+1. NO sudo. Python deps in .venv. Node via nvm (Node 20). Stay inside ~/cosmic-vedic.
+2. ZERO MOCK DATA / FAKE STUBS. All positions come from Swiss Ephemeris (pyswisseph, files in ./ephe, Moshier fallback).
+   No hardcoded chart JSON in app code. Test fixtures live ONLY under tests/fixtures and are labelled as fixtures.
+   Isolate the ephemeris behind backend/engine/ephe_adapter.py so another engine can be swapped in for commercial release
+   (pyswisseph is AGPL; document this in docs/SOURCES.md).
+3. Never git push. Commit locally each iteration (git add -A && git commit). The human pushes later.
+4. Never claim determinism. UI and report carry a clear disclaimer: reflective/educational tool; not medical, legal, or
+   financial advice; astrology is a belief-based framework.
+5. Every phase must end with passing tests, a PROGRESS.md entry, and a git commit.
+6. When ALL acceptance criteria in Section 12 pass for 2 consecutive full iterations, create file DONE.flag and stop.
+
+## 2. STACK (open source)
+- Backend: Python 3.11+, FastAPI, pyswisseph, timezonefinder, geonamescache (offline city search), pydantic, pytest.
+  Cross-check oracle (tests only): PyJHora and independent hand formulas.
+- Frontend: Vite + React + TypeScript, three, @react-three/fiber, @react-three/drei, @react-three/xr, zustand,
+  framer-motion, gsap, postprocessing (bloom). Procedural shaders for sky/nebula/planets (no heavy texture downloads).
+- i18n: Tamil default, English toggle, for UI, quizzes, lesson cards and the PDF. Fonts (Noto Sans Tamil, Inter, Cinzel) must be
+  downloaded into ./fonts and served locally (no runtime CDN dependency).
+- VR/AR modes:
+  1. Cardboard / phone-in-VR-glasses stereo mode: dual-eye split-screen viewport, DeviceOrientation gyroscope head tracking
+     (with iOS permission prompt handling), and a 1.5-second GAZE RETICLE: staring at a planet orb selects it, no controllers needed.
+  2. WebXR immersive-vr and immersive-ar (Android Chrome + ARCore, Meta Quest browser).
+  3. Fallbacks: iOS/no-WebXR gyroscope + camera "AR sky" mode, and a desktop mouse-orbit mode.
+  Budget: 60fps on mid-range Android phones and Quest (low poly, instancing, adaptive quality).
+- PDF: Playwright Chromium (HTML->PDF) installed in user space with embedded Tamil + Latin fonts and inline SVG charts;
+  ReportLab fallback if Chromium system libs are missing (no sudo available). Verify Tamil shaping renders correctly.
+- Narrative: deterministic RULE ENGINE + bilingual knowledge base JSON (backend/kb/*.json) written from classical sources
+  (BPHS, Jaimini Upadesa Sutras, Phaladeepika, Saravali, Prasna Marga). Each rule stores source, rule_id, ta and en text.
+  Optional LLM polishing must be OFF by default so output is reproducible.
+- HTTPS for device testing: do NOT install tunnels yourself; document in README: cloudflared tunnel --url http://localhost:5173
+
+## 3. ASTRONOMICAL / ASTROLOGICAL CORE (backend/engine) – MUST BE EXACT
+- Sidereal zodiac, Lahiri ayanamsa (swe.SIDM_LAHIRI). True Rahu node; Ketu = (Rahu+180) mod 360. Planets: Sun..Saturn, Rahu, Ketu.
+- Input: name, gender, DOB, time (seconds optional), place (search -> lat/lon/tz). Handle historical tz/DST correctly via
+  timezonefinder + zoneinfo (include old Indian-time edge cases); convert to UT; Julian Day via swe.julday.
+  Show the resolved tz offset to the user for confirmation.
+- Ascendant/Lagna: whole-sign houses (South Indian standard); also compute equal-house bhava madhya for reference.
+- Retrograde flag, speed, combustion (documented orbs), dignity (Exalted, Moolatrikona, Own, Friend, Neutral, Enemy,
+  Debilitated), Vargottama, Gandanta.
+- Rasi chart (D1) and Navamsa (D9) with correct sign-pada mapping. Optional: D10, D7, D4, D12.
+- Nakshatra (27 x 13°20') and Pada (3°20') for every planet and Lagna; nakshatra lord via Vimshottari order.
+- Vimshottari Dasha: 120-year cycle from Moon's nakshatra balance; Mahadasha > Antardasha > Pratyantara with exact dates
+  (365.2425-day year, state the convention). Year-wise table for age 0..100+.
+- Graha Drishti: all planets 7th; Mars 4,8; Jupiter 5,9; Saturn 3,10; Rahu/Ketu 5,9 (flag as school-dependent).
+  Compute exact aspect degrees AND orbs ("which planet sees you from what degree"), including aspects on Moon-sign (Rasi) and Lagna.
+- Relationships: natural (Naisargika) + temporary (Tatkalika) -> five-fold (Panchadha Maitri) for every planet pair.
+- Functional roles per LAGNA: Subha Karaka, Papa Karaka, Yogakaraka (kendra+trikona lord), Maraka (2nd/7th lords/occupants),
+  Badhaka (11th for movable, 9th for fixed, 7th for dual lagnas) and Badhakesh. Document the rule used for each.
+- Jaimini 7 Chara Karakas (Atmakaraka, Amatyakaraka, Bhratrukaraka, Matrukaraka, Putrakaraka, Gnatikaraka, Darakaraka) by
+  degree-within-sign; Rahu excluded in the 7-karaka scheme (8-karaka toggle); tie handling documented; Karakamsa reading.
+- Sthira Karakas (BPHS fixed significators) with placement, dignity and aspects in THIS chart.
+- Bhava Karakas for all 12 houses: how each is placed and what it signals.
+- Karmic & subconscious drivers: Rahu/Ketu axis by house and nakshatra, Atmakaraka, Gulika/Mandi, 12th and 8th houses,
+  Moon nakshatra, Arudha Lagna; each with remedies (mantra, charity, behavioural practice; gemstones only as a cautious
+  traditional note). Remedies are framed as optional traditional practices.
+- Transits (Gochara) for the "now" window: Saturn (Sade Sati from natal Moon), Jupiter, Rahu/Ketu, from Moon and Lagna.
+- Prasna (Horary): chart cast for the moment/place of the question; analyse Prasna Lagna, lagna lord, Moon sign+nakshatra,
+  relevant house, aspects, Arudha, Gulika; output Yes / Delayed / No-with-conditions with reasons from KB rules.
+  Optional KP 1-249 number mode.
+
+## 4. "PUSH vs SLOW" TIMING MODEL (document in docs/TIMING_MODEL.md)
+For every Dasha/Bhukti compute a transparent score from: functional nature of the lords, dignity, house placement
+(kendra/trikona/dusthana), aspects received, lord-to-lord relationship, and transit support.
+Label each period GREEN (take calculated risks, push), AMBER (steady), RED (slow down, avoid urgency/greed/impulsive moves).
+Break down by life area: career, business, love, family, travel, spiritual, with exact date ranges and SPECIFIC reasons
+(e.g. "Jupiter MD / Venus AD: Jupiter 5th lord in 10th at 12°14' aspects Lagna ..."). Show the contributing factors list, never a bare number.
+
+## 5. FRONTEND EXPERIENCE (gamified, not a video) – stages
+1. Birth & Language Portal: cinematic cosmic UI, Tamil default + English toggle, city autocomplete, timezone confirmation.
+2. Cosmic Arrival: user stands inside a procedural universe with the real sidereal sky at birth: 12 rasi sectors, 27 nakshatra arcs,
+   planets as glowing orbs at exact longitudes; 360° look-around (drag / gyro / cardboard stereo / XR head tracking).
+3. Anchors: user "claims" two anchors: MOON/Rasi (mind, emotional self) and LAGNA (body/atma-vessel), with teaching cards in ta/en.
+4. Who sees you: aspect beams from planets to the anchors with exact degree labels; gaze/tap a planet -> lesson card
+   (what it is, why it sees you from that house, its psychological meaning).
+5. Allies & Challengers: GREEN arrows on the most supportive planets for THIS chart; RED arrows on the most difficult ones;
+   explainable on gaze/tap, with selection logic from Sections 3/4.
+6. Time Tunnel: fly along the Dasha timeline; sky coloured GREEN/AMBER/RED by period; user can stand at any date.
+7. Gamification: XP, levels (Observer > Seeker > Jyotishi), quizzes using the user's own chart, badges, progress ring,
+   a Learn codex (planets/signs/nakshatras/houses), interactive South Indian square chart (fixed signs, Lagna marked) + North Indian toggle.
+8. Report unlock: download the PDF (Tamil or English), also available directly via a button.
+- UI quality bar: dark cosmic theme, bloom, particle dust, nebula shaders, smooth camera moves, WCAG AA contrast, reduced-motion
+  setting, mobile responsive, <3s first meaningful paint on desktop, instanced particles, LOD.
+
+## 6. API (FastAPI)
+POST /api/chart, /api/dasha, /api/aspects, /api/roles, /api/prasna, /api/timing, /api/report/pdf; GET /api/places?q=, GET /api/health.
+Pydantic schemas, input validation, clear errors, rate limiting. No user data persisted unless the human enables it (then SQLite, documented).
+
+## 7. PDF REPORT (very long, beginner-friendly, Tamil/English; ORDER IS MANDATORY)
+Cover + how-to-read page + disclaimer, then:
+1. User details given (and resolved lat/lon/timezone/ayanamsa/JD).
+2. Charts: South Indian Rasi chart with nakshatra per planet + Navamsa chart.
+3. Prasna (Prasna chart + reading).
+4. Planet Positions table: Planet | Degree | Rasi | Rasi Lord | Nakshatra | Nakshatra Lord (+ pada, house, retro, dignity).
+5. Dasha-Bhukti with year-wise time periods and GREEN/AMBER/RED labels.
+6. The 7 Chara Karakas: planet, what it represents, personality pattern, astro-psychology reading.
+7. Sthira Karakas: placement in this chart and psychological pattern.
+8. Functional roles: Subha, Papa, Yogakaraka, Maraka, Badhaka – what each does, psychologically and practically.
+9. Bhava Karakas: planets, character, how it reflects in life.
+10. Karmic & Subconscious drivers with roles, effects and remedies.
+11. Life-area forecasts: career | business | love | family | travel | spiritual – exact time windows and the planetary signatures
+    (degree, house, aspect, dasha lord) that explain the highs and lows.
+Appendix: glossary, method & sources, calculation conventions, limitations.
+STYLE: a beginner must follow "Planet X is at D°M' in sign S (house H), seen by Y from Z°, therefore in this period you may
+experience ...". Explain every term the first time. Target 60+ pages with real per-planet, per-house, per-period depth, no filler.
+
+## 8. REPO LAYOUT
+backend/ (engine, api, kb, report), frontend/ (src, public), tests/ (unit, golden, e2e), docs/ (METHODOLOGY.md, TIMING_MODEL.md,
+SOURCES.md, CONVENTIONS.md), tools/, ephe/, fonts/, PROGRESS.md, QA_ISSUES.md, README.md, run scripts.
+
+## 9. MILESTONES
+M0 Scaffold repo, tooling, venv, frontend build, Tamil fonts, health check, docs skeleton.
+M1 Ephemeris + time/place engine, D1/D9, nakshatra/pada, houses; unit tests.
+M2 Vimshottari (MD/AD/PD) + year table; tests vs hand calcs and PyJHora.
+M3 Aspects, relationships, dignity, functional roles, Chara/Sthira/Bhava karakas, karmic drivers.
+M4 Timing model + life-area forecasts + transits + Prasna.
+M5 Bilingual KB + narrative rule engine (all 11 sections, beginner language, cited rules).
+M6 PDF generation (Playwright, ReportLab fallback), visual QA via rendered page PNGs, Tamil shaping check.
+M7 Frontend: all stages, gamification, charts, desktop + gyro AR + Android cardboard stereo gaze mode.
+M8 WebXR VR/AR modes (Immersive Web Emulator / headless Playwright smoke tests), performance pass.
+M9 Hardening: security, validation, accessibility, error states, docs, README with run + tunnel instructions.
+
+## 10. VERIFICATION GATES (replaces "zero flaws")
+- G1 Golden charts: tests/fixtures/golden/*.json supplied by the human (JHora outputs). If none exist, write clearly labelled fixtures
+  using a SECOND independent method and request human golden charts under NEEDS HUMAN in QA_ISSUES.md.
+- G2 Cross-check: longitudes within 0.01° of direct pyswisseph calls; compare with PyJHora where comparable; any mismatch >0.05°
+  must be explained in docs/CONVENTIONS.md.
+- G3 Invariants: houses 1..12 unique; nakshatra-lord cycle correct; dasha lengths sum to 120y; Ketu=Rahu+180; each planet in exactly
+  one rasi/nakshatra/pada; chara karakas ordered by degree.
+- G4 Sanity: 2000-01-01 12:00 UT, tropical Sun ~280.37°, Lahiri ayanamsa ~23.86°, sidereal Sun ~256.5° (Sagittarius).
+- G5 Property tests over 1,000 random births (1900-2050, many latitudes incl. high latitude and DST edges): no exceptions, no NaN, report builds.
+- G6 Report audit: tools/audit_report.py fails if any sentence in sections 6-11 lacks a KB rule_id or mentions a planet/degree/house not in the chart.
+- G7 Frontend: npm run build clean, Playwright screenshots of every stage (incl. Tamil and stereo mode), no console errors, Lighthouse perf >= 80.
+- G8 PDF: >= 60 pages, all 11 sections present in order, no overflowing tables, fonts embedded, Tamil renders correctly.
+
+## 11. NON-STOP OPERATING MODE
+Each iteration: read PROGRESS.md and QA_ISSUES.md; fix every open QA issue first; then advance the next milestone; run the full test suite;
+update PROGRESS.md; git commit locally. Never hard-code to make tests pass; never delete failing tests.
+If blocked by something needing the human (golden charts, license choice, device testing), write it under "NEEDS HUMAN" in QA_ISSUES.md and continue.
+
+## 12. ACCEPTANCE CRITERIA
+All gates G1-G8 pass; all 11 report sections generated for 5 diverse sample charts in Tamil and English; all frontend stages work in desktop,
+gyro and stereo modes; WebXR session starts under emulator without errors; README explains install/run/test; DONE.flag created.
