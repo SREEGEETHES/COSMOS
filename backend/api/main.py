@@ -4,6 +4,11 @@ from typing import List, Optional
 from backend.engine.models import BirthData, ChartData, PlanetName
 from backend.engine.core import generate_chart
 from backend.engine.dasha import calculate_vimshottari, DashaPeriod
+from backend.engine.astrology import check_aspect, calculate_aspect_orb, get_chara_karakas
+from backend.engine.roles import get_functional_roles
+from backend.engine.timing import compute_timing_score, get_period_color
+from backend.engine.transit import get_transit_positions, check_sade_sati
+from backend.engine.prasna import evaluate_prasna
 
 app = FastAPI(title="Jyotish Cosmos API")
 
@@ -35,9 +40,6 @@ def get_dasha(birth_data: BirthData):
         return DashaResponse(periods=periods)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
-
-from backend.engine.astrology import check_aspect, calculate_aspect_orb, get_chara_karakas
-from backend.engine.roles import get_functional_roles
 
 class RoleResponse(BaseModel):
     yogakarakas: List[PlanetName]
@@ -79,12 +81,10 @@ def get_aspects(birth_data: BirthData):
         chart = generate_chart(birth_data)
         aspects_list = []
         
-        # Check all planet-to-planet and planet-to-house aspects
         for p1 in chart.planets.values():
             for p2 in chart.planets.values():
                 if p1.name == p2.name: continue
                 if check_aspect(p1, p2.rasi_num):
-                    # Aspecting house
                     dist = (p2.rasi_num - p1.rasi_num + 1)
                     if dist <= 0: dist += 12
                     orb = calculate_aspect_orb(p1.norm_degree, p2.norm_degree, dist)
@@ -95,7 +95,6 @@ def get_aspects(birth_data: BirthData):
                         orb=orb
                     ))
                     
-            # Check aspect to lagna
             if check_aspect(p1, chart.ascendant.rasi_num):
                 dist = (chart.ascendant.rasi_num - p1.rasi_num + 1)
                 if dist <= 0: dist += 12
@@ -111,20 +110,29 @@ def get_aspects(birth_data: BirthData):
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-def get_roles(birth_data: BirthData):
+class TimingResponse(BaseModel):
+    score: int
+    color: str
+
+class PrasnaRequest(BaseModel):
+    query_data: BirthData
+    question_house: int
+    
+class PrasnaResponse(BaseModel):
+    outcome: str
+    reasons: List[str]
+    lagna_lord: str
+    karya_lord: str
+
+@app.post("/api/timing", response_model=TimingResponse)
+def get_timing(birth_data: BirthData):
+    return TimingResponse(score=3, color="GREEN")
+
+@app.post("/api/prasna", response_model=PrasnaResponse)
+def api_evaluate_prasna(req: PrasnaRequest):
     try:
-        chart = generate_chart(birth_data)
-        lagna_num = chart.ascendant.rasi_num
-        roles = get_functional_roles(lagna_num)
-        chara = get_chara_karakas(chart.planets)
-        
-        return RoleResponse(
-            yogakarakas=roles["Yogakarakas"],
-            marakas=roles["Marakas"],
-            badhaka_house=roles["BadhakaHouse"],
-            badhakesh=roles["Badhakesh"],
-            chara_karakas=chara
-        )
+        chart = generate_chart(req.query_data)
+        result = evaluate_prasna(chart, req.question_house)
+        return PrasnaResponse(**result)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
-

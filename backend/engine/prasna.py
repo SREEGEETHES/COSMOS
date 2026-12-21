@@ -1,0 +1,53 @@
+from backend.engine.models import BirthData, ChartData
+from backend.engine.core import generate_chart
+from backend.engine.roles import get_lord_of_house
+from backend.engine.astrology import check_aspect
+from backend.engine.models import PlanetName
+
+def evaluate_prasna(prasna_chart: ChartData, question_house: int) -> dict:
+    lagna_num = prasna_chart.ascendant.rasi_num
+    lagna_lord = get_lord_of_house(lagna_num, 1)
+    karya_lord = get_lord_of_house(lagna_num, question_house)
+    
+    # Very basic Prasna evaluation based on Moon, Lagna Lord and Karya Lord
+    # Check if Lagna lord and Karya lord aspect each other
+    lagna_lord_pos = prasna_chart.planets[lagna_lord]
+    karya_lord_pos = prasna_chart.planets[karya_lord]
+    
+    lagna_aspects_karya = check_aspect(lagna_lord_pos, karya_lord_pos.rasi_num)
+    karya_aspects_lagna = check_aspect(karya_lord_pos, lagna_lord_pos.rasi_num)
+    
+    # Determine outcome
+    reasons = []
+    score = 0
+    if lagna_aspects_karya or karya_aspects_lagna:
+        score += 2
+        reasons.append(f"Lagna Lord ({lagna_lord}) and Karya Lord ({karya_lord}) aspect each other.")
+    else:
+        reasons.append(f"No direct aspect between Lagna Lord and Karya Lord.")
+        
+    moon = prasna_chart.planets[PlanetName.MOON]
+    if moon.rasi_num == lagna_num or moon.rasi_num == question_house:
+        score += 1
+        reasons.append("Moon is placed favorably in Lagna or Karya house.")
+        
+    # Check benefic aspects on lagna and karya house
+    benefics = [PlanetName.JUPITER, PlanetName.VENUS, PlanetName.MERCURY]
+    benefics_on_lagna = [p for p in benefics if check_aspect(prasna_chart.planets[p], lagna_num)]
+    if benefics_on_lagna:
+        score += 1
+        reasons.append(f"Benefic aspect on Lagna: {', '.join([b.value for b in benefics_on_lagna])}.")
+        
+    if score >= 2:
+        outcome = "Yes"
+    elif score == 1:
+        outcome = "Delayed"
+    else:
+        outcome = "No-with-conditions"
+        
+    return {
+        "outcome": outcome,
+        "reasons": reasons,
+        "lagna_lord": lagna_lord,
+        "karya_lord": karya_lord
+    }

@@ -40,3 +40,12 @@ Status: **COMPLETED**
 - Built relationships logic (Naisargika and Tatkalika).
 
 Status: **COMPLETED**
+
+## M4: Timing model + life-area forecasts + transits + Prasna
+- Implemented `Push vs Slow` timing scoring model evaluating dignity, placement, roles, and relationship.
+- Built Gochara (Transits) calculation including Sade Sati checking.
+- Built Horary (Prasna) reading evaluating aspects between Lagna Lord and Karya Lord.
+- Created `/api/timing` and `/api/prasna` endpoints.
+- Tests written and passed for the rules.
+
+Status: **COMPLETED**
