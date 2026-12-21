@@ -56,13 +56,22 @@ def calculate_vimshottari(moon_nakshatra_lord: PlanetName, moon_degree_in_nak: f
     
     DAYS_PER_YEAR = 365.2425 # Standard convention
     
-    for i, md_lord in enumerate(sequence):
+    MAX_END_JD = birth_jd + 120.0 * DAYS_PER_YEAR
+
+    for i in range(10):
+        md_lord = sequence[i % 9]
         total_md_years = DASHA_YEARS[md_lord]
         
         if i == 0:
             md_duration_years = total_md_years * fraction_remaining
+        elif i == 9:
+            md_duration_years = total_md_years * fraction_passed
         else:
             md_duration_years = total_md_years
+            
+        # If the 10th period has practically 0 duration, skip it
+        if md_duration_years < 1e-5:
+            continue
             
         md_duration_days = md_duration_years * DAYS_PER_YEAR
         end_jd = current_jd + md_duration_days
@@ -71,19 +80,6 @@ def calculate_vimshottari(moon_nakshatra_lord: PlanetName, moon_degree_in_nak: f
         ad_periods = []
         ad_sequence = get_dasha_sequence(md_lord)
         
-        ad_current_jd = current_jd
-        for ad_lord in ad_sequence:
-            # Formula: (MD years * AD years) / 120
-            ad_duration_years = (total_md_years * DASHA_YEARS[ad_lord]) / 120.0
-            
-            # For the first MD, the ADs that happened before birth are skipped.
-            # Instead of a complex skipping logic, traditional approach:
-            # We scale the exact remaining ADs if we want exact precision, but actually standard Vimshottari
-            # chops off the *beginning* of the MD.
-            # Let's use the standard method: the first MD starts AT birth, 
-            # and we compute all ADs for the FULL MD, then find where 'birth' falls in those ADs.
-            pass
-            
         # Simplified standard approach for ADs of the FIRST MD:
         # We calculate the full MD starting from (birth - passed_years).
         full_md_start_jd = birth_jd - (total_md_years * fraction_passed * DAYS_PER_YEAR)
@@ -107,40 +103,48 @@ def calculate_vimshottari(moon_nakshatra_lord: PlanetName, moon_degree_in_nak: f
                 pd_total_days = pd_total_years * DAYS_PER_YEAR
                 pd_end_jd = pd_start_jd + pd_total_days
                 
-                # Only include PD if it ends after birth
-                if pd_end_jd > birth_jd:
+                real_pd_start = max(pd_start_jd, birth_jd)
+                real_pd_end = min(pd_end_jd, MAX_END_JD)
+                
+                if real_pd_end > real_pd_start:
                     pd_periods.append(DashaPeriod(
                         lord=pd_lord,
-                        start_date=jd_to_date_str(max(pd_start_jd, birth_jd)),
-                        end_date=jd_to_date_str(pd_end_jd),
-                        start_jd=max(pd_start_jd, birth_jd),
-                        end_jd=pd_end_jd,
-                        duration_years=(pd_end_jd - max(pd_start_jd, birth_jd)) / DAYS_PER_YEAR
+                        start_date=jd_to_date_str(real_pd_start),
+                        end_date=jd_to_date_str(real_pd_end),
+                        start_jd=real_pd_start,
+                        end_jd=real_pd_end,
+                        duration_years=(real_pd_end - real_pd_start) / DAYS_PER_YEAR
                     ))
                 pd_start_jd = pd_end_jd
             
-            # Only include AD if it ends after birth
-            if ad_end_jd > birth_jd:
+            real_ad_start = max(ad_start_jd, birth_jd)
+            real_ad_end = min(ad_end_jd, MAX_END_JD)
+            
+            if real_ad_end > real_ad_start:
                 ad_periods.append(DashaPeriod(
                     lord=ad_lord,
-                    start_date=jd_to_date_str(max(ad_start_jd, birth_jd)),
-                    end_date=jd_to_date_str(ad_end_jd),
-                    start_jd=max(ad_start_jd, birth_jd),
-                    end_jd=ad_end_jd,
-                    duration_years=(ad_end_jd - max(ad_start_jd, birth_jd)) / DAYS_PER_YEAR,
+                    start_date=jd_to_date_str(real_ad_start),
+                    end_date=jd_to_date_str(real_ad_end),
+                    start_jd=real_ad_start,
+                    end_jd=real_ad_end,
+                    duration_years=(real_ad_end - real_ad_start) / DAYS_PER_YEAR,
                     sub_periods=pd_periods
                 ))
             ad_start_jd = ad_end_jd
 
-        periods.append(DashaPeriod(
-            lord=md_lord,
-            start_date=jd_to_date_str(current_jd),
-            end_date=jd_to_date_str(end_jd),
-            start_jd=current_jd,
-            end_jd=end_jd,
-            duration_years=md_duration_years,
-            sub_periods=ad_periods
-        ))
+        real_md_start = max(current_jd, birth_jd)
+        real_md_end = min(end_jd, MAX_END_JD)
+        
+        if real_md_end > real_md_start:
+            periods.append(DashaPeriod(
+                lord=md_lord,
+                start_date=jd_to_date_str(real_md_start),
+                end_date=jd_to_date_str(real_md_end),
+                start_jd=real_md_start,
+                end_jd=real_md_end,
+                duration_years=(real_md_end - real_md_start) / DAYS_PER_YEAR,
+                sub_periods=ad_periods
+            ))
         
         current_jd = end_jd
         

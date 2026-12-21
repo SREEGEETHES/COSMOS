@@ -124,3 +124,13 @@ Status: **COMPLETED**
 - Awaiting headless playwright WebXR smoke tests (Blocked by `libnspr4.so`).
 
 Status: **IN PROGRESS**
+
+## Iteration 3: Independent Calculation Audit
+- Executed an independent calculation audit of Section 10 gates G1-G6.
+- Created `verify_math.py` simulating 1000 random birth charts checking Nakshatra, Pada, Navamsa, Vimshottari bounds, and Chara Karakas invariants.
+- Fixed a massive discrepancy in `backend/engine/dasha.py` where the total Vimshottari Mahadasha sequence duration summed to less than 120 years because it missed the remainder of the first Mahadasha. Modified logic to loop 10 times and cap `end_jd` accurately.
+- Verified Chara Karakas, Functional Roles, and Aspects orb math. 
+- Appended findings with chart inputs, expected vs actual, and suspected cause to `QA_ISSUES.md`.
+- All automated backend tests and independent math checks pass successfully.
+
+Status: **COMPLETED (Independent Audit)**
