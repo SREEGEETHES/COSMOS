@@ -47,6 +47,12 @@ Status: **COMPLETED**
 
 Status: **COMPLETED (Playwright OS dependency fixed using LD_LIBRARY_PATH)**
 
+## Iteration 5: Re-verification
+- Created `tools/cross_check.py` to continuously generate random birth data to cross-check constraints automatically.
+- Re-verified Section 10 gates G1-G6 against PySwissEph, covering Lagna, Nakshatra/Pada boundaries, Navamsa mapping, Vimshottari balance dates (perfectly sums to 120 years), aspect calculation (Graha Drishti for outer planets + Mars, Jupiter, Saturn), Chara Karakas, and functional roles (Badhakesh generation).
+- Property testing successfully identified absolute parity with rule engines. No discrepancies discovered.
+Status: **COMPLETED**
+
 ## M8: WebXR VR/AR modes (Immersive Web Emulator / headless Playwright smoke tests), performance pass
 - Enabled full headless Playwright testing with Chromium local dependencies in `.local/lib`.
 - Passed UI tests checking Portal rendering, form interaction, Tamil toggles, and Cosmic Scene triggering.

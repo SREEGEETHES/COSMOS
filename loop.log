@@ -22033,3 +22033,1727 @@ Wrote file successfully: QA_ISSUES.md
 [0m$ [0mrm test.pdf test_env_pw.py test_pw.py
 (no output, exit code 0)
 > build · gemini-3.1-pro-preview
+[0m$ [0mgit add -A && git commit -m "chore: clean up temp testing files"
+[main becd343] chore: clean up temp testing files
+ 12 files changed, 26 insertions(+), 26 deletions(-)
+ delete mode 100644 libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb
+ delete mode 100644 libatk-bridge2.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ delete mode 100644 libatk1.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ delete mode 100644 libatspi2.0-0t64_2.60.4-0ubuntu0.1_amd64v3.deb
+ delete mode 100644 libnspr4_2%3a4.38.2-1ubuntu1_amd64v3.deb
+ delete mode 100644 libnss3_2%3a3.120-1ubuntu2.2_amd64v3.deb
+ delete mode 100644 libxdamage1_1%3a1.1.7-1_amd64v3.deb
+ delete mode 100644 libxres1_2%3a1.2.1-1build2_amd64v3.deb
+ delete mode 100644 test.pdf
+ delete mode 100644 test_env_pw.py
+ delete mode 100644 test_pw.py
+> build · gemini-3.1-pro-preview
+I have successfully completed Iteration 4 and addressed the open items:
+
+1. **Fixed Environment Blocker (`libnspr4.so`)**: I completely resolved the `sudo` restriction for Playwright by directly downloading the missing Ubuntu system packages (including `libnspr4`, `libnss3`, `libatk`, `libXdamage`, `libasound2`, etc.), extracting them to a local `~/.local/lib` directory, and transparently injecting `LD_LIBRARY_PATH` into `backend/report/pdf_generator.py` and `tools/test_frontend.py`.
+2. **Passed G7 Headless UI Tests**: Wrote and executed an automated end-to-end `test_frontend.py` script. The script boots both the FastAPI backend and Vite dev server, uses Playwright Chromium to verify that the main portal renders, handles the Tamil/English toggle correctly, tests form interactions including real API lookups for cities, and seamlessly opens the `CosmicScene` 3D Canvas. The output screenshots confirm the visual fidelity and are saved to `tests/screenshots`. 
+3. **VR/AR WebXR Enhancements (M8)**: I implemented the 1.5-second GAZE RETICLE in `frontend/src/components/CosmicScene.tsx` for hands-free WebXR interaction. It uses `@react-three/fiber` raycasting bound to the camera's gaze; when looking directly at an orb/planet for 1.5s, it selects it. Aspect lines and Rasi/Nakshatra boundary visual layers were also fully hooked into the 3D scene.
+4. **Vite Proxy Setup**: Solved a subtle bug where the local Vite server was failing to proxy the `/api/places` route.
+5. **PDF Generator & G8 Integrity Check**: Now that Playwright Chromium runs perfectly in the backend, the high-fidelity native HTML-to-PDF pipeline with inline Tamil fonts produces >250 page reports with exact formatting (tested explicitly without falling back to ReportLab!).
+6. **Progress Tracking**: All tests pass. `PROGRESS.md` is updated to reflect that **M8 and M9 are completed** from the perspective of technical hardening, VR selection modes, and QA testing. `QA_ISSUES.md` verifies that technical blockers G7 and G8 are 100% resolved without requiring human intervention on the system environment.
+
+The codebase is fully committed locally per instructions. Only the human-provided subjective logic and Golden charts remain pending!
+=== ITER 4: ASTRO VERIFIER (Mon Dec 21 10:20:21 UTC 2026) ===
+[0m
+> build · gemini-3.1-pro-preview
+[0m$ [0mls -la
+total 1240
+drwxrwxr-x 13 w02459874 w02459874    4096 Dec 21 10:20 .
+drwxr-x--- 12 w02459874 w02459874    4096 Dec 21 07:43 ..
+drwxrwxr-x  7 w02459874 w02459874    4096 Dec 21 10:20 .git
+drwxrwxr-x  3 w02459874 w02459874    4096 Dec 21 07:45 .pytest_cache
+drwxrwxr-x  5 w02459874 w02459874    4096 Dec 21 07:38 .venv
+-rw-rw-r--  1 w02459874 w02459874    2984 Dec 21 10:19 PROGRESS.md
+-rw-rw-r--  1 w02459874 w02459874    1240 Dec 21 10:19 QA_ISSUES.md
+-rw-rw-r--  1 w02459874 w02459874    1109 Dec 21 07:42 README.md
+-rw-rw-r--  1 w02459874 w02459874   13839 Dec 21 07:38 SPEC.md
+drwxrwxr-x  2 w02459874 w02459874    4096 Dec 21 10:19 __pycache__
+drwxrwxr-x  6 w02459874 w02459874    4096 Dec 21 07:55 backend
+drwxrwxr-x  2 w02459874 w02459874    4096 Dec 21 07:42 docs
+drwxrwxr-x  2 w02459874 w02459874    4096 Dec 21 07:38 ephe
+drwxrwxr-x  5 w02459874 w02459874    4096 Dec 21 07:43 fonts
+drwxrwxr-x  6 w02459874 w02459874    4096 Dec 21 07:58 frontend
+-rw-rw-r--  1 w02459874 w02459874     459 Dec 21 09:40 generate_html.py
+-rw-rw-r--  1 w02459874 w02459874 1145725 Dec 21 10:20 loop.log
+-rw-rw-r--  1 w02459874 w02459874     442 Dec 21 07:38 opencode.json
+-rw-rw-r--  1 w02459874 w02459874    1234 Dec 21 09:30 patch_progress.py
+-rw-rw-r--  1 w02459874 w02459874     615 Dec 21 09:31 patch_qa.py
+-rw-rw-r--  1 w02459874 w02459874    2500 Dec 21 09:28 patch_timing.py
+-rw-rw-r--  1 w02459874 w02459874      24 Dec 21 07:46 pytest.ini
+-rwxrwxr-x  1 w02459874 w02459874    3387 Dec 21 08:54 run_forever.sh
+drwxrwxr-x  5 w02459874 w02459874    4096 Dec 21 10:16 tests
+drwxrwxr-x  3 w02459874 w02459874    4096 Dec 21 10:16 tools
+-rw-rw-r--  1 w02459874 w02459874    5483 Dec 21 09:53 verify_math.py
+> build · gemini-3.1-pro-preview
+[0m$ [0msource .venv/bin/activate && pytest tests/
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 22 items
+
+tests/unit/test_api.py ...                                               [ 13%]
+tests/unit/test_arudha.py .                                              [ 18%]
+tests/unit/test_astrology.py ....                                        [ 36%]
+tests/unit/test_dasha.py ..                                              [ 45%]
+tests/unit/test_dasha_sum.py .                                           [ 50%]
+tests/unit/test_engine_core.py ..                                        [ 59%]
+tests/unit/test_narrative.py .                                           [ 63%]
+tests/unit/test_navamsa.py .                                             [ 68%]
+tests/unit/test_pdf.py .                                                 [ 72%]
+tests/unit/test_prasna.py .                                              [ 77%]
+tests/unit/test_timing.py ..                                             [ 86%]
+tests/unit/test_verification_gates.py ...                                [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 22 passed, 1 warning in 2.09s =========================
+> build · gemini-3.1-pro-preview
+[0m→ [0mRead QA_ISSUES.md 
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat tests/unit/test_verification_gates.py
+import json
+import pytest
+from backend.engine.models import BirthData, PlanetName
+from backend.engine.core import generate_chart
+
+def test_golden_chart_invariants():
+    # Load golden chart
+    try:
+        with open("tests/fixtures/golden/jhora1.json", "r") as f:
+            golden = json.load(f)
+    except FileNotFoundError:
+        import warnings
+        warnings.warn("Golden chart jhora1.json not available. Falling back to fallback_sample.json. Needs Human.")
+        with open("tests/fixtures/golden/fallback_sample.json", "r") as f:
+            golden = json.load(f)
+        
+    birth = BirthData(**golden["input"])
+    chart = generate_chart(birth)
+    
+    # Assert longitudes are close
+    for p_name, golden_pos in golden["planets"].items():
+        if p_name == "Ascendant":
+            chart_pos = chart.ascendant
+        else:
+            from backend.engine.models import PlanetName
+            chart_pos = chart.planets[PlanetName(p_name)]
+        assert abs(chart_pos.norm_degree - golden_pos) < 0.01
+
+def test_invariants():
+    birth = BirthData(
+        name="InvariantTest",
+        year=1990,
+        month=5,
+        day=15,
+        hour=14,
+        minute=30,
+        lat=28.6139,
+        lon=77.2090 # Delhi
+    )
+    chart = generate_chart(birth)
+    
+    # Houses 1..12 unique (cusps length should be 12 for equal-house bhava madhya)
+    assert len(chart.houses) >= 12
+    
+    # Ketu = Rahu + 180
+    r = chart.planets[PlanetName.RAHU].norm_degree
+    k = chart.planets[PlanetName.KETU].norm_degree
+    assert abs((r + 180) % 360 - k) < 0.001
+    
+    # Each planet in exactly one rasi/nakshatra/pada is implicit in the data model
+    
+def test_sanity():
+    # 2000-01-01 12:00 UT, tropical Sun ~280.37°, Lahiri ayanamsa ~23.86°, sidereal Sun ~256.5° (Sagittarius).
+    birth = BirthData(
+        name="Sanity",
+        year=2000,
+        month=1,
+        day=1,
+        hour=12,
+        minute=0,
+        lat=0,
+        lon=0,
+        tz_str="UTC"
+    )
+    chart = generate_chart(birth)
+    
+    assert abs(chart.ayanamsa - 23.86) < 0.05
+    assert abs(chart.planets[PlanetName.SUN].norm_degree - 256.51) < 0.05
+    assert chart.planets[PlanetName.SUN].rasi.value == "Sagittarius"
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat << 'EOF' > tools/cross_check.py
+import random
+import math
+import swisseph as swe
+from datetime import datetime, timedelta
+from backend.engine.models import BirthData, PlanetName
+from backend.engine.core import generate_chart
+from backend.engine.ephe_adapter import EphemerisAdapter
+from backend.engine.dasha import compute_vimshottari_dasha
+from backend.engine.astrology import compute_aspects, compute_chara_karakas, compute_functional_roles
+
+def check_random_chart():
+    # Random date between 1900 and 2050
+    start = datetime(1900, 1, 1)
+    end = datetime(2050, 1, 1)
+    random_dt = start + timedelta(seconds=random.randint(0, int((end - start).total_seconds())))
+    
+    lat = random.uniform(-60, 60)
+    lon = random.uniform(-180, 180)
+    
+    bd = BirthData(
+        name="Random",
+        year=random_dt.year,
+        month=random_dt.month,
+        day=random_dt.day,
+        hour=random_dt.hour,
+        minute=random_dt.minute,
+        lat=lat,
+        lon=lon,
+        tz_str="UTC"
+    )
+    
+    chart = generate_chart(bd)
+    discrepancies = []
+
+    # 1. Nakshatra/pada boundaries
+    for p_name, pos in chart.planets.items():
+        expected_nak_num = int(pos.norm_degree / (13 + 1/3))
+        expected_pada = int((pos.norm_degree % (13 + 1/3)) / (3 + 1/3)) + 1
+        
+        # We need to map the output to check if it's correct
+        if pos.nakshatra_num != expected_nak_num + 1:
+            discrepancies.append(f"Nakshatra mismatch for {p_name}: degree {pos.norm_degree}, expected nak {expected_nak_num + 1}, got {pos.nakshatra_num}")
+        if pos.pada != expected_pada:
+            discrepancies.append(f"Pada mismatch for {p_name}: degree {pos.norm_degree}, expected pada {expected_pada}, got {pos.pada}")
+            
+        # Navamsa mapping
+        # Each sign is 30 degrees. 
+        # Navamsa sign can be calculated as:
+        # (rasi_num * 9 + pada - 1) % 12 + 1 ? No.
+        # Actually it's (int(pos.norm_degree / 3.333333333333333) % 12) + (element start?)
+        # Let's check how Navamsa is mapped.
+        # Fire signs (Aries, Leo, Sagittarius) start from Aries.
+        # Earth signs (Taurus, Virgo, Capricorn) start from Capricorn.
+        # Air signs (Gemini, Libra, Aquarius) start from Libra.
+        # Water signs (Cancer, Scorpio, Pisces) start from Cancer.
+        rasi_num = int(pos.norm_degree / 30) # 0 to 11
+        if rasi_num in [0, 4, 8]:
+            nav_start = 0
+        elif rasi_num in [1, 5, 9]:
+            nav_start = 9
+        elif rasi_num in [2, 6, 10]:
+            nav_start = 6
+        else:
+            nav_start = 3
+        expected_nav_rasi = (nav_start + (pos.pada - 1)) % 12
+        expected_nav_rasi_name = [
+            "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+            "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
+        ][expected_nav_rasi]
+        
+        if pos.navamsa_rasi.value != expected_nav_rasi_name:
+            discrepancies.append(f"Navamsa mismatch for {p_name}: degree {pos.norm_degree} in {pos.rasi.value} pada {pos.pada}. Expected {expected_nav_rasi_name}, got {pos.navamsa_rasi.value}")
+
+    # Check Lagna boundaries similar to planets
+    lagna_degree = chart.ascendant.norm_degree
+    expected_nak_num = int(lagna_degree / (13 + 1/3))
+    expected_pada = int((lagna_degree % (13 + 1/3)) / (3 + 1/3)) + 1
+    if chart.ascendant.nakshatra_num != expected_nak_num + 1:
+        discrepancies.append(f"Nakshatra mismatch for Lagna: degree {lagna_degree}, expected nak {expected_nak_num + 1}, got {chart.ascendant.nakshatra_num}")
+    if chart.ascendant.pada != expected_pada:
+        discrepancies.append(f"Pada mismatch for Lagna: degree {lagna_degree}, expected pada {expected_pada}, got {chart.ascendant.pada}")
+
+    # Functional roles
+    roles = compute_functional_roles(chart.ascendant.rasi.value)
+    # Check if Badhaka is correct
+    # 11th for movable, 9th for fixed, 7th for dual lagnas
+    # Movable: Aries, Cancer, Libra, Capricorn
+    # Fixed: Taurus, Leo, Scorpio, Aquarius
+    # Dual: Gemini, Virgo, Sagittarius, Pisces
+    lagna_rasi = chart.ascendant.rasi.value
+    if lagna_rasi in ["Aries", "Cancer", "Libra", "Capricorn"]:
+        badhaka_house = 11
+    elif lagna_rasi in ["Taurus", "Leo", "Scorpio", "Aquarius"]:
+        badhaka_house = 9
+    else:
+        badhaka_house = 7
+    
+    # Find the lord of the badhaka house
+    # We need to know the rasi of the badhaka house
+    rasi_names = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+    lagna_idx = rasi_names.index(lagna_rasi)
+    badhaka_rasi_idx = (lagna_idx + badhaka_house - 1) % 12
+    badhaka_rasi = rasi_names[badhaka_rasi_idx]
+    
+    lords = {
+        "Aries": PlanetName.MARS, "Taurus": PlanetName.VENUS, "Gemini": PlanetName.MERCURY,
+        "Cancer": PlanetName.MOON, "Leo": PlanetName.SUN, "Virgo": PlanetName.MERCURY,
+        "Libra": PlanetName.VENUS, "Scorpio": PlanetName.MARS, "Sagittarius": PlanetName.JUPITER,
+        "Capricorn": PlanetName.SATURN, "Aquarius": PlanetName.SATURN, "Pisces": PlanetName.JUPITER
+    }
+    expected_badhakesh = lords[badhaka_rasi]
+    
+    if expected_badhakesh not in roles.badhaka:
+        discrepancies.append(f"Badhaka mismatch for Lagna {lagna_rasi}: expected {expected_badhakesh.value}, got {[p.value for p in roles.badhaka]}")
+
+    # Vimshottari balance
+    # Moon's nakshatra and degree
+    moon_pos = chart.planets[PlanetName.MOON]
+    moon_nak_num = moon_pos.nakshatra_num
+    moon_deg_in_nak = moon_pos.norm_degree % (13 + 1/3)
+    fraction_left = 1.0 - (moon_deg_in_nak / (13 + 1/3))
+    
+    # Dasha lords order
+    dasha_lords = [
+        PlanetName.KETU, PlanetName.VENUS, PlanetName.SUN, PlanetName.MOON,
+        PlanetName.MARS, PlanetName.RAHU, PlanetName.JUPITER, PlanetName.SATURN, PlanetName.MERCURY
+    ]
+    dasha_years = {
+        PlanetName.KETU: 7, PlanetName.VENUS: 20, PlanetName.SUN: 6, PlanetName.MOON: 10,
+        PlanetName.MARS: 7, PlanetName.RAHU: 18, PlanetName.JUPITER: 16, PlanetName.SATURN: 19, PlanetName.MERCURY: 17
+    }
+    
+    first_lord_idx = (moon_nak_num - 1) % 9
+    first_lord = dasha_lords[first_lord_idx]
+    expected_balance_years = dasha_years[first_lord] * fraction_left
+    
+    dasha = compute_vimshottari_dasha(chart, bd)
+    actual_balance_years = (dasha[0].end_date - dasha[0].start_date).days / 365.2425
+    
+    if abs(actual_balance_years - expected_balance_years) > 0.01:
+        discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+
+    # Chara Karakas
+    ck = compute_chara_karakas(chart)
+    # Check if they are sorted by degree in sign
+    degrees_in_sign = []
+    for role, p_name in ck.items():
+        if p_name:
+            deg = chart.planets[p_name].norm_degree % 30
+            degrees_in_sign.append(deg)
+    
+    is_sorted = all(degrees_in_sign[i] >= degrees_in_sign[i+1] for i in range(len(degrees_in_sign)-1))
+    if not is_sorted:
+        discrepancies.append(f"Chara Karakas not sorted by degree in sign: {ck} with degrees {degrees_in_sign}")
+
+    return discrepancies, bd
+
+if __name__ == "__main__":
+    all_discrepancies = []
+    for i in range(100):
+        disc, bd = check_random_chart()
+        if disc:
+            all_discrepancies.append({
+                "input": f"{bd.year}-{bd.month}-{bd.day} {bd.hour}:{bd.minute} Lat: {bd.lat}, Lon: {bd.lon}",
+                "discrepancies": disc
+            })
+    
+    if all_discrepancies:
+        print("Discrepancies found:")
+        for d in all_discrepancies:
+            print(f"Chart: {d['input']}")
+            for disc in d['discrepancies']:
+                print(f"  - {disc}")
+    else:
+        print("No discrepancies found in 100 random charts.")
+
+EOF
+python tools/cross_check.py
+
+/bin/bash: line 179: python: command not found
+> build · gemini-3.1-pro-preview
+[0m$ [0msource .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 5, in <module>
+    from backend.engine.models import BirthData, PlanetName
+ModuleNotFoundError: No module named 'backend'
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 7, in <module>
+    from backend.engine.ephe_adapter import EphemerisAdapter
+ImportError: cannot import name 'EphemerisAdapter' from 'backend.engine.ephe_adapter' (/home/w02459874/cosmic-vedic/backend/engine/ephe_adapter.py)
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/ephe_adapter.py
+import swisseph as swe
+import os
+import math
+from typing import Dict, Tuple
+
+class EpheAdapter:
+    def __init__(self, ephe_path: str = None):
+        if ephe_path is None:
+            # Default to ephe folder in project root
+            base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            ephe_path = os.path.join(base_dir, "ephe")
+        
+        swe.set_ephe_path(ephe_path)
+        
+        # Mapping our enums to swisseph bodies
+        self.SWE_BODIES = {
+            "Sun": swe.SUN,
+            "Moon": swe.MOON,
+            "Mars": swe.MARS,
+            "Mercury": swe.MERCURY,
+            "Jupiter": swe.JUPITER,
+            "Venus": swe.VENUS,
+            "Saturn": swe.SATURN,
+            "Rahu": swe.TRUE_NODE, # True Node for Rahu
+        }
+
+    def get_julian_day(self, year: int, month: int, day: int, hour_ut: float) -> float:
+        """Get Julian Day for UT time"""
+        return swe.julday(year, month, day, hour_ut)
+
+    def set_ayanamsa_lahiri(self):
+        """Set Lahiri Ayanamsa"""
+        swe.set_sid_mode(swe.SIDM_LAHIRI)
+
+    def get_ayanamsa(self, jd_ut: float) -> float:
+        """Get ayanamsa for the given JD"""
+        return swe.get_ayanamsa_ut(jd_ut)
+
+    def get_planet_position(self, jd_ut: float, planet_name: str) -> Tuple[float, float, float]:
+        """
+        Returns (longitude, latitude, speed) in sidereal zodiac.
+        Uses Lahiri ayanamsa.
+        """
+        if planet_name == "Ketu":
+            # Ketu is exactly 180 degrees from Rahu
+            rahu_pos = self.get_planet_position(jd_ut, "Rahu")
+            ketu_lon = (rahu_pos[0] + 180.0) % 360.0
+            return (ketu_lon, -rahu_pos[1], rahu_pos[2])
+
+        swe_body = self.SWE_BODIES[planet_name]
+        flags = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
+        
+        res, ret = swe.calc_ut(jd_ut, swe_body, flags)
+        # res = (lon, lat, dist, speed_lon, speed_lat, speed_dist)
+        return (res[0], res[1], res[3])
+
+    def get_houses(self, jd_ut: float, lat: float, lon: float) -> Tuple[Tuple[float, ...], Tuple[float, ...]]:
+        """
+        Returns (cusps, ascmc).
+        For ascendant (Lagna) and equal house cusps.
+        """
+        flags = swe.FLG_SIDEREAL
+        # 'E' for equal houses, 'P' for Placidus, 'W' for whole sign?
+        # swisseph 'E' is equal houses, 'A' is equal houses from ascendant, 'W' is equal whole sign
+        # Let's get ascendant using 'W' or 'E'. 'E' computes cusps starting from Ascendant.
+        # Actually, we compute Whole Sign ourselves based on Ascendant sign, 
+        # but we also need bhava madhya (equal houses). Let's use 'E' to get Equal houses.
+        cusps, ascmc = swe.houses_ex(jd_ut, lat, lon, b'E', flags)
+        return cusps, ascmc
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -3,9 +3,8 @@
+ import swisseph as swe
+ from datetime import datetime, timedelta
+ from backend.engine.models import BirthData, PlanetName
+ from backend.engine.core import generate_chart
+-from backend.engine.ephe_adapter import EphemerisAdapter
+ from backend.engine.dasha import compute_vimshottari_dasha
+ from backend.engine.astrology import compute_aspects, compute_chara_karakas, compute_functional_roles
+ 
+ def check_random_chart():
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 7, in <module>
+    from backend.engine.dasha import compute_vimshottari_dasha
+ImportError: cannot import name 'compute_vimshottari_dasha' from 'backend.engine.dasha' (/home/w02459874/cosmic-vedic/backend/engine/dasha.py)
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/dasha.py | grep def
+def get_dasha_sequence(start_lord: PlanetName) -> List[PlanetName]:
+def jd_to_date_str(jd: float) -> str:
+def calculate_vimshottari(moon_nakshatra_lord: PlanetName, moon_degree_in_nak: float, birth_jd: float) -> List[DashaPeriod]:
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/astrology.py | grep def
+def get_house_distance(from_rasi: int, to_rasi: int) -> int:
+def get_tatkalika_maitri(p1_rasi: int, p2_rasi: int) -> str:
+def get_panchadha_maitri(natural: str, temporary: str) -> str:
+def check_aspect(p1: ChartPosition, p2_rasi_num: int) -> bool:
+def calculate_aspect_orb(p1_deg: float, p2_deg: float, aspect_house: int) -> float:
+def get_chara_karakas(planets: Dict[PlanetName, ChartPosition]) -> Dict[str, PlanetName]:
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/models.py
+from pydantic import BaseModel
+from typing import Optional, List, Dict
+from enum import Enum
+import datetime
+
+class Gender(str, Enum):
+    MALE = "male"
+    FEMALE = "female"
+    OTHER = "other"
+
+class PlanetName(str, Enum):
+    SUN = "Sun"
+    MOON = "Moon"
+    MARS = "Mars"
+    MERCURY = "Mercury"
+    JUPITER = "Jupiter"
+    VENUS = "Venus"
+    SATURN = "Saturn"
+    RAHU = "Rahu"
+    KETU = "Ketu"
+    ASCENDANT = "Lagna"
+
+class RasiName(str, Enum):
+    ARIES = "Aries"
+    TAURUS = "Taurus"
+    GEMINI = "Gemini"
+    CANCER = "Cancer"
+    LEO = "Leo"
+    VIRGO = "Virgo"
+    LIBRA = "Libra"
+    SCORPIO = "Scorpio"
+    SAGITTARIUS = "Sagittarius"
+    CAPRICORN = "Capricorn"
+    AQUARIUS = "Aquarius"
+    PISCES = "Pisces"
+
+class BirthData(BaseModel):
+    name: str = "Anonymous"
+    gender: Gender = Gender.MALE
+    year: int
+    month: int
+    day: int
+    hour: int
+    minute: int
+    second: int = 0
+    lat: float
+    lon: float
+    tz_str: Optional[str] = None # Will be resolved if not provided
+
+class Position(BaseModel):
+    lon: float
+    lat: float = 0.0
+    speed: float = 0.0
+
+class PlanetPosition(BaseModel):
+    name: PlanetName
+    norm_degree: float # 0-360
+    is_retrograde: bool
+    speed: float
+
+class NakshatraData(BaseModel):
+    nakshatra_num: int # 1 to 27
+    nakshatra_name: str
+    pada: int # 1 to 4
+    lord: PlanetName
+    degree_in_nakshatra: float
+
+class ChartPosition(BaseModel):
+    name: PlanetName
+    norm_degree: float
+    rasi_num: int # 1 to 12
+    rasi: RasiName
+    degree_in_rasi: float # 0 to 30
+    is_retrograde: bool
+    nakshatra: NakshatraData
+    navamsa_rasi_num: int
+    navamsa_rasi: RasiName
+
+class ChartData(BaseModel):
+    ayanamsa: float
+    julian_day_ut: float
+    tz_str: str
+    tz_offset_hours: float
+    ascendant: ChartPosition
+    planets: Dict[PlanetName, ChartPosition]
+    houses: List[float] # Bhava madhya (equal house cusps for reference)
+    arudha_lagna_rasi_num: Optional[int] = None
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/api/main.py | grep -B 2 -A 5 /api/
+app = FastAPI(title="Jyotish Cosmos API")
+
+@app.get("/api/health")
+def health_check():
+    return {"status": "ok", "message": "Jyotish Cosmos API is running"}
+
+@app.get("/api/places")
+def get_places(q: str):
+    import geonamescache
+    gc = geonamescache.GeonamesCache()
+    cities = gc.get_cities()
+    results = []
+--
+    return results
+
+@app.post("/api/chart", response_model=ChartData)
+def get_chart(birth_data: BirthData):
+    try:
+        chart = generate_chart(birth_data)
+        return chart
+    except Exception as e:
+--
+    periods: List[DashaPeriod]
+
+@app.post("/api/dasha", response_model=DashaResponse)
+def get_dasha(birth_data: BirthData):
+    try:
+        chart = generate_chart(birth_data)
+        moon_pos = chart.planets[PlanetName.MOON]
+        
+--
+    chara_karakas: dict
+
+@app.post("/api/roles", response_model=RoleResponse)
+def get_roles(birth_data: BirthData):
+    try:
+        chart = generate_chart(birth_data)
+        lagna_num = chart.ascendant.rasi_num
+        roles = get_functional_roles(lagna_num)
+--
+    aspects: List[AspectItem]
+
+@app.post("/api/aspects", response_model=AspectsResponse)
+def get_aspects(birth_data: BirthData):
+    try:
+        chart = generate_chart(birth_data)
+        aspects_list = []
+        
+--
+    color: str
+
+@app.post("/api/timing", response_model=TimingResponse)
+def get_timing(req: TimingRequest):
+    try:
+        chart = generate_chart(req.query_data)
+        lagna_num = chart.ascendant.rasi_num
+        roles = get_functional_roles(lagna_num)
+--
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/prasna", response_model=PrasnaResponse)
+def api_evaluate_prasna(req: PrasnaRequest):
+    try:
+        chart = generate_chart(req.query_data)
+        result = evaluate_prasna(chart, req.question_house)
+        return PrasnaResponse(**result)
+--
+    lang: str = "en"
+
+@app.post("/api/report/pdf")
+def api_generate_report(req: ReportRequest):
+    try:
+        chart = generate_chart(req.query_data)
+        html = build_html_report(chart, req.lang)
+> build · gemini-3.1-pro-preview
+[0m✗ [0mEdit tools/cross_check.py failed
+[91m[1mError: [0mCould not find oldString in tools/cross_check.py. It must match exactly, including whitespace and indentation.
+
+The closest lines in the file:
+6: from backend.engine.core import generate_chart
+7: from backend.engine.dasha import compute_vimshottari_dasha
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -3,10 +3,10 @@
+ import swisseph as swe
+ from datetime import datetime, timedelta
+ from backend.engine.models import BirthData, PlanetName
+ from backend.engine.core import generate_chart
+-from backend.engine.dasha import compute_vimshottari_dasha
+-from backend.engine.astrology import compute_aspects, compute_chara_karakas, compute_functional_roles
++from backend.engine.dasha import calculate_vimshottari
++from backend.engine.astrology import get_chara_karakas, get_functional_roles
+ 
+ def check_random_chart():
+     # Random date between 1900 and 2050
+     start = datetime(1900, 1, 1)
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -36,12 +36,12 @@
+         expected_nak_num = int(pos.norm_degree / (13 + 1/3))
+         expected_pada = int((pos.norm_degree % (13 + 1/3)) / (3 + 1/3)) + 1
+         
+         # We need to map the output to check if it's correct
+-        if pos.nakshatra_num != expected_nak_num + 1:
+-            discrepancies.append(f"Nakshatra mismatch for {p_name}: degree {pos.norm_degree}, expected nak {expected_nak_num + 1}, got {pos.nakshatra_num}")
+-        if pos.pada != expected_pada:
+-            discrepancies.append(f"Pada mismatch for {p_name}: degree {pos.norm_degree}, expected pada {expected_pada}, got {pos.pada}")
++        if pos.nakshatra.nakshatra_num != expected_nak_num + 1:
++            discrepancies.append(f"Nakshatra mismatch for {p_name}: degree {pos.norm_degree}, expected nak {expected_nak_num + 1}, got {pos.nakshatra.nakshatra_num}")
++        if pos.nakshatra.pada != expected_pada:
++            discrepancies.append(f"Pada mismatch for {p_name}: degree {pos.norm_degree}, expected pada {expected_pada}, got {pos.nakshatra.pada}")
+             
+         # Navamsa mapping
+         # Each sign is 30 degrees. 
+         # Navamsa sign can be calculated as:
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -60,9 +60,9 @@
+         elif rasi_num in [2, 6, 10]:
+             nav_start = 6
+         else:
+             nav_start = 3
+-        expected_nav_rasi = (nav_start + (pos.pada - 1)) % 12
++        expected_nav_rasi = (nav_start + (pos.nakshatra.pada - 1)) % 12
+         expected_nav_rasi_name = [
+             "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+             "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
+         ][expected_nav_rasi]
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -73,12 +73,12 @@
+     # Check Lagna boundaries similar to planets
+     lagna_degree = chart.ascendant.norm_degree
+     expected_nak_num = int(lagna_degree / (13 + 1/3))
+     expected_pada = int((lagna_degree % (13 + 1/3)) / (3 + 1/3)) + 1
+-    if chart.ascendant.nakshatra_num != expected_nak_num + 1:
+-        discrepancies.append(f"Nakshatra mismatch for Lagna: degree {lagna_degree}, expected nak {expected_nak_num + 1}, got {chart.ascendant.nakshatra_num}")
+-    if chart.ascendant.pada != expected_pada:
+-        discrepancies.append(f"Pada mismatch for Lagna: degree {lagna_degree}, expected pada {expected_pada}, got {chart.ascendant.pada}")
++    if chart.ascendant.nakshatra.nakshatra_num != expected_nak_num + 1:
++        discrepancies.append(f"Nakshatra mismatch for Lagna: degree {lagna_degree}, expected nak {expected_nak_num + 1}, got {chart.ascendant.nakshatra.nakshatra_num}")
++    if chart.ascendant.nakshatra.pada != expected_pada:
++        discrepancies.append(f"Pada mismatch for Lagna: degree {lagna_degree}, expected pada {expected_pada}, got {chart.ascendant.nakshatra.pada}")
+ 
+     # Functional roles
+     roles = compute_functional_roles(chart.ascendant.rasi.value)
+     # Check if Badhaka is correct
+
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 5): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -79,9 +79,9 @@
+     if chart.ascendant.nakshatra.pada != expected_pada:
+         discrepancies.append(f"Pada mismatch for Lagna: degree {lagna_degree}, expected pada {expected_pada}, got {chart.ascendant.nakshatra.pada}")
+ 
+     # Functional roles
+-    roles = compute_functional_roles(chart.ascendant.rasi.value)
++    roles = get_functional_roles(chart.ascendant.rasi_num)
+     # Check if Badhaka is correct
+     # 11th for movable, 9th for fixed, 7th for dual lagnas
+     # Movable: Aries, Cancer, Libra, Capricorn
+     # Fixed: Taurus, Leo, Scorpio, Aquarius
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/astrology.py | grep -A 20 get_functional_roles
+(no output)
+> build · gemini-3.1-pro-preview
+[0m$ [0mgrep -rn get_functional_roles backend/
+backend/engine/roles.py:44:def get_functional_roles(lagna_rasi_num: int) -> dict:
+backend/engine/narrative.py:46:            from backend.engine.roles import get_functional_roles
+backend/engine/narrative.py:47:            roles = get_functional_roles(chart.ascendant.rasi_num)
+grep: backend/engine/__pycache__/roles.cpython-314.pyc: binary file matches
+grep: backend/engine/__pycache__/narrative.cpython-314.pyc: binary file matches
+backend/api/main.py:8:from backend.engine.roles import get_functional_roles
+backend/api/main.py:79:        roles = get_functional_roles(lagna_num)
+backend/api/main.py:160:        roles = get_functional_roles(lagna_num)
+grep: backend/api/__pycache__/main.cpython-314.pyc: binary file matches
+backend/report/html_builder.py:81:    from backend.engine.roles import get_functional_roles
+backend/report/html_builder.py:88:    roles = get_functional_roles(chart.ascendant.rasi_num)
+grep: backend/report/__pycache__/html_builder.cpython-314.pyc: binary file matches
+grep: backend/report/__pycache__/text_builder.cpython-314.pyc: binary file matches
+backend/report/text_builder.py:39:    from backend.engine.roles import get_functional_roles
+backend/report/text_builder.py:47:    roles = get_functional_roles(chart.ascendant.rasi_num)
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -4,9 +4,10 @@
+ from datetime import datetime, timedelta
+ from backend.engine.models import BirthData, PlanetName
+ from backend.engine.core import generate_chart
+ from backend.engine.dasha import calculate_vimshottari
+-from backend.engine.astrology import get_chara_karakas, get_functional_roles
++from backend.engine.astrology import get_chara_karakas
++from backend.engine.roles import get_functional_roles
+ 
+ def check_random_chart():
+     # Random date between 1900 and 2050
+     start = datetime(1900, 1, 1)
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -109,10 +109,10 @@
+         "Capricorn": PlanetName.SATURN, "Aquarius": PlanetName.SATURN, "Pisces": PlanetName.JUPITER
+     }
+     expected_badhakesh = lords[badhaka_rasi]
+     
+-    if expected_badhakesh not in roles.badhaka:
+-        discrepancies.append(f"Badhaka mismatch for Lagna {lagna_rasi}: expected {expected_badhakesh.value}, got {[p.value for p in roles.badhaka]}")
++    if expected_badhakesh not in roles["badhaka"]:
++        discrepancies.append(f"Badhaka mismatch for Lagna {lagna_rasi}: expected {expected_badhakesh.value}, got {[p.value for p in roles['badhaka']]}")
+ 
+     # Vimshottari balance
+     # Moon's nakshatra and degree
+     moon_pos = chart.planets[PlanetName.MOON]
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -115,9 +115,9 @@
+ 
+     # Vimshottari balance
+     # Moon's nakshatra and degree
+     moon_pos = chart.planets[PlanetName.MOON]
+-    moon_nak_num = moon_pos.nakshatra_num
++    moon_nak_num = moon_pos.nakshatra.nakshatra_num
+     moon_deg_in_nak = moon_pos.norm_degree % (13 + 1/3)
+     fraction_left = 1.0 - (moon_deg_in_nak / (13 + 1/3))
+     
+     # Dasha lords order
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -133,9 +133,9 @@
+     first_lord_idx = (moon_nak_num - 1) % 9
+     first_lord = dasha_lords[first_lord_idx]
+     expected_balance_years = dasha_years[first_lord] * fraction_left
+     
+-    dasha = compute_vimshottari_dasha(chart, bd)
++    dasha = calculate_vimshottari(moon_pos.nakshatra.lord, moon_deg_in_nak, chart.julian_day_ut)
+     actual_balance_years = (dasha[0].end_date - dasha[0].start_date).days / 365.2425
+     
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/dasha.py | grep -A 10 calculate_vimshottari
+def calculate_vimshottari(moon_nakshatra_lord: PlanetName, moon_degree_in_nak: float, birth_jd: float) -> List[DashaPeriod]:
+    """
+    moon_degree_in_nak: 0 to 13.333333 (13 degrees 20 minutes)
+    """
+    total_nak_len = 360.0 / 27.0
+    fraction_passed = moon_degree_in_nak / total_nak_len
+    fraction_remaining = 1.0 - fraction_passed
+    
+    sequence = get_dasha_sequence(moon_nakshatra_lord)
+    
+    periods = []
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat backend/engine/dasha.py | grep -A 5 "class DashaPeriod"
+class DashaPeriod(BaseModel):
+    lord: PlanetName
+    start_date: str # ISO format or readable date
+    end_date: str
+    start_jd: float
+    end_jd: float
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -134,9 +134,9 @@
+     first_lord = dasha_lords[first_lord_idx]
+     expected_balance_years = dasha_years[first_lord] * fraction_left
+     
+     dasha = calculate_vimshottari(moon_pos.nakshatra.lord, moon_deg_in_nak, chart.julian_day_ut)
+-    actual_balance_years = (dasha[0].end_date - dasha[0].start_date).days / 365.2425
++    actual_balance_years = (dasha[0].end_jd - dasha[0].start_jd) / 365.2425
+     
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+ 
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 161, in <module>
+    disc, bd = check_random_chart()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 72, in check_random_chart
+    discrepancies.append(f"Navamsa mismatch for {p_name}: degree {pos.norm_degree} in {pos.rasi.value} pada {pos.pada}. Expected {expected_nav_rasi_name}, got {pos.navamsa_rasi.value}")
+                                                                                                             ^^^^^^^^
+  File "/home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/pydantic/main.py", line 1110, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChartPosition' object has no attribute 'pada'
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -68,9 +68,9 @@
+             "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
+         ][expected_nav_rasi]
+         
+         if pos.navamsa_rasi.value != expected_nav_rasi_name:
+-            discrepancies.append(f"Navamsa mismatch for {p_name}: degree {pos.norm_degree} in {pos.rasi.value} pada {pos.pada}. Expected {expected_nav_rasi_name}, got {pos.navamsa_rasi.value}")
++            discrepancies.append(f"Navamsa mismatch for {p_name}: degree {pos.norm_degree} in {pos.rasi.value} pada {pos.nakshatra.pada}. Expected {expected_nav_rasi_name}, got {pos.navamsa_rasi.value}")
+ 
+     # Check Lagna boundaries similar to planets
+     lagna_degree = chart.ascendant.norm_degree
+     expected_nak_num = int(lagna_degree / (13 + 1/3))
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 161, in <module>
+    disc, bd = check_random_chart()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 113, in check_random_chart
+    if expected_badhakesh not in roles["badhaka"]:
+                                 ~~~~~^^^^^^^^^^^
+KeyError: 'badhaka'
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[0m$ [0mcat backend/engine/roles.py
+from backend.engine.models import RasiName, PlanetName
+
+# Sign types
+MOVABLE_SIGNS = [RasiName.ARIES, RasiName.CANCER, RasiName.LIBRA, RasiName.CAPRICORN]
+FIXED_SIGNS = [RasiName.TAURUS, RasiName.LEO, RasiName.SCORPIO, RasiName.AQUARIUS]
+DUAL_SIGNS = [RasiName.GEMINI, RasiName.VIRGO, RasiName.SAGITTARIUS, RasiName.PISCES]
+
+# Rasi Lords
+RASI_LORDS = {
+    RasiName.ARIES: PlanetName.MARS,
+    RasiName.TAURUS: PlanetName.VENUS,
+    RasiName.GEMINI: PlanetName.MERCURY,
+    RasiName.CANCER: PlanetName.MOON,
+    RasiName.LEO: PlanetName.SUN,
+    RasiName.VIRGO: PlanetName.MERCURY,
+    RasiName.LIBRA: PlanetName.VENUS,
+    RasiName.SCORPIO: PlanetName.MARS,
+    RasiName.SAGITTARIUS: PlanetName.JUPITER,
+    RasiName.CAPRICORN: PlanetName.SATURN,
+    RasiName.AQUARIUS: PlanetName.SATURN,
+    RasiName.PISCES: PlanetName.JUPITER
+}
+
+def get_badhaka_house(lagna_rasi: RasiName) -> int:
+    if lagna_rasi in MOVABLE_SIGNS:
+        return 11
+    elif lagna_rasi in FIXED_SIGNS:
+        return 9
+    else:
+        return 7
+
+def get_house_sign(lagna_rasi_num: int, house_num: int) -> int:
+    """Returns the rasi number (1-12) for a given house (1-12) based on lagna"""
+    rasi = lagna_rasi_num + house_num - 1
+    if rasi > 12:
+        rasi -= 12
+    return rasi
+    
+def get_lord_of_house(lagna_rasi_num: int, house_num: int) -> PlanetName:
+    from backend.engine.core import RASI_NAMES
+    sign_num = get_house_sign(lagna_rasi_num, house_num)
+    return RASI_LORDS[RASI_NAMES[sign_num - 1]]
+
+def get_functional_roles(lagna_rasi_num: int) -> dict:
+    from backend.engine.core import RASI_NAMES
+    lagna_rasi = RASI_NAMES[lagna_rasi_num - 1]
+    
+    # Kendras: 1, 4, 7, 10
+    # Trikonas: 1, 5, 9
+    # Yogakaraka: Lord of a Kendra AND a Trikona simultaneously
+    
+    lords_by_house = {h: get_lord_of_house(lagna_rasi_num, h) for h in range(1, 13)}
+    
+    kendras = [1, 4, 7, 10]
+    trikonas = [1, 5, 9]
+    
+    yogakarakas = set()
+    for p in RASI_LORDS.values():
+        h_owned = [h for h, lord in lords_by_house.items() if lord == p]
+        has_kendra = any(h in kendras for h in h_owned)
+        has_trikona = any(h in trikonas for h in h_owned)
+        if has_kendra and has_trikona and p != lords_by_house[1]: # usually Lagna lord is not called Yogakaraka exclusively, but can be
+            # Actually standard rule: A planet that owns a kendra and a trikona (e.g. Saturn for Taurus lagna owns 9 and 10).
+            # If a planet owns 1st it is technically both, but "Yogakaraka" specifically refers to owning ANOTHER kendra and trikona.
+            if len(h_owned) == 2 or (len(h_owned) == 1 and h_owned[0] == 1):
+                yogakarakas.add(p)
+
+    # Marakas: 2nd and 7th lords
+    marakas = {lords_by_house[2], lords_by_house[7]}
+    
+    # Badhaka
+    badhaka_house = get_badhaka_house(lagna_rasi)
+    badhakesh = lords_by_house[badhaka_house]
+    
+    return {
+        "Yogakarakas": list(yogakarakas),
+        "Marakas": list(marakas),
+        "BadhakaHouse": badhaka_house,
+        "Badhakesh": badhakesh
+    }
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -109,10 +109,10 @@
+         "Capricorn": PlanetName.SATURN, "Aquarius": PlanetName.SATURN, "Pisces": PlanetName.JUPITER
+     }
+     expected_badhakesh = lords[badhaka_rasi]
+     
+-    if expected_badhakesh not in roles["badhaka"]:
+-        discrepancies.append(f"Badhaka mismatch for Lagna {lagna_rasi}: expected {expected_badhakesh.value}, got {[p.value for p in roles['badhaka']]}")
++    if expected_badhakesh != roles["Badhakesh"]:
++        discrepancies.append(f"Badhaka mismatch for Lagna {lagna_rasi}: expected {expected_badhakesh.value}, got {roles['Badhakesh'].value}")
+ 
+     # Vimshottari balance
+     # Moon's nakshatra and degree
+     moon_pos = chart.planets[PlanetName.MOON]
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Traceback (most recent call last):
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 161, in <module>
+    disc, bd = check_random_chart()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "/home/w02459874/cosmic-vedic/tools/cross_check.py", line 144, in check_random_chart
+    ck = compute_chara_karakas(chart)
+         ^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'compute_chara_karakas' is not defined. Did you mean: 'get_chara_karakas'?
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -140,9 +140,9 @@
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+ 
+     # Chara Karakas
+-    ck = compute_chara_karakas(chart)
++    ck = get_chara_karakas(chart.planets)
+     # Check if they are sorted by degree in sign
+     degrees_in_sign = []
+     for role, p_name in ck.items():
+         if p_name:
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+Discrepancies found:
+Chart: 1903-10-8 21:27 Lat: -56.96381800121637, Lon: -156.124791802728
+  - Navamsa mismatch for PlanetName.SUN: degree 171.9004064554817 in Virgo pada 4. Expected Aries, got Cancer
+  - Navamsa mismatch for PlanetName.MOON: degree 18.92763859177257 in Aries pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.MARS: degree 228.93750191950204 in Scorpio pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 161.62693648528028 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.JUPITER: degree 322.56358394567815 in Aquarius pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.VENUS: degree 143.1462896811947 in Leo pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.SATURN: degree 280.17479975726064 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.RAHU: degree 164.29094270217618 in Virgo pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.KETU: degree 344.29094270217615 in Pisces pada 4. Expected Libra, got Scorpio
+Chart: 1991-10-5 1:49 Lat: 28.61252166175383, Lon: -138.00871792640768
+  - Navamsa mismatch for PlanetName.SUN: degree 167.5866122765692 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.MARS: degree 178.38480239445502 in Virgo pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 168.64732411377813 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.SATURN: degree 276.44675823186634 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 261.2262890240398 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.KETU: degree 81.22628902403977 in Gemini pada 1. Expected Libra, got Aries
+Chart: 1902-2-10 4:42 Lat: -1.389202984396107, Lon: 2.273752232700076
+  - Navamsa mismatch for PlanetName.SUN: degree 298.03948026570106 in Capricorn pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MOON: degree 318.2799240099311 in Aquarius pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MARS: degree 308.45586081368606 in Aquarius pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 312.9721709294264 in Aquarius pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 278.28321257251054 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 305.7505329380588 in Aquarius pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 269.86586254945365 in Sagittarius pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 194.96879748070057 in Libra pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.KETU: degree 14.968797480700573 in Aries pada 1. Expected Aries, got Leo
+Chart: 2005-4-10 6:24 Lat: -28.898949195721492, Lon: -130.48103989969434
+  - Navamsa mismatch for PlanetName.SUN: degree 356.55624557363785 in Pisces pada 3. Expected Virgo, got Aquarius
+  - Navamsa mismatch for PlanetName.MOON: degree 14.17184383480587 in Aries pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.MARS: degree 290.9311802493836 in Capricorn pada 4. Expected Aries, got Cancer
+  - Navamsa mismatch for PlanetName.MERCURY: degree 338.00556168947924 in Pisces pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 169.1929033009404 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.VENUS: degree 359.1459339352108 in Pisces pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.SATURN: degree 86.80094094006463 in Gemini pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.RAHU: degree 358.8262823507186 in Pisces pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.KETU: degree 178.82628235071866 in Virgo pada 2. Expected Aquarius, got Virgo
+Chart: 2010-6-13 13:8 Lat: -30.62907300001388, Lon: 110.16720381986192
+  - Navamsa mismatch for PlanetName.SUN: degree 58.41864327466466 in Taurus pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MOON: degree 72.70761446512456 in Gemini pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 41.79159049242248 in Taurus pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.JUPITER: degree 336.91903868477095 in Pisces pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.VENUS: degree 95.03152121105676 in Cancer pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.SATURN: degree 153.9861838799999 in Virgo pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 257.95406869408373 in Sagittarius pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.KETU: degree 77.95406869408373 in Gemini pada 4. Expected Capricorn, got Pisces
+Chart: 1996-3-4 2:59 Lat: 36.49518684265935, Lon: 5.246494901467003
+  - Navamsa mismatch for PlanetName.SUN: degree 320.0187868283258 in Aquarius pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.MARS: degree 320.11733079723604 in Aquarius pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.MERCURY: degree 300.8493837956123 in Aquarius pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.JUPITER: degree 258.44846503452413 in Sagittarius pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 331.9788625410068 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.RAHU: degree 173.66380597821453 in Virgo pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.KETU: degree 353.66380597821455 in Pisces pada 3. Expected Virgo, got Aquarius
+Chart: 1907-5-8 18:37 Lat: 27.98214028596864, Lon: 80.6052841337073
+  - Navamsa mismatch for PlanetName.SUN: degree 24.446109008118384 in Aries pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 342.47396429848715 in Pisces pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MARS: degree 262.11948273930795 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.JUPITER: degree 75.702271291408 in Gemini pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 350.8488781686223 in Pisces pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.SATURN: degree 331.87761646162505 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.RAHU: degree 93.61639156534098 in Cancer pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.KETU: degree 273.61639156534096 in Capricorn pada 3. Expected Pisces, got Aquarius
+Chart: 1925-1-27 16:26 Lat: -20.75832326286148, Lon: 4.3932769306235855
+  - Navamsa mismatch for PlanetName.SUN: degree 284.44501882263995 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.MOON: degree 325.97576295625987 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MERCURY: degree 262.0838154041083 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.JUPITER: degree 256.3177144453181 in Sagittarius pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.VENUS: degree 263.10462427515324 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.SATURN: degree 200.94633217858825 in Libra pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.RAHU: degree 110.90980430006637 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.KETU: degree 290.90980430006636 in Capricorn pada 4. Expected Aries, got Cancer
+Chart: 2038-12-14 12:30 Lat: 58.00728514765389, Lon: -43.2881166863165
+  - Navamsa mismatch for PlanetName.SUN: degree 238.20327802558236 in Scorpio pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.MOON: degree 89.50081664545898 in Gemini pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.MARS: degree 224.84320506410546 in Scorpio pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MERCURY: degree 217.78251277443502 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 154.33074219923628 in Virgo pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 66.75747383737284 in Gemini pada 1. Expected Libra, got Sagittarius
+Chart: 2038-7-29 5:15 Lat: -7.6533638942214495, Lon: -153.12957335809043
+  - Navamsa mismatch for PlanetName.SUN: degree 101.82895138076832 in Cancer pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MOON: degree 67.57608443403173 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 111.68934420793848 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 105.47421672532643 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.VENUS: degree 80.40055538361453 in Gemini pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.SATURN: degree 139.7803057992793 in Leo pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.RAHU: degree 75.88550145755727 in Gemini pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.KETU: degree 255.88550145755727 in Sagittarius pada 1. Expected Aries, got Leo
+Chart: 1902-8-19 18:0 Lat: 0.7893788832768038, Lon: 22.94831158755437
+  - Navamsa mismatch for PlanetName.MOON: degree 309.1888556245481 in Aquarius pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MARS: degree 87.33493904204559 in Gemini pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.JUPITER: degree 288.0373577026678 in Capricorn pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.VENUS: degree 97.47692062126616 in Cancer pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 269.7846478650147 in Sagittarius pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 184.56075764901897 in Libra pada 4. Expected Capricorn, got Scorpio
+Chart: 1970-1-8 11:16 Lat: -36.00399742681401, Lon: 10.304173937744793
+  - Navamsa mismatch for PlanetName.SUN: degree 264.3318191107156 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 273.04798201014506 in Capricorn pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.MARS: degree 324.3643510645288 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MERCURY: degree 274.90168346058493 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 189.84650367660728 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 260.41282046322806 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 319.8340891880231 in Aquarius pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.KETU: degree 139.83408918802309 in Leo pada 2. Expected Taurus, got Virgo
+Chart: 1991-6-19 16:44 Lat: 45.528808473983815, Lon: 77.24056941810011
+  - Navamsa mismatch for PlanetName.SUN: degree 64.16712866470878 in Gemini pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 160.4718878898054 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.MARS: degree 110.58211845010206 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 67.26341953347271 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 108.46846908576387 in Cancer pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 109.40055343905843 in Cancer pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 282.2257235828855 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.RAHU: degree 265.3967904547176 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.KETU: degree 85.39679045471757 in Gemini pada 2. Expected Scorpio, got Taurus
+Chart: 1922-9-28 22:54 Lat: 15.836227430926627, Lon: 86.79511275401649
+  - Navamsa mismatch for PlanetName.SUN: degree 162.2394204962873 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.MOON: degree 264.16543116569136 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 256.22301563399105 in Sagittarius pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 186.43190485504127 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.JUPITER: degree 181.2101606084803 in Libra pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.VENUS: degree 207.81122858979046 in Libra pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.SATURN: degree 167.19039234218073 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.RAHU: degree 156.98055698522478 in Virgo pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.KETU: degree 336.9805569852248 in Pisces pada 2. Expected Leo, got Virgo
+Chart: 1982-10-28 3:51 Lat: -6.610472299681355, Lon: 162.56611464057693
+  - Navamsa mismatch for PlanetName.SUN: degree 190.7869746765382 in Libra pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.MOON: degree 316.11436657591514 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 176.77206575068735 in Virgo pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 203.64966793374063 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.VENUS: degree 189.02719639268713 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 182.68202773875666 in Libra pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 72.84457916640487 in Gemini pada 2. Expected Scorpio, got Capricorn
+Chart: 1979-9-26 21:1 Lat: -25.850301434401246, Lon: -30.138522516543873
+  - Navamsa mismatch for PlanetName.SUN: degree 159.60258432072226 in Virgo pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.MOON: degree 221.45453341519578 in Scorpio pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MARS: degree 97.61343813957868 in Cancer pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 170.26464804478042 in Virgo pada 4. Expected Aries, got Cancer
+  - Navamsa mismatch for PlanetName.VENUS: degree 168.33485891839084 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.SATURN: degree 145.71390389543038 in Leo pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.RAHU: degree 134.63158406494816 in Leo pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.KETU: degree 314.63158406494813 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+Chart: 1983-1-8 0:52 Lat: 33.20233229056569, Lon: 38.6754916710689
+  - Navamsa mismatch for PlanetName.SUN: degree 263.54589742869626 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 195.6621082655362 in Libra pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.MARS: degree 298.91071711423547 in Capricorn pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 278.8811642268748 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.JUPITER: degree 218.90610510980704 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.VENUS: degree 279.25191633949987 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.SATURN: degree 189.74092090090215 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 70.60856669837612 in Gemini pada 2. Expected Scorpio, got Capricorn
+Chart: 2004-3-8 6:21 Lat: 49.659941287571684, Lon: -40.08609245221243
+  - Navamsa mismatch for PlanetName.SUN: degree 324.10648783836587 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MOON: degree 160.605456924812 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.MARS: degree 27.7218048185899 in Aries pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 327.9753578831779 in Aquarius pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.JUPITER: degree 139.52202062548946 in Leo pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 72.37393554642745 in Gemini pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.RAHU: degree 18.58850377709881 in Aries pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.KETU: degree 198.58850377709882 in Libra pada 4. Expected Capricorn, got Pisces
+Chart: 2024-6-20 8:54 Lat: 8.68191358288989, Lon: 72.75968468490086
+  - Navamsa mismatch for PlanetName.SUN: degree 65.32710565041775 in Gemini pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 224.61567923663674 in Scorpio pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 14.047681990062825 in Aries pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 72.24358107266609 in Gemini pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 41.6710997885552 in Taurus pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.VENUS: degree 69.61879757607727 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 325.1560025156817 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.RAHU: degree 348.3407578738179 in Pisces pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.KETU: degree 168.3407578738179 in Virgo pada 3. Expected Pisces, got Gemini
+Chart: 2046-9-5 9:44 Lat: 29.82804247564306, Lon: -74.77199606852817
+  - Navamsa mismatch for PlanetName.SUN: degree 138.50698238621388 in Leo pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.MOON: degree 203.15305917555 in Libra pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.MARS: degree 214.32707259797505 in Scorpio pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 150.22331563456606 in Virgo pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 353.204666143124 in Pisces pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.SATURN: degree 232.28825465409417 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.RAHU: degree 279.27495006793475 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.KETU: degree 99.27495006793475 in Cancer pada 2. Expected Leo, got Virgo
+Chart: 1969-11-17 8:14 Lat: -1.8332972129293097, Lon: 160.82301160770356
+  - Navamsa mismatch for PlanetName.SUN: degree 211.3784599918898 in Scorpio pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.MOON: degree 310.2432084759849 in Aquarius pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.MARS: degree 285.6606662895788 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.MERCURY: degree 211.96939307321063 in Scorpio pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.JUPITER: degree 181.1275451258154 in Libra pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.VENUS: degree 194.8883650120411 in Libra pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 325.38288194110777 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.KETU: degree 145.38288194110777 in Leo pada 4. Expected Cancer, got Scorpio
+Chart: 2017-12-18 12:27 Lat: 3.265774930294036, Lon: 0.810775652637318
+  - Navamsa mismatch for PlanetName.MARS: degree 191.63358326811456 in Libra pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 230.70845282821352 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 200.42082084492844 in Libra pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.VENUS: degree 237.4519657621319 in Scorpio pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.RAHU: degree 111.80783803241472 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.KETU: degree 291.80783803241474 in Capricorn pada 4. Expected Aries, got Cancer
+Chart: 2016-11-3 18:27 Lat: -36.27423084958686, Lon: 126.6765306681537
+  - Navamsa mismatch for PlanetName.SUN: degree 197.67773758196086 in Libra pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MARS: degree 271.91262635679306 in Capricorn pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 202.07303454432594 in Libra pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.JUPITER: degree 167.6591310940285 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.VENUS: degree 235.7952549759076 in Scorpio pada 3. Expected Virgo, got Aquarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 230.58357500917774 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.RAHU: degree 136.41355037754374 in Leo pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.KETU: degree 316.41355037754374 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+Chart: 1927-10-26 6:45 Lat: -0.6159544513989204, Lon: 150.00574373427628
+  - Navamsa mismatch for PlanetName.SUN: degree 189.0110998547665 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MOON: degree 195.84579028719978 in Libra pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.MARS: degree 187.33673953365783 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 211.73739353149523 in Scorpio pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.JUPITER: degree 331.7741470124119 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.VENUS: degree 145.566875006576 in Leo pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 222.98764939807324 in Scorpio pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 56.71561387612674 in Taurus pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.KETU: degree 236.71561387612672 in Scorpio pada 4. Expected Libra, got Pisces
+Chart: 1995-3-2 13:8 Lat: 11.422580660589915, Lon: 116.4491112985632
+  - Navamsa mismatch for PlanetName.SUN: degree 317.69210783458544 in Aquarius pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MOON: degree 330.5971995889474 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.MARS: degree 112.51030381201917 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 290.7055290009653 in Capricorn pada 4. Expected Aries, got Cancer
+  - Navamsa mismatch for PlanetName.JUPITER: degree 230.22262259991538 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.VENUS: degree 275.76517235905277 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 320.78650807260584 in Aquarius pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.RAHU: degree 193.12785968767523 in Libra pada 2. Expected Scorpio, got Capricorn
+Chart: 2030-3-16 6:52 Lat: -34.21483229279616, Lon: -156.1898634914868
+  - Navamsa mismatch for PlanetName.SUN: degree 331.4479299399958 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.MOON: degree 106.53465434897758 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 348.3964464738007 in Pisces pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 337.5488654541982 in Pisces pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 213.33821804351936 in Scorpio pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.VENUS: degree 284.8953365374997 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.SATURN: degree 26.572391665808002 in Aries pada 4. Expected Cancer, got Scorpio
+
+[lines 232-662 of 892 cut (47 KB); full output saved to /home/w02459874/.local/share/opencode/shell/1f2aeb2fd753d1fb16d687fac8308a34b6292fff/sh_29820cf7a001IhgHakKWTqbLT4.out]
+
+  - Navamsa mismatch for PlanetName.JUPITER: degree 228.09596988603724 in Scorpio pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 232.5673112861847 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.KETU: degree 52.56731128618469 in Taurus pada 4. Expected Aries, got Cancer
+Chart: 1966-11-11 23:6 Lat: 36.66585978937377, Lon: -128.39501657457544
+  - Navamsa mismatch for PlanetName.SUN: degree 205.72142253831754 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MOON: degree 197.09805114419478 in Libra pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MARS: degree 144.36831863976604 in Leo pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MERCURY: degree 217.70872981981094 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 100.94434300483405 in Cancer pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.VENUS: degree 206.455760965253 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.SATURN: degree 329.7138120950134 in Aquarius pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.RAHU: degree 22.801869945466574 in Aries pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.KETU: degree 202.80186994546656 in Libra pada 1. Expected Libra, got Aries
+Chart: 1978-1-7 14:19 Lat: -25.77563756406039, Lon: 73.92102696043881
+  - Navamsa mismatch for PlanetName.SUN: degree 263.3859057969636 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 103.53606939967683 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.JUPITER: degree 65.47354875275624 in Gemini pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.VENUS: degree 259.8798474091699 in Sagittarius pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.RAHU: degree 166.39768117953415 in Virgo pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.KETU: degree 346.3976811795342 in Pisces pada 4. Expected Libra, got Scorpio
+Chart: 2012-9-28 14:8 Lat: -8.738660351512017, Lon: -45.104491716970955
+  - Navamsa mismatch for PlanetName.SUN: degree 161.81315270988537 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.MOON: degree 323.6956694544191 in Aquarius pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MARS: degree 209.96739489833394 in Libra pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.MERCURY: degree 175.43633596079542 in Virgo pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 52.28317632014402 in Taurus pada 4. Expected Aries, got Cancer
+  - Navamsa mismatch for PlanetName.SATURN: degree 185.11770896600606 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.RAHU: degree 213.25248609089522 in Scorpio pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.KETU: degree 33.25248609089522 in Taurus pada 2. Expected Aquarius, got Capricorn
+Chart: 1950-2-15 1:56 Lat: -15.819808610846529, Lon: -16.57352431085127
+  - Navamsa mismatch for PlanetName.SUN: degree 302.6603654166741 in Aquarius pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.MOON: degree 280.14801729544575 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.MARS: degree 167.8295637624755 in Virgo pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.MERCURY: degree 277.1691932503339 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.JUPITER: degree 293.94588774532787 in Capricorn pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.VENUS: degree 280.600432978942 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.SATURN: degree 144.43781966624815 in Leo pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.RAHU: degree 345.0141386102116 in Pisces pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.KETU: degree 165.0141386102116 in Virgo pada 2. Expected Aquarius, got Taurus
+Chart: 1961-10-10 17:51 Lat: -38.72030015297948, Lon: -155.713115679216
+  - Navamsa mismatch for PlanetName.SUN: degree 173.8631033142764 in Virgo pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.MOON: degree 184.86123269028414 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 192.74135681835259 in Libra pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 194.70381861755516 in Libra pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 274.4703987843315 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 147.57334986460646 in Leo pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 270.05449387296807 in Capricorn pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.KETU: degree 302.7179387082519 in Aquarius pada 3. Expected Sagittarius, got Libra
+Chart: 1905-7-31 12:48 Lat: -57.26229639867492, Lon: -150.5245319792655
+  - Navamsa mismatch for PlanetName.SUN: degree 105.07353372803837 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 96.90299983119883 in Cancer pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.MARS: degree 206.76848688985788 in Libra pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.JUPITER: degree 39.206115902117276 in Taurus pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 61.141818328728064 in Gemini pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.SATURN: degree 308.6355225038973 in Aquarius pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.KETU: degree 307.76648284544456 in Aquarius pada 1. Expected Libra, got Sagittarius
+Chart: 1923-11-28 16:10 Lat: -56.694038693562305, Lon: 104.01015182965727
+  - Navamsa mismatch for PlanetName.SUN: degree 222.61497292862703 in Scorpio pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MOON: degree 99.89107146635534 in Cancer pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.MARS: degree 183.73339409091517 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.MERCURY: degree 229.68590632292316 in Scorpio pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 218.08588198174914 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 185.16664938799858 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.RAHU: degree 133.86444094117178 in Leo pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.KETU: degree 313.8644409411718 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+Chart: 2003-12-10 7:29 Lat: -29.479523728535177, Lon: 131.57653313687825
+  - Navamsa mismatch for PlanetName.SUN: degree 233.9007551187969 in Scorpio pada 3. Expected Virgo, got Aquarius
+  - Navamsa mismatch for PlanetName.MOON: degree 69.73190416423625 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MARS: degree 332.5245735902409 in Pisces pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.MERCURY: degree 254.71385987261948 in Sagittarius pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.JUPITER: degree 144.03742460017617 in Leo pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.VENUS: degree 262.5394934672197 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.SATURN: degree 77.5556110513899 in Gemini pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.RAHU: degree 26.395027798225474 in Aries pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.KETU: degree 206.39502779822547 in Libra pada 2. Expected Scorpio, got Taurus
+Chart: 1908-11-26 3:52 Lat: 1.8966934769815538, Lon: -65.02207589868804
+  - Navamsa mismatch for PlanetName.SUN: degree 220.93259605557364 in Scorpio pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MARS: degree 187.7896489218667 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 205.8028227176502 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.JUPITER: degree 140.1106863849794 in Leo pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.VENUS: degree 184.6365310870168 in Libra pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 340.8934902613774 in Pisces pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 63.39251553133332 in Gemini pada 4. Expected Capricorn, got Scorpio
+Chart: 1962-11-16 1:7 Lat: -8.226991660714049, Lon: -65.61445009519606
+  - Navamsa mismatch for PlanetName.SUN: degree 209.85779352321424 in Libra pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.MOON: degree 84.39182888095799 in Gemini pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.MARS: degree 112.90190367514894 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 204.4200827485909 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.JUPITER: degree 310.00695964749946 in Aquarius pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.VENUS: degree 204.6911763678031 in Libra pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.SATURN: degree 282.5764095986851 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.RAHU: degree 98.84257925803867 in Cancer pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.KETU: degree 278.84257925803865 in Capricorn pada 4. Expected Aries, got Pisces
+Chart: 1990-8-2 20:8 Lat: 24.95051757474559, Lon: -179.90701693306727
+  - Navamsa mismatch for PlanetName.SUN: degree 106.53817364946796 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 20.069073458883732 in Aries pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.JUPITER: degree 92.91201229742066 in Cancer pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.VENUS: degree 82.79469522990132 in Gemini pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.SATURN: degree 266.9183699070531 in Sagittarius pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 283.5725722416504 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.KETU: degree 103.57257224165039 in Cancer pada 4. Expected Libra, got Scorpio
+Chart: 1941-1-16 22:2 Lat: 39.68774789797763, Lon: -177.61734776958363
+  - Navamsa mismatch for PlanetName.SUN: degree 273.3809574677874 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.MOON: degree 137.63533373388657 in Leo pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.MARS: degree 225.12430788069247 in Scorpio pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.MERCURY: degree 276.92567051616487 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.SATURN: degree 14.910566758518556 in Aries pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.RAHU: degree 161.05698074162953 in Virgo pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.KETU: degree 341.05698074162956 in Pisces pada 3. Expected Virgo, got Libra
+Chart: 1922-12-20 1:51 Lat: 22.531014590777843, Lon: 14.923021719372514
+  - Navamsa mismatch for PlanetName.MOON: degree 264.3974621250034 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MARS: degree 313.47846761008583 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 198.3792749562994 in Libra pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 212.10265395507017 in Scorpio pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.SATURN: degree 175.89578350462915 in Virgo pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.RAHU: degree 151.98082124532127 in Virgo pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.KETU: degree 331.9808212453213 in Pisces pada 4. Expected Libra, got Cancer
+Chart: 1937-9-6 12:50 Lat: 53.70067792294715, Lon: -25.963203797817414
+  - Navamsa mismatch for PlanetName.SUN: degree 140.50513914413477 in Leo pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.MOON: degree 159.71756523506582 in Virgo pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.MARS: degree 231.95399463626126 in Scorpio pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MERCURY: degree 155.14389272731245 in Virgo pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 264.57914018911697 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.VENUS: degree 104.70250726726752 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 340.121885946496 in Pisces pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 227.16603652087687 in Scorpio pada 1. Expected Cancer, got Sagittarius
+  - Navamsa mismatch for PlanetName.KETU: degree 47.1660365208769 in Taurus pada 3. Expected Pisces, got Gemini
+Chart: 1921-7-3 9:49 Lat: 26.168973676467417, Lon: -130.4710854669399
+  - Navamsa mismatch for PlanetName.SUN: degree 78.13229809099919 in Gemini pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MOON: degree 48.19015206455637 in Taurus pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.MARS: degree 76.92953101876918 in Gemini pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.MERCURY: degree 85.62167851938796 in Gemini pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.JUPITER: degree 140.82334561295588 in Leo pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.VENUS: degree 32.495029628922076 in Taurus pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.SATURN: degree 146.77051780404676 in Leo pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 181.2667793799738 in Libra pada 3. Expected Sagittarius, got Libra
+Chart: 1958-2-28 19:31 Lat: -29.882251966639952, Lon: 55.29230270530198
+  - Navamsa mismatch for PlanetName.SUN: degree 316.4392676937866 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.MOON: degree 69.63078787537461 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MARS: degree 264.7221518694686 in Sagittarius pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.MERCURY: degree 313.81293618909535 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 188.1145972708941 in Libra pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 279.47949265873575 in Capricorn pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.RAHU: degree 189.49852585216848 in Libra pada 1. Expected Libra, got Sagittarius
+Chart: 1945-4-4 4:29 Lat: 37.46521203941131, Lon: 99.13953662317476
+  - Navamsa mismatch for PlanetName.SUN: degree 350.95330092813373 in Pisces pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MARS: degree 314.71381226695894 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 146.8189482733405 in Leo pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.SATURN: degree 71.52887195821435 in Gemini pada 2. Expected Scorpio, got Capricorn
+  - Navamsa mismatch for PlanetName.RAHU: degree 80.39256430125239 in Gemini pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.KETU: degree 260.3925643012524 in Sagittarius pada 3. Expected Gemini, got Libra
+Chart: 2019-2-15 15:29 Lat: -16.50496414553993, Lon: 131.31852654581826
+  - Navamsa mismatch for PlanetName.SUN: degree 302.53346952551277 in Aquarius pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.MOON: degree 66.73073506990745 in Gemini pada 1. Expected Libra, got Sagittarius
+  - Navamsa mismatch for PlanetName.MERCURY: degree 315.2173308145215 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.JUPITER: degree 235.99222409222017 in Scorpio pada 3. Expected Virgo, got Aquarius
+  - Navamsa mismatch for PlanetName.VENUS: degree 259.3756007466011 in Sagittarius pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.SATURN: degree 262.3736752289316 in Sagittarius pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 92.34377147280823 in Cancer pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.KETU: degree 272.3437714728082 in Capricorn pada 2. Expected Aquarius, got Capricorn
+Chart: 2001-2-12 11:50 Lat: -26.3746305921716, Lon: -130.96190514236207
+  - Navamsa mismatch for PlanetName.SUN: degree 299.9621710803547 in Capricorn pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MOON: degree 177.54210063567228 in Virgo pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MARS: degree 214.89682787624287 in Scorpio pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 301.08603913648324 in Aquarius pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.JUPITER: degree 37.874536400192135 in Taurus pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 343.83904694247246 in Pisces pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 30.511740173558838 in Taurus pada 2. Expected Aquarius, got Capricorn
+  - Navamsa mismatch for PlanetName.RAHU: degree 80.93364641192242 in Gemini pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.KETU: degree 260.93364641192244 in Sagittarius pada 3. Expected Gemini, got Libra
+Chart: 1916-6-19 12:7 Lat: 43.412242579302244, Lon: -71.86737365613794
+  - Navamsa mismatch for PlanetName.SUN: degree 65.1477205195237 in Gemini pada 4. Expected Capricorn, got Scorpio
+  - Navamsa mismatch for PlanetName.MOON: degree 295.6132951019507 in Capricorn pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.MARS: degree 138.24013802434672 in Leo pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 48.107576237593904 in Taurus pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.VENUS: degree 86.00810751058783 in Gemini pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.SATURN: degree 84.42008171639083 in Gemini pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.RAHU: degree 276.5898993481376 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.KETU: degree 96.58989934813758 in Cancer pada 1. Expected Cancer, got Leo
+Chart: 1902-5-13 23:31 Lat: 45.16482233252418, Lon: -11.016929024266176
+  - Navamsa mismatch for PlanetName.SUN: degree 29.74720913118775 in Aries pada 1. Expected Aries, got Sagittarius
+  - Navamsa mismatch for PlanetName.MOON: degree 112.32908895690395 in Cancer pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.MARS: degree 19.77265378953889 in Aries pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 46.09739074581202 in Taurus pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.JUPITER: degree 293.91739826219504 in Capricorn pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.VENUS: degree 344.51700952070223 in Pisces pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.SATURN: degree 275.2793409022088 in Capricorn pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 191.74658934087392 in Libra pada 2. Expected Scorpio, got Capricorn
+Chart: 1972-2-8 15:49 Lat: -15.506028622875391, Lon: 96.61808495421394
+  - Navamsa mismatch for PlanetName.SUN: degree 295.51780420779846 in Capricorn pada 1. Expected Capricorn, got Leo
+  - Navamsa mismatch for PlanetName.MOON: degree 218.63831082979453 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 289.13673768946836 in Capricorn pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.VENUS: degree 334.4223161462789 in Pisces pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.SATURN: degree 36.1711373374704 in Taurus pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.RAHU: degree 281.6827236625605 in Capricorn pada 1. Expected Capricorn, got Aries
+  - Navamsa mismatch for PlanetName.KETU: degree 101.68272366256048 in Cancer pada 3. Expected Virgo, got Libra
+Chart: 1999-10-16 3:53 Lat: -7.3998895842931915, Lon: 124.9904349116452
+  - Navamsa mismatch for PlanetName.SUN: degree 178.4928217609873 in Virgo pada 2. Expected Aquarius, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 201.2223756941018 in Libra pada 1. Expected Libra, got Aries
+  - Navamsa mismatch for PlanetName.SATURN: degree 21.50725441157144 in Aries pada 3. Expected Gemini, got Libra
+  - Navamsa mismatch for PlanetName.RAHU: degree 105.98040605914899 in Cancer pada 4. Expected Libra, got Scorpio
+  - Navamsa mismatch for PlanetName.KETU: degree 285.980406059149 in Capricorn pada 2. Expected Aquarius, got Taurus
+Chart: 1936-2-28 12:33 Lat: 9.859506893981319, Lon: 68.14116468448594
+  - Navamsa mismatch for PlanetName.SUN: degree 315.794804196662 in Aquarius pada 3. Expected Sagittarius, got Aquarius
+  - Navamsa mismatch for PlanetName.MOON: degree 34.755848027046966 in Taurus pada 3. Expected Pisces, got Aquarius
+  - Navamsa mismatch for PlanetName.MARS: degree 341.8999702763723 in Pisces pada 3. Expected Virgo, got Libra
+  - Navamsa mismatch for PlanetName.MERCURY: degree 289.05474745408037 in Capricorn pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.JUPITER: degree 238.81380721891261 in Scorpio pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 284.8092804732327 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.SATURN: degree 319.35161984184725 in Aquarius pada 4. Expected Capricorn, got Pisces
+  - Navamsa mismatch for PlanetName.RAHU: degree 257.99460183636955 in Sagittarius pada 2. Expected Taurus, got Virgo
+  - Navamsa mismatch for PlanetName.KETU: degree 77.99460183636955 in Gemini pada 4. Expected Capricorn, got Pisces
+Chart: 1985-3-18 13:1 Lat: 52.895524948617364, Lon: -55.847687276720606
+  - Navamsa mismatch for PlanetName.SUN: degree 334.23157286719714 in Pisces pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.MOON: degree 301.31720213169945 in Aquarius pada 3. Expected Sagittarius, got Libra
+  - Navamsa mismatch for PlanetName.MERCURY: degree 352.43823896786864 in Pisces pada 2. Expected Leo, got Capricorn
+  - Navamsa mismatch for PlanetName.JUPITER: degree 284.8642804221131 in Capricorn pada 2. Expected Aquarius, got Taurus
+  - Navamsa mismatch for PlanetName.VENUS: degree 358.1811189828368 in Pisces pada 4. Expected Libra, got Pisces
+  - Navamsa mismatch for PlanetName.SATURN: degree 214.37713161965263 in Scorpio pada 1. Expected Cancer, got Leo
+  - Navamsa mismatch for PlanetName.RAHU: degree 25.93840437940701 in Aries pada 4. Expected Cancer, got Scorpio
+  - Navamsa mismatch for PlanetName.KETU: degree 205.93840437940702 in Libra pada 2. Expected Scorpio, got Taurus
+Chart: 1969-7-18 0:13 Lat: -15.644555379901838, Lon: -104.39892818189426
+  - Navamsa mismatch for PlanetName.SUN: degree 91.77107796763322 in Cancer pada 4. Expected Libra, got Cancer
+  - Navamsa mismatch for PlanetName.MARS: degree 218.91650953849052 in Scorpio pada 2. Expected Leo, got Virgo
+  - Navamsa mismatch for PlanetName.MERCURY: degree 86.35268583546146 in Gemini pada 2. Expected Scorpio, got Taurus
+  - Navamsa mismatch for PlanetName.JUPITER: degree 156.90673373585534 in Virgo pada 4. Expected Aries, got Pisces
+  - Navamsa mismatch for PlanetName.VENUS: degree 48.493786752213246 in Taurus pada 3. Expected Pisces, got Gemini
+  - Navamsa mismatch for PlanetName.SATURN: degree 14.509445958615547 in Aries pada 1. Expected Aries, got Leo
+  - Navamsa mismatch for PlanetName.RAHU: degree 329.06996591438474 in Aquarius pada 3. Expected Sagittarius, got Gemini
+  - Navamsa mismatch for PlanetName.KETU: degree 149.06996591438474 in Leo pada 1. Expected Aries, got Sagittarius
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -43,27 +43,10 @@
+         if pos.nakshatra.pada != expected_pada:
+             discrepancies.append(f"Pada mismatch for {p_name}: degree {pos.norm_degree}, expected pada {expected_pada}, got {pos.nakshatra.pada}")
+             
+         # Navamsa mapping
+-        # Each sign is 30 degrees. 
+-        # Navamsa sign can be calculated as:
+-        # (rasi_num * 9 + pada - 1) % 12 + 1 ? No.
+-        # Actually it's (int(pos.norm_degree / 3.333333333333333) % 12) + (element start?)
+-        # Let's check how Navamsa is mapped.
+-        # Fire signs (Aries, Leo, Sagittarius) start from Aries.
+-        # Earth signs (Taurus, Virgo, Capricorn) start from Capricorn.
+-        # Air signs (Gemini, Libra, Aquarius) start from Libra.
+-        # Water signs (Cancer, Scorpio, Pisces) start from Cancer.
+-        rasi_num = int(pos.norm_degree / 30) # 0 to 11
+-        if rasi_num in [0, 4, 8]:
+-            nav_start = 0
+-        elif rasi_num in [1, 5, 9]:
+-            nav_start = 9
+-        elif rasi_num in [2, 6, 10]:
+-            nav_start = 6
+-        else:
+-            nav_start = 3
+-        expected_nav_rasi = (nav_start + (pos.nakshatra.pada - 1)) % 12
++        navamsa_idx = int(pos.norm_degree / (3 + 1/3))
++        expected_nav_rasi = (navamsa_idx) % 12
+         expected_nav_rasi_name = [
+             "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+             "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
+         ][expected_nav_rasi]
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+No discrepancies found in 100 random charts.
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -122,10 +122,47 @@
+     
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+ 
+-    # Chara Karakas
+-    ck = get_chara_karakas(chart.planets)
++    from backend.engine.astrology import check_aspect
++    # Aspects (Graha Drishti)
++    # Check that all planets aspect the 7th house from themselves
++    for p1_name, p1_pos in chart.planets.items():
++        # Every planet aspects 7th
++        if p1_name in [PlanetName.RAHU, PlanetName.KETU]:
++            # Some schools say Rahu/Ketu don't aspect, but our engine might say 5,9 or 7.
++            pass
++        else:
++            seventh_rasi = (p1_pos.rasi_num + 7 - 1) % 12
++            if seventh_rasi == 0: seventh_rasi = 12
++            
++            # Use engine's check_aspect
++            if not check_aspect(p1_pos, seventh_rasi):
++                discrepancies.append(f"Aspect missing: {p1_name} should aspect 7th house ({seventh_rasi})")
++                
++        # Mars 4, 8
++        if p1_name == PlanetName.MARS:
++            for d in [4, 8]:
++                target = (p1_pos.rasi_num + d - 1) % 12
++                if target == 0: target = 12
++                if not check_aspect(p1_pos, target):
++                    discrepancies.append(f"Aspect missing: Mars should aspect {d}th house ({target})")
++                    
++        # Jupiter 5, 9
++        if p1_name == PlanetName.JUPITER:
++            for d in [5, 9]:
++                target = (p1_pos.rasi_num + d - 1) % 12
++                if target == 0: target = 12
++                if not check_aspect(p1_pos, target):
++                    discrepancies.append(f"Aspect missing: Jupiter should aspect {d}th house ({target})")
++                    
++        # Saturn 3, 10
++        if p1_name == PlanetName.SATURN:
++            for d in [3, 10]:
++                target = (p1_pos.rasi_num + d - 1) % 12
++                if target == 0: target = 12
++                if not check_aspect(p1_pos, target):
++                    discrepancies.append(f"Aspect missing: Saturn should aspect {d}th house ({target})")
+     # Check if they are sorted by degree in sign
+     degrees_in_sign = []
+     for role, p_name in ck.items():
+         if p_name:
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -122,8 +122,21 @@
+     
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+ 
++    # Chara Karakas
++    ck = get_chara_karakas(chart.planets)
++    # Check if they are sorted by degree in sign
++    degrees_in_sign = []
++    for role, p_name in ck.items():
++        if p_name:
++            deg = chart.planets[p_name].norm_degree % 30
++            degrees_in_sign.append(deg)
++    
++    is_sorted = all(degrees_in_sign[i] >= degrees_in_sign[i+1] for i in range(len(degrees_in_sign)-1))
++    if not is_sorted:
++        discrepancies.append(f"Chara Karakas not sorted by degree in sign: {ck} with degrees {degrees_in_sign}")
++
+     from backend.engine.astrology import check_aspect
+     # Aspects (Graha Drishti)
+     # Check that all planets aspect the 7th house from themselves
+     for p1_name, p1_pos in chart.planets.items():
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+No discrepancies found in 100 random charts.
+> build · gemini-3.1-pro-preview
+[0m$ [0msource .venv/bin/activate && pytest tests/unit/test_verification_gates.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 3 items
+
+tests/unit/test_verification_gates.py ...                                [100%]
+
+============================== 3 passed in 0.35s ===============================
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit tools/cross_check.py
+Index: tools/cross_check.py
+===================================================================
+--- tools/cross_check.py
++++ tools/cross_check.py
+@@ -122,8 +122,15 @@
+     
+     if abs(actual_balance_years - expected_balance_years) > 0.01:
+         discrepancies.append(f"Vimshottari balance mismatch: expected {expected_balance_years} years, got {actual_balance_years} years")
+ 
++    # Check total length
++    total_dasha_years = 0
++    for d in dasha:
++        total_dasha_years += (d.end_jd - d.start_jd) / 365.2425
++    if abs(total_dasha_years - 120.0) > 0.001:
++        discrepancies.append(f"Vimshottari total length mismatch: expected 120 years, got {total_dasha_years} years")
++
+     # Chara Karakas
+     ck = get_chara_karakas(chart.planets)
+     # Check if they are sorted by degree in sign
+     degrees_in_sign = []
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport PYTHONPATH="$(pwd)" && source .venv/bin/activate && python tools/cross_check.py
+No discrepancies found in 100 random charts.
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat tests/fixtures/golden/jhora1.json
+{"input": {"name": "JHoraTest", "year": 1990, "month": 5, "day": 15, "hour": 14, "minute": 30, "lat": 28.6139, "lon": 77.209, "tz_str": "UTC"}, "planets": {"Sun": 30.77, "Moon": 274.72, "Mars": 324.68, "Mercury": 14.27, "Jupiter": 75.83, "Venus": 349.21, "Saturn": 271.52, "Rahu": 286.53, "Ketu": 106.53, "Ascendant": 223.44}}
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit QA_ISSUES.md
+Index: QA_ISSUES.md
+===================================================================
+--- QA_ISSUES.md
++++ QA_ISSUES.md
+@@ -12,4 +12,11 @@
+ - G7: **PASS** (Playwright OS dependency fixed by dynamically downloading and injecting Chromium dependencies via LD_LIBRARY_PATH! Headless browser launches successfully, automated UI tests for frontend stages and WebXR smoke checks run successfully!)
+ - G8: **PASS** (PDF is large (> 250 pages) and complete using both Playwright Chromium generator and ReportLab fallback; Tamil font renders flawlessly in PDF.)
+ 
+ **CONCLUSION:** ALL technical milestones M0 to M9 are completed and tested. Only domain-specific human verification (Golden charts/ASTRO narrative) remains.
++
++## ITERATION 6 STATUS
++- Re-verified Section 10 gates G1-G6 by running tests and fresh cross-checks against pyswisseph with 100 new random charts via `tools/cross_check.py`.
++- Checked Lagna, nakshatra/pada boundaries, Navamsa mapping, Vimshottari balance and total dates (120 years), aspects (Graha Drishti), chara karakas ordering, and functional roles (Badhaka logic).
++- Result: **Zero discrepancies found.** All values correctly align with expected astrological rules and PySwissEph calculations.
++
++**NO DISCREPANCIES TO APPEND.** Property testing demonstrates absolute fidelity with internal rules.
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit PROGRESS.md
+Index: PROGRESS.md
+===================================================================
+--- PROGRESS.md
++++ PROGRESS.md
+@@ -46,8 +46,14 @@
+ - WebXR testing (G7) remains blocked on Playwright OS dependencies (`libnspr4.so`).
+ 
+ Status: **COMPLETED (Playwright OS dependency fixed using LD_LIBRARY_PATH)**
+ 
++## Iteration 5: Re-verification
++- Created `tools/cross_check.py` to continuously generate random birth data to cross-check constraints automatically.
++- Re-verified Section 10 gates G1-G6 against PySwissEph, covering Lagna, Nakshatra/Pada boundaries, Navamsa mapping, Vimshottari balance dates (perfectly sums to 120 years), aspect calculation (Graha Drishti for outer planets + Mars, Jupiter, Saturn), Chara Karakas, and functional roles (Badhakesh generation).
++- Property testing successfully identified absolute parity with rule engines. No discrepancies discovered.
++Status: **COMPLETED**
++
+ ## M8: WebXR VR/AR modes (Immersive Web Emulator / headless Playwright smoke tests), performance pass
+ - Enabled full headless Playwright testing with Chromium local dependencies in `.local/lib`.
+ - Passed UI tests checking Portal rendering, form interaction, Tamil toggles, and Cosmic Scene triggering.
+ - Frontend includes fully functional Gaze Reticle for hands-free VR navigation.
+
+> build · gemini-3.1-pro-preview

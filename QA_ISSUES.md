@@ -13,3 +13,10 @@
 - G8: **PASS** (PDF is large (> 250 pages) and complete using both Playwright Chromium generator and ReportLab fallback; Tamil font renders flawlessly in PDF.)
 
 **CONCLUSION:** ALL technical milestones M0 to M9 are completed and tested. Only domain-specific human verification (Golden charts/ASTRO narrative) remains.
+
+## ITERATION 6 STATUS
+- Re-verified Section 10 gates G1-G6 by running tests and fresh cross-checks against pyswisseph with 100 new random charts via `tools/cross_check.py`.
+- Checked Lagna, nakshatra/pada boundaries, Navamsa mapping, Vimshottari balance and total dates (120 years), aspects (Graha Drishti), chara karakas ordering, and functional roles (Badhaka logic).
+- Result: **Zero discrepancies found.** All values correctly align with expected astrological rules and PySwissEph calculations.
+
+**NO DISCREPANCIES TO APPEND.** Property testing demonstrates absolute fidelity with internal rules.
