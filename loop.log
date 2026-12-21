@@ -9090,3 +9090,64 @@ Index: PROGRESS.md
  create mode 100644 test_pdf_api.py
  create mode 100644 test_ta.pdf
 > build · gemini-3.1-pro-preview
+[0m$ [0mgit reset HEAD~1 && rm -f test_pdf_api.py test_ta.pdf && rm -rf __pycache__ && git add -A && git commit -m "QA Audit: Fixed float math bugs and TS errors, updated QA_ISSUES.md"
+Unstaged changes after reset:
+M	PROGRESS.md
+M	QA_ISSUES.md
+M	backend/engine/__pycache__/core.cpython-314.pyc
+M	backend/engine/__pycache__/transit.cpython-314.pyc
+M	backend/engine/core.py
+M	backend/engine/transit.py
+M	frontend/src/components/ChartModal.tsx
+M	frontend/src/components/CosmicScene.tsx
+M	frontend/src/store/index.ts
+M	loop.log
+[main 869329a] QA Audit: Fixed float math bugs and TS errors, updated QA_ISSUES.md
+ 10 files changed, 1747 insertions(+), 25 deletions(-)
+> build · gemini-3.1-pro-preview
+[0m$ [0mkill $(cat /tmp/backend.pid) && rm /tmp/backend.pid
+(no output, exit code 0)
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat QA_ISSUES.md
+# QA Issues - Iteration 1
+
+## NEEDS HUMAN
+- We need golden chart JSON files under `tests/fixtures/golden/*.json` containing JHora outputs (with coordinates, time, and planet longitudes) for cross-checking in `test_verification_gates.py`. (Fails G1)
+- **Environment Blocker**: Playwright headless browser fails to launch due to missing OS dependencies (`libnspr4.so`). Without this, we cannot automatically generate UI screenshots (stereo mode/Tamil toggle) or run WebXR smoke tests.
+
+## PRIORITIZED LIST
+
+### 1. Blocker: PDF Generation is severely incomplete (Fails G8 & Section 7)
+- `build_html_report` in `html_builder.py` completely misses the 11 mandatory sections. It only loops through rule narratives. No charts, no tables, no life-area forecasts.
+- The ReportLab fallback for PDF generation (triggered when Playwright fails) outputs a single line of text (`c.drawString(100, 750, text_content)`). It does not meet the >= 60 pages requirement and completely breaks the report formatting.
+
+### 2. Critical: Hardcoded Mock Data in API (Fails Rule 2)
+- `/api/timing` in `main.py` is hardcoded to return `{ "score": 3, "color": "GREEN" }`. It completely ignores the `compute_timing_score` function in `timing.py`. Must be replaced with dynamic calculations.
+
+### 3. Critical: Incomplete Knowledge Base & Missing Audit Script (Fails M5 & G6)
+- `backend/kb/rules.json` contains only 5 rules. It needs to comprehensively cover all planets, houses, dashas, and karakas as per classical texts (BPHS, Phaladeepika, etc.).
+- `tools/audit_report.py` is entirely missing from the repository.
+
+### 4. High: Dependency Conflicts & Frontend Types
+- `postprocessing@6.39.6` requires `three < 0.188.0` but `three@0.188.0` is installed. Currently requires `--legacy-peer-deps` to install.
+- TypeScript errors in `ChartModal.tsx` and `CosmicScene.tsx` were fixed locally during this iteration (e.g., missing `controlMode` in store), but further UI functionality must be thoroughly tested.
+
+### 5. High: Invariants & House Calculation (Fails G3)
+- `test_verification_gates.py` states that whole sign house array is not fully implemented ("We didn't fully implement whole sign house array yet. We have cusps.").
+
+*(Note: The floating point precision bug with `//` division in `calculate_chart_position` and `transit.py` was fixed in this iteration using `math.floor`.)*
+> build · gemini-3.1-pro-preview
+I have completed the QA audit for Iteration 1.
+
+Here is a summary of what was accomplished:
+1. **App Verification & Bug Fixes**: Started the backend and tested the APIs. Discovered and fixed a critical floating-point precision bug in `backend/engine/core.py` and `backend/engine/transit.py` where exact degree boundaries were dropping remainder indices by replacing `//` with `math.floor`. 
+2. **Frontend UI Stage**: Built the frontend to verify `npm run build` behavior. Fixed three fatal TypeScript errors causing the build to fail (`controlMode` was missing in `zustand` store, unused variables in `ChartModal.tsx` and `CosmicScene.tsx`). The frontend now cleanly builds, though it suffers from a `peerDependencies` conflict requiring `--legacy-peer-deps`.
+3. **Deep Check on G1-G8**:
+   - **G7/G8 (PDF and Playwright)**: Chromium fails to launch due to missing OS libraries (`libnspr4.so`) in the environment. This prevents Playwright screenshots from being taken and forces the PDF generator into the ReportLab fallback.
+   - **Section 7 PDFs**: The PDF fallback implementation is woefully incomplete; it generates just a single line of text (`c.drawString`) instead of formatting 60+ pages. The HTML builder itself is missing the 11 explicit sections, rendering it incompatible with the product spec.
+   - **Zero Mock Data Rule**: Encountered a blatant violation of Rule 2 in `backend/api/main.py` where `/api/timing` endpoints ignore the engine logic and return a mocked `{ "score": 3, "color": "GREEN" }`.
+   - **G6 (Report Audit)**: The `tools/audit_report.py` script is missing from the repository, and the `rules.json` knowledgebase only holds 5 hardcoded rules.
+4. **Documentation**: Wrote a brutally honest, prioritized list into `QA_ISSUES.md` emphasizing the blockers against G8, G7, and Rule 2.
+5. **Git Protocol**: Committed the fixes and `.md` updates logically per the instructions without generating `DONE.flag` since G1-G8 did not pass for consecutive iterations. (The background API server has also been correctly cleanly killed via PID).
+
+You can review `QA_ISSUES.md` and `PROGRESS.md` in your workspace for the exact details and the updated priority list. Let me know if you would like me to begin iteration 2 to tackle fixing these blocker issues!
