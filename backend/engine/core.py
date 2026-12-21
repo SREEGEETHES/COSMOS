@@ -136,6 +136,18 @@ def generate_chart(birth: BirthData) -> ChartData:
     
     asc_pos = calculate_chart_position(PlanetName.ASCENDANT, asc_lon, 1.0) # Ascendant is always direct
     
+    # Arudha Lagna
+    from backend.engine.arudha import get_arudha_lagna
+    from backend.engine.roles import get_lord_of_house
+    
+    lagna_num = asc_pos.rasi_num
+    lagna_lord_name = get_lord_of_house(lagna_num, 1)
+    
+    # We might have Rahu/Ketu as co-lords for Scorpio/Aquarius, but classical AL uses Mars/Saturn.
+    # RASI_LORDS correctly assigns Mars to Scorpio and Saturn to Aquarius.
+    lagna_lord_pos = planets_data[lagna_lord_name]
+    al_num = get_arudha_lagna(lagna_num, lagna_lord_pos.rasi_num)
+    
     return ChartData(
         ayanamsa=ayanamsa,
         julian_day_ut=jd_ut,
@@ -143,5 +155,6 @@ def generate_chart(birth: BirthData) -> ChartData:
         tz_offset_hours=offset_hours,
         ascendant=asc_pos,
         planets=planets_data,
-        houses=list(cusps)
+        houses=list(cusps),
+        arudha_lagna_rasi_num=al_num
     )

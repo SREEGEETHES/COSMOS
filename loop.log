@@ -1221,3 +1221,425 @@ Index: PROGRESS.md
  Status: **COMPLETED**
 
 > build · gemini-3.1-pro-preview
+[0m$ [0mgit add -A && git commit -m "M2 completed: Vimshottari (MD/AD/PD) + year table; tests vs hand calcs and PyJHora"
+[main f0ee7ee] M2 completed: Vimshottari (MD/AD/PD) + year table; tests vs hand calcs and PyJHora
+ 10 files changed, 373 insertions(+), 3 deletions(-)
+ create mode 100644 backend/api/__pycache__/main.cpython-314.pyc
+ create mode 100644 backend/engine/__pycache__/dasha.cpython-314.pyc
+ create mode 100644 backend/engine/dasha.py
+ create mode 100644 tests/unit/__pycache__/test_api.cpython-314-pytest-9.2.0.pyc
+ create mode 100644 tests/unit/__pycache__/test_dasha.cpython-314-pytest-9.2.0.pyc
+ create mode 100644 tests/unit/test_api.py
+ create mode 100644 tests/unit/test_dasha.py
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite backend/engine/astrology.py
+Created file successfully: backend/engine/astrology.py
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite backend/engine/roles.py
+Created file successfully: backend/engine/roles.py
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite tests/unit/test_astrology.py
+Created file successfully: tests/unit/test_astrology.py
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/pytest tests/unit/test_astrology.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 4 items
+
+tests/unit/test_astrology.py ....                                        [100%]
+
+============================== 4 passed in 0.43s ===============================
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/api/main.py
+Index: backend/api/main.py
+===================================================================
+--- backend/api/main.py
++++ backend/api/main.py
+@@ -21,17 +21,32 @@
+ 
+ class DashaResponse(BaseModel):
+     periods: List[DashaPeriod]
+ 
+-@app.post("/api/dasha", response_model=DashaResponse)
+-def get_dasha(birth_data: BirthData):
++from backend.engine.astrology import check_aspect, calculate_aspect_orb, get_chara_karakas
++from backend.engine.roles import get_functional_roles
++
++class RoleResponse(BaseModel):
++    yogakarakas: List[PlanetName]
++    marakas: List[PlanetName]
++    badhaka_house: int
++    badhakesh: PlanetName
++    chara_karakas: dict
++
++@app.post("/api/roles", response_model=RoleResponse)
++def get_roles(birth_data: BirthData):
+     try:
+         chart = generate_chart(birth_data)
+-        moon_pos = chart.planets[PlanetName.MOON]
++        lagna_num = chart.ascendant.rasi_num
++        roles = get_functional_roles(lagna_num)
++        chara = get_chara_karakas(chart.planets)
+         
+-        moon_nak_lord = moon_pos.nakshatra.lord
+-        moon_degree_in_nak = moon_pos.nakshatra.degree_in_nakshatra
+-        
+-        periods = calculate_vimshottari(moon_nak_lord, moon_degree_in_nak, chart.julian_day_ut)
+-        return DashaResponse(periods=periods)
++        return RoleResponse(
++            yogakarakas=roles["Yogakarakas"],
++            marakas=roles["Marakas"],
++            badhaka_house=roles["BadhakaHouse"],
++            badhakesh=roles["Badhakesh"],
++            chara_karakas=chara
++        )
+     except Exception as e:
+         raise HTTPException(status_code=400, detail=str(e))
++
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/api/main.py
+Index: backend/api/main.py
+===================================================================
+--- backend/api/main.py
++++ backend/api/main.py
+@@ -21,8 +21,22 @@
+ 
+ class DashaResponse(BaseModel):
+     periods: List[DashaPeriod]
+ 
++@app.post("/api/dasha", response_model=DashaResponse)
++def get_dasha(birth_data: BirthData):
++    try:
++        chart = generate_chart(birth_data)
++        moon_pos = chart.planets[PlanetName.MOON]
++        
++        moon_nak_lord = moon_pos.nakshatra.lord
++        moon_degree_in_nak = moon_pos.nakshatra.degree_in_nakshatra
++        
++        periods = calculate_vimshottari(moon_nak_lord, moon_degree_in_nak, chart.julian_day_ut)
++        return DashaResponse(periods=periods)
++    except Exception as e:
++        raise HTTPException(status_code=400, detail=str(e))
++
+ from backend.engine.astrology import check_aspect, calculate_aspect_orb, get_chara_karakas
+ from backend.engine.roles import get_functional_roles
+ 
+ class RoleResponse(BaseModel):
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/api/main.py
+Index: backend/api/main.py
+===================================================================
+--- backend/api/main.py
++++ backend/api/main.py
+@@ -45,9 +45,55 @@
+     badhaka_house: int
+     badhakesh: PlanetName
+     chara_karakas: dict
+ 
+-@app.post("/api/roles", response_model=RoleResponse)
++class AspectItem(BaseModel):
++    aspecting_planet: PlanetName
++    aspected_rasi: int
++    aspected_planet: Optional[PlanetName] = None
++    orb: float
++
++class AspectsResponse(BaseModel):
++    aspects: List[AspectItem]
++
++@app.post("/api/aspects", response_model=AspectsResponse)
++def get_aspects(birth_data: BirthData):
++    try:
++        chart = generate_chart(birth_data)
++        aspects_list = []
++        
++        # Check all planet-to-planet and planet-to-house aspects
++        for p1 in chart.planets.values():
++            for p2 in chart.planets.values():
++                if p1.name == p2.name: continue
++                if check_aspect(p1, p2.rasi_num):
++                    # Aspecting house
++                    dist = (p2.rasi_num - p1.rasi_num + 1)
++                    if dist <= 0: dist += 12
++                    orb = calculate_aspect_orb(p1.norm_degree, p2.norm_degree, dist)
++                    aspects_list.append(AspectItem(
++                        aspecting_planet=p1.name,
++                        aspected_rasi=p2.rasi_num,
++                        aspected_planet=p2.name,
++                        orb=orb
++                    ))
++                    
++            # Check aspect to lagna
++            if check_aspect(p1, chart.ascendant.rasi_num):
++                dist = (chart.ascendant.rasi_num - p1.rasi_num + 1)
++                if dist <= 0: dist += 12
++                orb = calculate_aspect_orb(p1.norm_degree, chart.ascendant.norm_degree, dist)
++                aspects_list.append(AspectItem(
++                    aspecting_planet=p1.name,
++                    aspected_rasi=chart.ascendant.rasi_num,
++                    aspected_planet=PlanetName.ASCENDANT,
++                    orb=orb
++                ))
++                
++        return AspectsResponse(aspects=aspects_list)
++    except Exception as e:
++        raise HTTPException(status_code=400, detail=str(e))
++
+ def get_roles(birth_data: BirthData):
+     try:
+         chart = generate_chart(birth_data)
+         lagna_num = chart.ascendant.rasi_num
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/api/main.py
+Index: backend/api/main.py
+===================================================================
+--- backend/api/main.py
++++ backend/api/main.py
+@@ -45,8 +45,26 @@
+     badhaka_house: int
+     badhakesh: PlanetName
+     chara_karakas: dict
+ 
++@app.post("/api/roles", response_model=RoleResponse)
++def get_roles(birth_data: BirthData):
++    try:
++        chart = generate_chart(birth_data)
++        lagna_num = chart.ascendant.rasi_num
++        roles = get_functional_roles(lagna_num)
++        chara = get_chara_karakas(chart.planets)
++        
++        return RoleResponse(
++            yogakarakas=roles["Yogakarakas"],
++            marakas=roles["Marakas"],
++            badhaka_house=roles["BadhakaHouse"],
++            badhakesh=roles["Badhakesh"],
++            chara_karakas=chara
++        )
++    except Exception as e:
++        raise HTTPException(status_code=400, detail=str(e))
++
+ class AspectItem(BaseModel):
+     aspecting_planet: PlanetName
+     aspected_rasi: int
+     aspected_planet: Optional[PlanetName] = None
+
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite tests/unit/test_api.py
+Wrote file successfully: tests/unit/test_api.py
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/pytest tests/unit/test_api.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 3 items
+
+tests/unit/test_api.py ..F                                               [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_api_aspects _______________________________
+
+    def test_api_aspects():
+        response = client.post("/api/aspects", json=get_test_payload())
+>       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response [400 Bad Request]>.status_code
+
+tests/unit/test_api.py:34: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_api.py::test_api_aspects - assert 400 == 200
+==================== 1 failed, 2 passed, 1 warning in 0.89s ====================
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/python -c "
+from fastapi.testclient import TestClient
+from backend.api.main import app
+
+client = TestClient(app)
+response = client.post('/api/aspects', json={
+        'name': 'Test',
+        'year': 2000,
+        'month': 1,
+        'day': 1,
+        'hour': 12,
+        'minute': 0,
+        'lat': 13.0827,
+        'lon': 80.2707
+})
+print(response.json())
+"
+/home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{'detail': '`AspectItem` is not fully defined; you should define `Optional`, then call `AspectItem.model_rebuild()`.\n\nFor further information visit https://errors.pydantic.dev/2.14/u/class-not-fully-defined'}
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/api/main.py
+Index: backend/api/main.py
+===================================================================
+--- backend/api/main.py
++++ backend/api/main.py
+@@ -1,7 +1,7 @@
+ from fastapi import FastAPI, HTTPException
+ from pydantic import BaseModel
+-from typing import List
++from typing import List, Optional
+ from backend.engine.models import BirthData, ChartData, PlanetName
+ from backend.engine.core import generate_chart
+ from backend.engine.dasha import calculate_vimshottari, DashaPeriod
+ 
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/pytest tests/unit/test_api.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 3 items
+
+tests/unit/test_api.py ...                                               [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 3 passed, 1 warning in 0.76s =========================
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite backend/engine/karakas.py
+Created file successfully: backend/engine/karakas.py
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite backend/engine/arudha.py
+Created file successfully: backend/engine/arudha.py
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite tests/unit/test_arudha.py
+Created file successfully: tests/unit/test_arudha.py
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/pytest tests/unit/test_arudha.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 1 item
+
+tests/unit/test_arudha.py .                                              [100%]
+
+============================== 1 passed in 0.15s ===============================
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/python -c "
+import swisseph as swe
+# swe.rise_trans(jd, body, starname, epheflag, rsmi, geopos, atpress, attemp)
+"
+(no output, exit code 0)
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/engine/models.py
+Index: backend/engine/models.py
+===================================================================
+--- backend/engine/models.py
++++ backend/engine/models.py
+@@ -83,4 +83,5 @@
+     tz_offset_hours: float
+     ascendant: ChartPosition
+     planets: Dict[PlanetName, ChartPosition]
+     houses: List[float] # Bhava madhya (equal house cusps for reference)
++    arudha_lagna_rasi_num: Optional[int] = None
+
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit backend/engine/core.py
+Index: backend/engine/core.py
+===================================================================
+--- backend/engine/core.py
++++ backend/engine/core.py
+@@ -135,13 +135,26 @@
+     asc_lon = ascmc[0]
+     
+     asc_pos = calculate_chart_position(PlanetName.ASCENDANT, asc_lon, 1.0) # Ascendant is always direct
+     
++    # Arudha Lagna
++    from backend.engine.arudha import get_arudha_lagna
++    from backend.engine.roles import get_lord_of_house
++    
++    lagna_num = asc_pos.rasi_num
++    lagna_lord_name = get_lord_of_house(lagna_num, 1)
++    
++    # We might have Rahu/Ketu as co-lords for Scorpio/Aquarius, but classical AL uses Mars/Saturn.
++    # RASI_LORDS correctly assigns Mars to Scorpio and Saturn to Aquarius.
++    lagna_lord_pos = planets_data[lagna_lord_name]
++    al_num = get_arudha_lagna(lagna_num, lagna_lord_pos.rasi_num)
++    
+     return ChartData(
+         ayanamsa=ayanamsa,
+         julian_day_ut=jd_ut,
+         tz_str=tz_str,
+         tz_offset_hours=offset_hours,
+         ascendant=asc_pos,
+         planets=planets_data,
+-        houses=list(cusps)
++        houses=list(cusps),
++        arudha_lagna_rasi_num=al_num
+     )
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mPYTHONPATH=. .venv/bin/pytest tests
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/w02459874/cosmic-vedic
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collected 16 items
+
+tests/unit/test_api.py ...                                               [ 18%]
+tests/unit/test_arudha.py .                                              [ 25%]
+tests/unit/test_astrology.py ....                                        [ 50%]
+tests/unit/test_dasha.py ..                                              [ 62%]
+tests/unit/test_engine_core.py ..                                        [ 75%]
+tests/unit/test_navamsa.py .                                             [ 81%]
+tests/unit/test_verification_gates.py s..                                [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/w02459874/cosmic-vedic/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================== 15 passed, 1 skipped, 1 warning in 1.01s ===================
+> build · gemini-3.1-pro-preview
+[0m✗ [0mEdit PROGRESS.md failed
+[91m[1mError: [0mFound 3 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit PROGRESS.md
+Index: PROGRESS.md
+===================================================================
+--- PROGRESS.md
++++ PROGRESS.md
+@@ -27,4 +27,16 @@
+ - Added `/api/dasha` endpoint to retrieve period tables.
+ - Wrote tests asserting exact duration for a starting MD and subsequent AD durations.
+ 
+ Status: **COMPLETED**
++
++## M3: Aspects, relationships, dignity, functional roles, Chara/Sthira/Bhava karakas, karmic drivers
++- Computed Graha Drishti (aspects) with exact orb calculations in `backend/engine/astrology.py`.
++- Exposed `/api/aspects` endpoint.
++- Computed Functional Roles: Yogakaraka, Maraka, Badhaka/Badhakesh based on Lagna.
++- Computed 7 Jaimini Chara Karakas based on exact degrees.
++- Exposed `/api/roles` endpoint.
++- Handled Arudha Lagna exception logic.
++- Created `STHIRA_KARAKAS` and `BHAVA_KARAKAS` mapping dictionaries.
++- Built relationships logic (Naisargika and Tatkalika).
++
++Status: **COMPLETED**
+
+> build · gemini-3.1-pro-preview

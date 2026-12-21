@@ -28,3 +28,15 @@ Status: **COMPLETED**
 - Wrote tests asserting exact duration for a starting MD and subsequent AD durations.
 
 Status: **COMPLETED**
+
+## M3: Aspects, relationships, dignity, functional roles, Chara/Sthira/Bhava karakas, karmic drivers
+- Computed Graha Drishti (aspects) with exact orb calculations in `backend/engine/astrology.py`.
+- Exposed `/api/aspects` endpoint.
+- Computed Functional Roles: Yogakaraka, Maraka, Badhaka/Badhakesh based on Lagna.
+- Computed 7 Jaimini Chara Karakas based on exact degrees.
+- Exposed `/api/roles` endpoint.
+- Handled Arudha Lagna exception logic.
+- Created `STHIRA_KARAKAS` and `BHAVA_KARAKAS` mapping dictionaries.
+- Built relationships logic (Naisargika and Tatkalika).
+
+Status: **COMPLETED**
