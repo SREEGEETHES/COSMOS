@@ -56,3 +56,12 @@ Status: **COMPLETED**
 - Tested Rule Engine generating matching localized texts depending on the input chart's placements.
 
 Status: **COMPLETED**
+
+## M6: PDF generation
+- Integrated Playwright Chromium (HTML to PDF) in `backend/report/pdf_generator.py`.
+- Added ReportLab text-based fallback in case Chromium is unavailable.
+- Created `backend/report/html_builder.py` to construct HTML with embedded `NotoSansTamil` font.
+- Provided `/api/report/pdf` endpoint returning a `FileResponse`.
+- Successfully rendered and verified Tamil font shaping through Playwright.
+
+Status: **COMPLETED**

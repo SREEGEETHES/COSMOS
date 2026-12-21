@@ -136,3 +136,32 @@ def api_evaluate_prasna(req: PrasnaRequest):
         return PrasnaResponse(**result)
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+from backend.report.html_builder import build_html_report
+from backend.report.pdf_generator import generate_pdf
+import tempfile
+from fastapi.responses import FileResponse
+import os
+from backend.engine.narrative import RuleEngine
+
+class ReportRequest(BaseModel):
+    query_data: BirthData
+    lang: str = "en"
+
+@app.post("/api/report/pdf")
+def api_generate_report(req: ReportRequest):
+    try:
+        chart = generate_chart(req.query_data)
+        html = build_html_report(chart, req.lang)
+        
+        fd, temp_path = tempfile.mkstemp(suffix=".pdf")
+        os.close(fd)
+        
+        text_content = "This is a fallback text for ReportLab if Playwright fails.\n" + "\n".join([n["text"] for n in RuleEngine().get_narrative(chart, req.lang)])
+        generate_pdf(html, text_content, temp_path)
+        
+        return FileResponse(temp_path, media_type="application/pdf", filename="Jyotish_Cosmos_Report.pdf")
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
