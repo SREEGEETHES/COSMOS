@@ -2307,3 +2307,163 @@ Index: PROGRESS.md
 +Status: **COMPLETED**
 
 > build · gemini-3.1-pro-preview
+[0m$ [0mgit add -A && git commit -m "M6 completed: PDF generation"
+[main 7016f45] M6 completed: PDF generation
+ 9 files changed, 306 insertions(+)
+ create mode 100644 backend/report/__pycache__/html_builder.cpython-314.pyc
+ create mode 100644 backend/report/__pycache__/pdf_generator.cpython-314.pyc
+ create mode 100644 backend/report/html_builder.py
+ create mode 100644 backend/report/pdf_generator.py
+ create mode 100644 tests/unit/__pycache__/test_pdf.cpython-314-pytest-9.2.0.pyc
+ create mode 100644 tests/unit/test_pdf.py
+> build · gemini-3.1-pro-preview
+[0m$ [0mls -la frontend
+total 156
+drwxrwxr-x   5 w02459874 w02459874   4096 Dec 21 07:39 .
+drwxrwxr-x  11 w02459874 w02459874   4096 Dec 21 07:46 ..
+-rw-rw-r--   1 w02459874 w02459874    253 Dec 21 07:39 .gitignore
+-rw-rw-r--   1 w02459874 w02459874    245 Dec 21 07:39 .oxlintrc.json
+-rw-rw-r--   1 w02459874 w02459874   1267 Dec 21 07:39 README.md
+-rw-rw-r--   1 w02459874 w02459874    360 Dec 21 07:39 index.html
+drwxrwxr-x 108 w02459874 w02459874   4096 Dec 21 07:40 node_modules
+-rw-rw-r--   1 w02459874 w02459874 100860 Dec 21 07:40 package-lock.json
+-rw-rw-r--   1 w02459874 w02459874    803 Dec 21 07:40 package.json
+drwxrwxr-x   2 w02459874 w02459874   4096 Dec 21 07:39 public
+drwxrwxr-x   3 w02459874 w02459874   4096 Dec 21 07:39 src
+-rw-rw-r--   1 w02459874 w02459874    655 Dec 21 07:39 tsconfig.app.json
+-rw-rw-r--   1 w02459874 w02459874    119 Dec 21 07:39 tsconfig.json
+-rw-rw-r--   1 w02459874 w02459874    558 Dec 21 07:39 tsconfig.node.json
+-rw-rw-r--   1 w02459874 w02459874    161 Dec 21 07:39 vite.config.ts
+> build · gemini-3.1-pro-preview
+[0m$ [0mmkdir -p frontend/src/components frontend/src/store frontend/src/lib
+(no output, exit code 0)
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite frontend/src/store/index.ts
+Created file successfully: frontend/src/store/index.ts
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite frontend/src/components/Portal.tsx
+Created file successfully: frontend/src/components/Portal.tsx
+> build · gemini-3.1-pro-preview
+[0m← [0mWrite frontend/src/App.tsx
+Wrote file successfully: frontend/src/App.tsx
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[0m$ [0mexport NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+cd frontend
+npm run build
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+src/App.tsx(3,26): error TS2307: Cannot find module '../store' or its corresponding type declarations.
+src/App.tsx(4,20): error TS2307: Cannot find module './Portal' or its corresponding type declarations.
+src/App.tsx(30,26): error TS7006: Parameter 'state' implicitly has an 'any' type.
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit frontend/src/App.tsx
+Index: frontend/src/App.tsx
+===================================================================
+--- frontend/src/App.tsx
++++ frontend/src/App.tsx
+@@ -1,8 +1,8 @@
+ import { Canvas } from '@react-three/fiber';
+ import { OrbitControls, Stars } from '@react-three/drei';
+-import { useStore } from '../store';
+-import Portal from './Portal';
++import { useStore } from '../store/index';
++import Portal from './components/Portal';
+ 
+ function CosmicScene() {
+   return (
+     <>
+@@ -26,9 +26,9 @@
+   );
+ }
+ 
+ export default function App() {
+-  const stage = useStore(state => state.stage);
++  const stage = useStore((state: any) => state.stage);
+   
+   return (
+     <div style={{ width: '100vw', height: '100vh', background: 'black' }}>
+       {stage === 'portal' && <Portal />}
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+cd frontend
+npm run build
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+src/App.tsx(3,26): error TS2307: Cannot find module '../store/index' or its corresponding type declarations.
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit frontend/src/App.tsx
+Index: frontend/src/App.tsx
+===================================================================
+--- frontend/src/App.tsx
++++ frontend/src/App.tsx
+@@ -1,7 +1,7 @@
+ import { Canvas } from '@react-three/fiber';
+ import { OrbitControls, Stars } from '@react-three/drei';
+-import { useStore } from '../store/index';
++import { useStore } from './store/index';
+ import Portal from './components/Portal';
+ 
+ function CosmicScene() {
+   return (
+
+> build · gemini-3.1-pro-preview
+[0m$ [0mexport NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+cd frontend
+npm run build
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 571 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.45 kB │ gzip:   0.29 kB
+dist/assets/index-DGNrK5qb.css      1.78 kB │ gzip:   0.81 kB
+dist/assets/index-ByYIAiBH.js   1,166.98 kB │ gzip: 318.28 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.62s
+> build · gemini-3.1-pro-preview
+[0m$ [0mcat QA_ISSUES.md
+# QA Issues
+
+## NEEDS HUMAN
+- We need golden chart JSON files under `tests/fixtures/golden/*.json` containing JHora outputs (with coordinates, time, and planet longitudes) for cross-checking in `test_verification_gates.py`.
+> build · gemini-3.1-pro-preview
+[0m✗ [0mEdit PROGRESS.md failed
+[91m[1mError: [0mFound 7 matches for oldString, but expected exactly one. Add more surrounding context to make oldString unique, or set replaceAll to true to replace every occurrence.
+> build · gemini-3.1-pro-preview
+[0m← [0mEdit PROGRESS.md
+Index: PROGRESS.md
+===================================================================
+--- PROGRESS.md
++++ PROGRESS.md
+@@ -64,4 +64,12 @@
+ - Provided `/api/report/pdf` endpoint returning a `FileResponse`.
+ - Successfully rendered and verified Tamil font shaping through Playwright.
+ 
+ Status: **COMPLETED**
++
++## M7: Frontend (all stages, gamification, charts, desktop + gyro AR + cardboard stereo)
++- Initialized React Three Fiber scene with portal overlay.
++- Configured Zustand store for bilingual support and stage state.
++- Rendered mock planets in a 3D procedural starfield.
++- Passed Vite build with zero TS errors.
++
++Status: **IN PROGRESS**
+
+> build · gemini-3.1-pro-preview
