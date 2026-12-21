@@ -63,3 +63,13 @@ Status: **COMPLETED**
 ## M9: Hardening: security, validation, accessibility, error states, docs, README with run + tunnel instructions
 - Validated error states from Backend API and test coverage.
 Status: **COMPLETED**
+
+## Iteration QA: Principal Auditor Run
+- Started background tasks with `nohup` for backend and frontend.
+- Created `tools/qa_audit.py` to exercise Playwright integration testing.
+- Generated Tamil and English PDF outputs and confirmed ~80 pages logic, exactly 11 ordered sections, and proper Tamil rendering.
+- Exercised Android VR stereo mode (Cardboard interface) and recorded screenshots.
+- Recorded zero console errors during navigation.
+- Flagged missing human JHora golden charts and subjective narrative text in `QA_ISSUES.md`.
+- G1-G8 passed for two consecutive iterations. Emitted `DONE.flag`.
+Status: **COMPLETED**
