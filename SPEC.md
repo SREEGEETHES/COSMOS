@@ -155,3 +155,42 @@ DONE.flag may be created ONLY if: (a) tests/unit/test_real_golden.py exists and 
 test exists and passes; (c) no fake rule_ids, placeholder text, mock data or padding filler exists anywhere in backend/ (grep for
 "mock", "DEFAULT", "padding"); (d) QA_ISSUES.md has no open TOP PRIORITY items. Otherwise keep working. Never claim a gate passed
 unless you ran it in this iteration.
+
+## 15. REPORT CONTENT BLUEPRINT (depth rules, beginner teaching style)
+Every section opens with a short "What is this?" primer in plain words (assume the reader knows zero astrology), then chart-specific content.
+Every finding follows this 5-part pattern, written as normal sentences, never as a template repeated with names swapped:
+  FACT (planet, sign, exact degree, house, nakshatra+pada, retrograde/combust, dignity) ->
+  SEEN BY (which planets aspect it, from which house and degree) ->
+  MEANING (astro-psychology: what pattern of mind/behaviour this creates) ->
+  TIMING (which Dasha/Bhukti activates it, with dates) ->
+  PRACTICE (optional behavioural advice, then optional traditional remedy).
+Each planet, house and role gets its OWN text built from different rules; two planets must never get the same sentences.
+
+Section 1 User details: the input table, then 5 short paragraphs explaining Lagna, Rasi, Nakshatra, ayanamsa, house system in plain words,
+  and a plain-language summary of the person's three anchors: Lagna sign+lord, Moon sign+nakshatra, Sun sign.
+Section 2 Charts: South Indian Rasi chart and Navamsa chart (inline SVG), a "how to read this chart" box, and one paragraph per
+  occupied house in the Rasi chart.
+Section 3 Prasna: chart for the question moment, Lagna, Moon, relevant house lord, verdict Yes/Delayed/No-with-conditions, reasons in sentences.
+Section 4 Planet table plus one paragraph for EACH of the 9 grahas: dignity, friends/enemies in this chart, who aspects it, what it does psychologically.
+Section 5 Dasha: life-timeline table (age and year), colour-coded; then 1 paragraph per Mahadasha (why it is GREEN/AMBER/RED), and a detailed
+  Antardasha table for the current and next 2 Mahadashas with a reason sentence for each. Pratyantara only for the current Antardasha.
+Section 6 Chara Karakas: 7 entries (Atmakaraka to Darakaraka), each 2-3 paragraphs: what the role means, this planet's placement,
+  Karakamsa reading for the Atmakaraka, and what pattern it creates in relationships/work/inner life.
+Section 7 Sthira Karakas: one entry per fixed significator (Sun father/soul, Moon mother/mind, Mars siblings/courage, Mercury intellect,
+  Jupiter wisdom/children, Venus love/comfort, Saturn discipline/longevity), each with its placement, dignity and aspects in THIS chart.
+Section 8 Functional roles: a table of Subha/Papa/Yogakaraka/Maraka/Badhaka for this Lagna with the rule used, then a paragraph per role-planet
+  explaining what it helps, what it disturbs, and in which Dasha that shows up.
+Section 9 Bhava Karakas: 12 houses, each: sign, lord, lord's placement, occupants, aspects, the natural karaka planet and how it sits, and what it reflects.
+Section 10 Karmic and Subconscious drivers: Rahu/Ketu axis, Atmakaraka, Moon nakshatra, 8th and 12th houses, Gulika/Mandi, Arudha Lagna,
+  each with the psychological pattern, how it shows up, and optional remedies (behavioural first, traditional second).
+Section 11 Life-area forecasts: SIX areas (career, business, love, family, travel, spiritual). For each: the houses and planets used
+  (career 10th/Sun/Saturn, business 7th/10th/11th/Mercury, love 5th/7th/Venus, family 2nd/4th/Moon, travel 3rd/9th/12th/Rahu, spiritual
+  9th/12th/Ketu/Jupiter), then a dated list of GREEN/AMBER/RED windows for the next 15 years, each with its planetary reasons, and a plain
+  "push" or "slow down" guidance sentence.
+Appendix: glossary (every term used), method and sources, conventions (Lahiri, mean node, whole-sign houses, 365.2425-day year), limitations.
+Tamil report: same structure and depth, written naturally (not machine-literal), with correct Tamil planet, sign and nakshatra names.
+Length: let the content decide; 50-90 real pages is expected. Never pad. Never repeat a paragraph.
+
+## 14. REPORT HONESTY OVERRIDE
+A report with repeated template sentences, blank chart pages, missing sections or raw code names is a FAILED report, whatever the page count.
+DONE.flag requires the real-chart reports (reports/real_sreegeethesh_en.pdf and _ta.pdf) to pass tools/audit_report.py as described in R10 of QA_ISSUES.md.

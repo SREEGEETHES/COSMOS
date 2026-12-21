@@ -43,6 +43,7 @@ class BirthData(BaseModel):
     hour: int
     minute: int
     second: int = 0
+    place: str = ""
     lat: float
     lon: float
     tz_str: Optional[str] = None # Will be resolved if not provided

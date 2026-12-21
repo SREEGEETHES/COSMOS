@@ -117,9 +117,20 @@ def generate_chart(birth: BirthData) -> ChartData:
     use_true_node = getattr(birth, "use_true_node", False)
     adapter.set_node_type(use_true_node)
     
-    tz = ZoneInfo(tz_str)
     dt = datetime.datetime(birth.year, birth.month, birth.day, birth.hour, birth.minute, birth.second)
-    dt_aware = dt.replace(tzinfo=tz)
+    
+    if tz_str.startswith("+") or tz_str.startswith("-"):
+        # Fixed offset like +05:30
+        sign = 1 if tz_str.startswith("+") else -1
+        parts = tz_str[1:].split(":")
+        h = int(parts[0])
+        m = int(parts[1]) if len(parts) > 1 else 0
+        offset_delta = datetime.timedelta(hours=h, minutes=m) * sign
+        tz = datetime.timezone(offset_delta)
+        dt_aware = dt.replace(tzinfo=tz)
+    else:
+        tz = ZoneInfo(tz_str)
+        dt_aware = dt.replace(tzinfo=tz)
     
     # Calculate offset
     offset = dt_aware.utcoffset()
