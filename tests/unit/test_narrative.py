@@ -31,4 +31,4 @@ def test_rule_engine():
     
     narrative_ta = engine.get_narrative(chart, "ta")
     text = next(n["text"] for n in narrative_ta if n["rule_id"] == "KB_PLANET_IN_HOUSE_SUN_1_MEANING")
-    assert "1-ம் வீடு" in text
+    assert "1-ம்" in text

@@ -2,7 +2,7 @@ import { OrbitControls, DeviceOrientationControls, Stars, Text, Line } from '@re
 import { useStore } from '../store';
 import * as THREE from 'three';
 import StereoEffect from './StereoEffect';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 
 const PlanetColors: Record<string, string> = {
@@ -36,7 +36,7 @@ function GazeReticle({ onSelect }: { onSelect: (name: string | null) => void }) 
   const gazeTarget = useRef<string | null>(null);
   const gazeTimer = useRef<number>(0);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!reticleRef.current || !ringRef.current) return;
     
     // Always position reticle slightly in front of the camera

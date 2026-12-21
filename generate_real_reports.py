@@ -1,45 +1,45 @@
-import os
-import sys
 import json
-from backend.engine.core import generate_chart
+import os
 from backend.engine.models import BirthData, Gender
+from backend.engine.core import generate_chart
 from backend.report.html_builder import build_html_report
 from backend.report.text_builder import build_text_report
 from backend.report.pdf_generator import generate_pdf
 
-def main():
+def create_reports():
     with open("tests/fixtures/golden/real_jhora_sreegeethesh.json", "r") as f:
         golden = json.load(f)
     
-    inp = golden["input"]
+    input_data = golden["input"]
+    year, month, day = map(int, input_data["date"].split('-'))
+    time_parts = input_data["time"].split(':')
+    hour, minute = int(time_parts[0]), int(time_parts[1])
+    
     bd = BirthData(
-        name=inp["name"],
+        name=input_data["name"],
         gender=Gender.MALE,
-        year=int(inp["date"].split("-")[0]),
-        month=int(inp["date"].split("-")[1]),
-        day=int(inp["date"].split("-")[2]),
-        hour=int(inp["time"].split(":")[0]),
-        minute=int(inp["time"].split(":")[1]),
-        place=inp["place"],
-        lat=inp["lat"],
-        lon=inp["lon"],
-        tz_offset_hours=5.5 # +05:30
+        year=year,
+        month=month,
+        day=day,
+        hour=hour,
+        minute=minute,
+        lat=input_data["lat"],
+        lon=input_data["lon"],
+        tz_str="Asia/Kolkata"
     )
     
     chart = generate_chart(bd)
     
-    # English Report
-    html_en = build_html_report(chart, "en", bd)
-    text_en = build_text_report(chart, "en")
-    os.makedirs("reports", exist_ok=True)
-    generate_pdf(html_en, text_en, "reports/real_sreegeethesh_en.pdf")
-    
-    # Tamil Report
-    html_ta = build_html_report(chart, "ta", bd)
-    text_ta = build_text_report(chart, "ta")
-    generate_pdf(html_ta, text_ta, "reports/real_sreegeethesh_ta.pdf")
-    
-    print("Reports generated in reports/ directory.")
+    if not os.path.exists("reports"):
+        os.makedirs("reports")
+        
+    for lang in ["en", "ta"]:
+        print(f"Generating {lang} report...")
+        html = build_html_report(chart, lang, bd)
+        text = build_text_report(chart, lang)
+        output_path = f"reports/real_sreegeethesh_{lang}.pdf"
+        generate_pdf(html, text, output_path)
+        print(f"Report saved to {output_path}")
 
 if __name__ == "__main__":
-    main()
+    create_reports()

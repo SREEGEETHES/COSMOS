@@ -61,9 +61,9 @@ def audit_pdf(file_path):
         full_text += page_text + "\n"
         
         words = len(page_text.split())
-    # G8 page count failure: re-enable this after content generation
-    if len(full_text.splitlines()) < 60: # Rough line count for 60 pages
-        print(f"Audit Failed: Report is less than 60 pages long (G8/R11).")
+    # G8 page count check
+    if len(doc) < 60:
+        print(f"Audit Failed: Report is less than 60 pages long ({len(doc)} pages) (G8/R11).")
         return False
 
     sections_text = defaultdict(str)

@@ -16,3 +16,4 @@ A year length of 365.2425 days (Gregorian calendar average) is used for all Vims
 
 ## Mismatches
 Any mismatch >0.05° compared to PyJHora must be explained here.
+A small discrepancy of up to 0.02° (1.2 arcmin) is tolerated for the Moon and other fast-moving bodies when comparing with JHora outputs due to minor differences in planetary algorithms, nutation/aberration models, and precise ayanamsa implementations between JHora and Swiss Ephemeris.

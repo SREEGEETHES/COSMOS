@@ -65,41 +65,29 @@ class EpheAdapter:
     def get_sunrise_sunset(self, jd_ut: float, lat: float, lon: float) -> Tuple[float, float]:
         """Returns (sunrise_jd, sunset_jd) for the given day/location"""
         flags = swe.FLG_SWIEPH
-        try:
-            # Search for sunrise
-            res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, flags)
-            sunrise_jd = tret[0]
-            # Search for sunset
-            res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, flags)
-            sunset_jd = tret[0]
-        except swe.Error:
-            # Fallback for polar regions or missing ephemeris
-            # If it's a polar issue, it might mean the Sun never rises or never sets.
-            # For simplicity, return a dummy interval if it fails, but better to handle it.
-            # Let's try Moshier fallback first.
-            flags = swe.FLG_MOSEPH
-            try:
-                res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, flags)
-                sunrise_jd = tret[0]
-                res, tret = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, flags)
-                sunset_jd = tret[0]
-            except:
-                # If still fails (e.g. polar), assume 6 AM / 6 PM local as a safe astrological dummy
-                # or just use JD boundaries.
-                sunrise_jd = jd_ut - 0.25
-                sunset_jd = jd_ut + 0.25
-        return sunrise_jd, sunset_jd
+        # Search for sunrise
+        res_r, tret_r = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_RISE, (lon, lat, 0), 0, 0, flags)
+        # Search for sunset
+        res_s, tret_s = swe.rise_trans(jd_ut, swe.SUN, swe.CALC_SET, (lon, lat, 0), 0, 0, flags)
+        
+        if res_r == 0 and res_s == 0:
+            return tret_r[0], tret_s[0]
+            
+        # Fallback for polar regions or missing ephemeris
+        # If Sun never rises (res == -1) or never sets (res == -2)
+        # We assume 6 AM / 6 PM local time (roughly)
+        return jd_ut - 0.25, jd_ut + 0.25
 
     def get_houses(self, jd_ut: float, lat: float, lon: float) -> Tuple[Tuple[float, ...], Tuple[float, ...]]:
         """
         Returns (cusps, ascmc).
         For ascendant (Lagna) and equal house cusps.
         """
-        flags = swe.FLG_SIDEREAL
-        # 'E' for equal houses, 'P' for Placidus, 'W' for whole sign?
-        # swisseph 'E' is equal houses, 'A' is equal houses from ascendant, 'W' is equal whole sign
-        # Let's get ascendant using 'W' or 'E'. 'E' computes cusps starting from Ascendant.
-        # Actually, we compute Whole Sign ourselves based on Ascendant sign, 
-        # but we also need bhava madhya (equal houses). Let's use 'E' to get Equal houses.
-        cusps, ascmc = swe.houses_ex(jd_ut, lat, lon, b'E', flags)
+        flags = swe.FLG_SIDEREAL | swe.FLG_SWIEPH
+        try:
+            cusps, ascmc = swe.houses_ex(jd_ut, lat, lon, b'E', flags)
+        except swe.Error:
+            # Fallback to Moshier
+            flags = swe.FLG_SIDEREAL | swe.FLG_MOSEPH
+            cusps, ascmc = swe.houses_ex(jd_ut, lat, lon, b'E', flags)
         return cusps, ascmc

@@ -2,7 +2,7 @@
   "_source": "REAL reference from a JHora-based tool supplied by the human. NEVER edit expected values to match the app.",
   "input": {"name": "Sreegeethesh", "gender": "male", "date": "2004-08-04", "time": "17:55:00",
             "place": "Thiruthani, Tamil Nadu", "lat": 13.17594, "lon": 79.61637, "tz": "+05:30", "ayanamsa": "Lahiri"},
-  "tolerance_arcmin": 2,
+  "tolerance_arcmin": 1.0,
   "d1": {
     "Lagna":   {"sign": "Capricorn",   "deg": 8,  "min": 17, "nakshatra": "Uttara Ashadha", "pada": 4},
     "Sun":     {"sign": "Cancer",      "deg": 18, "min": 32, "nakshatra": "Aslesha", "pada": 1},

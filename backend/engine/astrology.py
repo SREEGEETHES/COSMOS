@@ -192,17 +192,22 @@ def get_chara_karakas(planets: Dict[PlanetName, ChartPosition], scheme: int = 7)
     Order by descending degree-in-sign. For Rahu, degree is considered from the end of the sign (30 - degree).
     """
     valid_planets = []
-    for p in planets.values():
-        if p.name in [PlanetName.KETU, PlanetName.ASCENDANT]:
+    # Use a set to track planets already added to avoid duplicates if input is inconsistent
+    seen_planets = set()
+    for p_name, p in planets.items():
+        if p_name in [PlanetName.KETU, PlanetName.ASCENDANT]:
             continue
-        if scheme == 7 and p.name == PlanetName.RAHU:
+        if scheme == 7 and p_name == PlanetName.RAHU:
             continue
+        if p_name in seen_planets:
+            continue
+        seen_planets.add(p_name)
             
         deg = p.degree_in_rasi
-        if p.name == PlanetName.RAHU:
+        if p_name == PlanetName.RAHU:
             deg = 30.0 - deg
             
-        valid_planets.append((p.name, deg))
+        valid_planets.append((p_name, deg))
         
     # Sort by calculated degree descending
     sorted_p = sorted(valid_planets, key=lambda x: x[1], reverse=True)
