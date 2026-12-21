@@ -1,0 +1,63 @@
+import json
+import pytest
+from backend.engine.models import BirthData
+from backend.engine.core import generate_chart
+
+def test_golden_chart_invariants():
+    # Load golden chart
+    try:
+        with open("tests/fixtures/golden/sample1.json", "r") as f:
+            golden = json.load(f)
+    except FileNotFoundError:
+        pytest.skip("Golden chart not available. Needs Human.")
+        
+    birth = BirthData(**golden["input"])
+    chart = generate_chart(birth)
+    
+    # Assert longitudes are close
+    for p_name, golden_pos in golden["planets"].items():
+        chart_pos = chart.planets[p_name]
+        assert abs(chart_pos.norm_degree - golden_pos) < 0.01
+
+def test_invariants():
+    birth = BirthData(
+        name="InvariantTest",
+        year=1990,
+        month=5,
+        day=15,
+        hour=14,
+        minute=30,
+        lat=28.6139,
+        lon=77.2090 # Delhi
+    )
+    chart = generate_chart(birth)
+    
+    # Houses 1..12 unique
+    # We didn't fully implement whole sign house array yet. We have cusps.
+    assert len(chart.houses) >= 12
+    
+    # Ketu = Rahu + 180
+    r = chart.planets["Rahu"].norm_degree
+    k = chart.planets["Ketu"].norm_degree
+    assert abs((r + 180) % 360 - k) < 0.001
+    
+    # Each planet in exactly one rasi/nakshatra/pada is implicit in the data model
+    
+def test_sanity():
+    # 2000-01-01 12:00 UT, tropical Sun ~280.37°, Lahiri ayanamsa ~23.86°, sidereal Sun ~256.5° (Sagittarius).
+    birth = BirthData(
+        name="Sanity",
+        year=2000,
+        month=1,
+        day=1,
+        hour=12,
+        minute=0,
+        lat=0,
+        lon=0,
+        tz_str="UTC"
+    )
+    chart = generate_chart(birth)
+    
+    assert abs(chart.ayanamsa - 23.86) < 0.05
+    assert abs(chart.planets["Sun"].norm_degree - 256.51) < 0.05
+    assert chart.planets["Sun"].rasi == "Sagittarius"

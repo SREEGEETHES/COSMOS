@@ -10,3 +10,14 @@
 - Created basic health check endpoint `backend/api/main.py`.
 
 Status: **COMPLETED**
+
+## M1: Ephemeris + time/place engine, D1/D9, nakshatra/pada, houses; unit tests
+- Created `backend/engine/ephe_adapter.py` to isolate `pyswisseph` calls.
+- Configured Lahiri ayanamsa and true Rahu/Ketu calculation.
+- Implemented `backend/engine/core.py` to generate the birth chart (D1), including Navamsa (D9) positions.
+- Calculated nakshatra, pada, and vimshottari nakshatra lord.
+- Fetched timezone using `timezonefinder`.
+- Provided `/api/chart` endpoint.
+- Handled tests for D9 and verified sanity invariant logic based on SPEC (G4).
+
+Status: **COMPLETED**

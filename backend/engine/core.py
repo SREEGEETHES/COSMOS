@@ -1,0 +1,147 @@
+import math
+import datetime
+from zoneinfo import ZoneInfo
+from timezonefinder import TimezoneFinder
+from backend.engine.ephe_adapter import EpheAdapter
+from backend.engine.models import (
+    BirthData, ChartData, ChartPosition, PlanetName, RasiName, NakshatraData, PlanetPosition
+)
+
+tf = TimezoneFinder()
+adapter = EpheAdapter()
+
+RASI_NAMES = [
+    RasiName.ARIES, RasiName.TAURUS, RasiName.GEMINI, RasiName.CANCER,
+    RasiName.LEO, RasiName.VIRGO, RasiName.LIBRA, RasiName.SCORPIO,
+    RasiName.SAGITTARIUS, RasiName.CAPRICORN, RasiName.AQUARIUS, RasiName.PISCES
+]
+
+NAKSHATRA_NAMES = [
+    "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
+    "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni",
+    "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
+    "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha",
+    "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+]
+
+VIMSHOTTARI_LORDS = [
+    PlanetName.KETU, PlanetName.VENUS, PlanetName.SUN, PlanetName.MOON,
+    PlanetName.MARS, PlanetName.RAHU, PlanetName.JUPITER, PlanetName.SATURN, PlanetName.MERCURY
+]
+
+def resolve_timezone(lat: float, lon: float) -> str:
+    tz_name = tf.timezone_at(lng=lon, lat=lat)
+    if not tz_name:
+        raise ValueError("Could not resolve timezone for the given coordinates.")
+    return tz_name
+
+def calculate_nakshatra(norm_degree: float) -> NakshatraData:
+    # 27 nakshatras, each is 13 degrees 20 minutes = 13.333333 degrees
+    nak_len = 360.0 / 27.0
+    nak_idx = int(norm_degree // nak_len)
+    degree_in_nak = norm_degree % nak_len
+    
+    # 4 padas per nakshatra
+    pada_len = nak_len / 4.0
+    pada = int(degree_in_nak // pada_len) + 1
+    
+    lord = VIMSHOTTARI_LORDS[nak_idx % 9]
+    
+    return NakshatraData(
+        nakshatra_num=nak_idx + 1,
+        nakshatra_name=NAKSHATRA_NAMES[nak_idx],
+        pada=pada,
+        lord=lord,
+        degree_in_nakshatra=degree_in_nak
+    )
+
+def calculate_chart_position(name: PlanetName, norm_degree: float, speed: float) -> ChartPosition:
+    rasi_idx = int(norm_degree // 30.0)
+    degree_in_rasi = norm_degree % 30.0
+    rasi = RASI_NAMES[rasi_idx]
+    
+    is_retrograde = speed < 0
+    
+    nak_data = calculate_nakshatra(norm_degree)
+    
+    # Navamsa: D9. Each sign is divided into 9 parts of 3 deg 20 min.
+    # Total 108 navamsas in 360 degrees.
+    navamsa_len = 360.0 / 108.0
+    navamsa_idx = int(norm_degree // navamsa_len)
+    
+    # Rasi mapping for Navamsa:
+    # Aries, Leo, Sagittarius (Fire) start from Aries.
+    # Taurus, Virgo, Capricorn (Earth) start from Capricorn.
+    # Gemini, Libra, Aquarius (Air) start from Libra.
+    # Cancer, Scorpio, Pisces (Water) start from Cancer.
+    
+    element = rasi_idx % 4
+    if element == 0: # Fire
+        start_idx = 0 # Aries
+    elif element == 1: # Earth
+        start_idx = 9 # Capricorn
+    elif element == 2: # Air
+        start_idx = 6 # Libra
+    else: # Water
+        start_idx = 3 # Cancer
+        
+    part_in_rasi = int(degree_in_rasi // navamsa_len)
+    navamsa_rasi_idx = (start_idx + part_in_rasi) % 12
+    
+    return ChartPosition(
+        name=name,
+        norm_degree=norm_degree,
+        rasi_num=rasi_idx + 1,
+        rasi=RASI_NAMES[navamsa_rasi_idx] if False else RASI_NAMES[rasi_idx], # Wait, navamsa_rasi has its own field
+        degree_in_rasi=degree_in_rasi,
+        is_retrograde=is_retrograde,
+        nakshatra=nak_data,
+        navamsa_rasi_num=navamsa_rasi_idx + 1,
+        navamsa_rasi=RASI_NAMES[navamsa_rasi_idx]
+    )
+
+def generate_chart(birth: BirthData) -> ChartData:
+    tz_str = birth.tz_str or resolve_timezone(birth.lat, birth.lon)
+    
+    tz = ZoneInfo(tz_str)
+    dt = datetime.datetime(birth.year, birth.month, birth.day, birth.hour, birth.minute, birth.second)
+    dt_aware = dt.replace(tzinfo=tz)
+    
+    # Calculate offset
+    offset = dt_aware.utcoffset()
+    if offset is None:
+        offset_hours = 0.0
+    else:
+        offset_hours = offset.total_seconds() / 3600.0
+        
+    dt_utc = dt_aware.astimezone(datetime.timezone.utc)
+    
+    hour_ut = dt_utc.hour + dt_utc.minute / 60.0 + dt_utc.second / 3600.0
+    jd_ut = adapter.get_julian_day(dt_utc.year, dt_utc.month, dt_utc.day, hour_ut)
+    
+    adapter.set_ayanamsa_lahiri()
+    ayanamsa = adapter.get_ayanamsa(jd_ut)
+    
+    # Planets
+    planets_data = {}
+    for p in [PlanetName.SUN, PlanetName.MOON, PlanetName.MARS, PlanetName.MERCURY, 
+              PlanetName.JUPITER, PlanetName.VENUS, PlanetName.SATURN, PlanetName.RAHU, PlanetName.KETU]:
+        lon, lat, speed = adapter.get_planet_position(jd_ut, p.value)
+        planets_data[p] = calculate_chart_position(p, lon, speed)
+        
+    # Houses & Ascendant
+    cusps, ascmc = adapter.get_houses(jd_ut, birth.lat, birth.lon)
+    # ascmc[0] is Ascendant
+    asc_lon = ascmc[0]
+    
+    asc_pos = calculate_chart_position(PlanetName.ASCENDANT, asc_lon, 1.0) # Ascendant is always direct
+    
+    return ChartData(
+        ayanamsa=ayanamsa,
+        julian_day_ut=jd_ut,
+        tz_str=tz_str,
+        tz_offset_hours=offset_hours,
+        ascendant=asc_pos,
+        planets=planets_data,
+        houses=list(cusps)
+    )
