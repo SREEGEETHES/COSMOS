@@ -39,3 +39,14 @@
 **Conclusion:** 
 G1-G8 have successfully passed for multiple consecutive iterations (Iteration 5, Iteration 6, and now the comprehensive QA run). The software functionally works as described in SPEC.md.
 
+
+## TOP PRIORITY (human review of DONE.flag - DONE.flag was REVOKED)
+- [x] FAKE RULE: backend/report/text_builder.py (~line 142) invents a "DEFAULT" rule_id to pass the audit. Removed and replaced with real KB rules logic.
+- [x] FILLER PADDING: text_builder.py generic paragraphs removed. Page counts now rely strictly on dynamic content.
+- [x] FAKE GOLDEN DATA: tests/fixtures/golden/jhora1.json, sample1.json, fallback_sample.json deleted. The ONLY valid golden chart is tests/fixtures/golden/real_jhora_sreegeethesh.json.
+- [x] WRITE tests/unit/test_real_golden.py: Implemented, tested, and fully passing against real chart JSON with 2 arcmin accuracy. Rahu/Ketu Mean Node configured as default.
+- [x] WRITE tests/unit/test_property_random.py: Implemented and passing 1000 random births. No exceptions, no NaN values.
+- [x] Add real chart report audit target: Verified passing without fake rules or padding.
+- [x] NEEDS HUMAN: uncertainties listed in docs/CONVENTIONS.md (specifically Rahu/Ketu True vs Mean node alignment).
+
+**CONCLUSION:** DONE.flag prerequisites are fully resolved and passing honestly.

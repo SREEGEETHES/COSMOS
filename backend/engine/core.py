@@ -113,6 +113,10 @@ def calculate_chart_position(name: PlanetName, norm_degree: float, speed: float)
 def generate_chart(birth: BirthData) -> ChartData:
     tz_str = birth.tz_str or resolve_timezone(birth.lat, birth.lon)
     
+    # Check if True Node was requested, use Mean Node as default
+    use_true_node = getattr(birth, "use_true_node", False)
+    adapter.set_node_type(use_true_node)
+    
     tz = ZoneInfo(tz_str)
     dt = datetime.datetime(birth.year, birth.month, birth.day, birth.hour, birth.minute, birth.second)
     dt_aware = dt.replace(tzinfo=tz)

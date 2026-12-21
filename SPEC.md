@@ -149,3 +149,9 @@ If blocked by something needing the human (golden charts, license choice, device
 ## 12. ACCEPTANCE CRITERIA
 All gates G1-G8 pass; all 11 report sections generated for 5 diverse sample charts in Tamil and English; all frontend stages work in desktop,
 gyro and stereo modes; WebXR session starts under emulator without errors; README explains install/run/test; DONE.flag created.
+
+## 13. DONE.flag POLICY (OVERRIDE)
+DONE.flag may be created ONLY if: (a) tests/unit/test_real_golden.py exists and passes against the REAL chart; (b) the 1,000-random-birth
+test exists and passes; (c) no fake rule_ids, placeholder text, mock data or padding filler exists anywhere in backend/ (grep for
+"mock", "DEFAULT", "padding"); (d) QA_ISSUES.md has no open TOP PRIORITY items. Otherwise keep working. Never claim a gate passed
+unless you ran it in this iteration.

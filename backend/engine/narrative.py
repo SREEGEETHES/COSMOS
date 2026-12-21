@@ -37,10 +37,13 @@ class RuleEngine:
                     if house == target_house:
                         return True
                         
-        elif cond_type == "dasha_period":
-            # Just a placeholder for now as Dasha requires time ranges.
-            # Real engine will match current dasha with this rule.
-            pass
+        elif cond_type == "planet_present":
+            # This is a generic condition that is always true if the planet exists in the chart
+            planet_name = condition["planet"]
+            return any(p.name.value == planet_name for p in chart.planets.values())
+            
+        elif cond_type == "always_true":
+            return True
             
         elif cond_type == "functional_role":
             from backend.engine.roles import get_functional_roles

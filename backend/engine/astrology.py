@@ -120,23 +120,103 @@ def calculate_aspect_orb(p1_deg: float, p2_deg: float, aspect_house: int) -> flo
         diff = 360 - diff
     return diff
 
-def get_chara_karakas(planets: Dict[PlanetName, ChartPosition]) -> Dict[str, PlanetName]:
-    """
-    Jaimini 7 Chara Karakas.
-    Excluded: Rahu, Ketu, Ascendant.
-    Order by descending degree-in-sign.
-    """
-    valid_planets = [
-        p for p in planets.values() 
-        if p.name not in [PlanetName.RAHU, PlanetName.KETU, PlanetName.ASCENDANT]
-    ]
-    # Sort by degree in rasi descending
-    sorted_p = sorted(valid_planets, key=lambda p: p.degree_in_rasi, reverse=True)
+def get_panchang(sun_lon: float, moon_lon: float, jd_ut: float, tz_offset: float) -> dict:
+    import math
     
-    karaka_names = [
-        "Atmakaraka", "Amatyakaraka", "Bhratrukaraka",
-        "Matrukaraka", "Putrakaraka", "Gnatikaraka", "Darakaraka"
-    ]
+    # 1. Weekday
+    # JD 0 was Monday at noon. JD 2451545.0 (2000-01-01 12:00 UT) was Saturday.
+    jd_local = jd_ut + (tz_offset / 24.0)
+    # The day of week changes at midnight local time. 
+    # JD + 0.5 shifts to midnight base, then modulo 7.
+    day_num = int(math.floor(jd_local + 0.5)) % 7
+    weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    weekday = weekdays[day_num]
     
-    return {karaka_names[i]: sorted_p[i].name for i in range(len(sorted_p))}
+    # 2. Tithi
+    diff = (moon_lon - sun_lon) % 360.0
+    tithi_num = int(math.floor(diff / 12.0))
+    tithi_names = [
+        "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami",
+        "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami",
+        "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima / Amavasya"
+    ]
+    is_shukla = tithi_num < 15
+    phase = "Shukla" if is_shukla else "Krishna"
+    idx = tithi_num if is_shukla else tithi_num - 15
+    if tithi_num == 14:
+        name = "Purnima"
+    elif tithi_num == 29:
+        name = "Amavasya"
+    else:
+        name = tithi_names[idx]
+    tithi_str = f"{phase} {name}"
+    
+    # 3. Yoga
+    total = (moon_lon + sun_lon) % 360.0
+    yoga_num = int(math.floor(total / (13.0 + 1/3.0)))
+    yoga_names = [
+        "Vishkumbha", "Priti", "Ayushman", "Saubhagya", "Shobhana",
+        "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda",
+        "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra",
+        "Siddhi", "Vyatipata", "Variyana", "Parigha", "Shiva",
+        "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma",
+        "Indra", "Vaidhriti"
+    ]
+    yoga_str = yoga_names[yoga_num]
+    
+    # 4. Karana
+    karana_num = int(math.floor(diff / 6.0))
+    karana_names = [
+        "Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"
+    ]
+    fixed_karanas = ["Shakuni", "Chatushpada", "Naga", "Kintughna"]
+    if karana_num == 0:
+        karana_str = "Kintughna"
+    elif karana_num >= 57:
+        karana_str = fixed_karanas[karana_num - 57]
+    else:
+        karana_str = karana_names[(karana_num - 1) % 7]
+        
+    return {
+        "weekday": weekday,
+        "tithi": tithi_str,
+        "yoga": yoga_str,
+        "karana": karana_str
+    }
+
+def get_chara_karakas(planets: Dict[PlanetName, ChartPosition], scheme: int = 7) -> Dict[str, PlanetName]:
+
+    """
+    Jaimini Chara Karakas.
+    Excluded: Ketu, Ascendant. Rahu is included only in the 8-karaka scheme.
+    Order by descending degree-in-sign. For Rahu, degree is considered from the end of the sign (30 - degree).
+    """
+    valid_planets = []
+    for p in planets.values():
+        if p.name in [PlanetName.KETU, PlanetName.ASCENDANT]:
+            continue
+        if scheme == 7 and p.name == PlanetName.RAHU:
+            continue
+            
+        deg = p.degree_in_rasi
+        if p.name == PlanetName.RAHU:
+            deg = 30.0 - deg
+            
+        valid_planets.append((p.name, deg))
+        
+    # Sort by calculated degree descending
+    sorted_p = sorted(valid_planets, key=lambda x: x[1], reverse=True)
+    
+    if scheme == 8:
+        karaka_names = [
+            "Atmakaraka", "Amatyakaraka", "Bhratrukaraka",
+            "Matrukaraka", "Pitrukaraka", "Putrakaraka", "Gnatikaraka", "Darakaraka"
+        ]
+    else:
+        karaka_names = [
+            "Atmakaraka", "Amatyakaraka", "Bhratrukaraka",
+            "Matrukaraka", "Putrakaraka", "Gnatikaraka", "Darakaraka"
+        ]
+    
+    return {karaka_names[i]: sorted_p[i][0] for i in range(len(sorted_p))}
 

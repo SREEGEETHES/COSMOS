@@ -1,0 +1,32 @@
+{
+  "_source": "REAL reference from a JHora-based tool supplied by the human. NEVER edit expected values to match the app.",
+  "input": {"name": "Sreegeethesh", "gender": "male", "date": "2004-08-04", "time": "17:55:00",
+            "place": "Thiruthani, Tamil Nadu", "lat": 13.17594, "lon": 79.61637, "tz": "+05:30", "ayanamsa": "Lahiri"},
+  "tolerance_arcmin": 2,
+  "d1": {
+    "Lagna":   {"sign": "Capricorn",   "deg": 8,  "min": 17, "nakshatra": "Uttara Ashadha", "pada": 4},
+    "Sun":     {"sign": "Cancer",      "deg": 18, "min": 32, "nakshatra": "Aslesha", "pada": 1},
+    "Moon":    {"sign": "Pisces",      "deg": 8,  "min": 33, "nakshatra": "Uttara Bhadrapada", "pada": 2},
+    "Mars":    {"sign": "Leo",         "deg": 2,  "min": 21, "nakshatra": "Magha", "pada": 1},
+    "Mercury": {"sign": "Leo",         "deg": 13, "min": 35, "nakshatra": "Purva Phalguni", "pada": 1},
+    "Jupiter": {"sign": "Leo",         "deg": 25, "min": 19, "nakshatra": "Purva Phalguni", "pada": 4},
+    "Venus":   {"sign": "Gemini",      "deg": 3,  "min": 34, "nakshatra": "Mrigasira", "pada": 4},
+    "Saturn":  {"sign": "Gemini",      "deg": 26, "min": 20, "nakshatra": "Punarvasu", "pada": 2},
+    "Rahu":    {"sign": "Aries",       "deg": 12, "min": 19, "nakshatra": "Aswini", "pada": 4},
+    "Ketu":    {"sign": "Libra",       "deg": 12, "min": 19, "nakshatra": "Swati", "pada": 2}
+  },
+  "d9_navamsa_signs": {"Lagna": "Pisces", "Sun": "Sagittarius", "Moon": "Virgo", "Mars": "Aries", "Mercury": "Leo",
+                       "Jupiter": "Scorpio", "Venus": "Scorpio", "Saturn": "Taurus", "Rahu": "Cancer", "Ketu": "Capricorn"},
+  "chara_karakas_8_scheme": {"Atma": "Saturn", "Amatya": "Jupiter", "Bhratri": "Sun", "Matri": "Rahu", "Pitri": "Mercury", "Putra": "Moon", "Jnaati": "Venus", "Dara": "Mars"},
+  "chara_karakas_7_scheme_derived": {"Atma": "Saturn", "Amatya": "Jupiter", "Bhratri": "Sun", "Matri": "Mercury", "Putra": "Moon", "Gnati": "Venus", "Dara": "Mars"},
+  "moon_star_lord": "Saturn",
+  "vimshottari_expected_month_tolerance": 1,
+  "vimshottari_antardashas": [
+    ["Mercury", "Rahu", "2025-08", "2028-03"], ["Mercury", "Jupiter", "2028-03", "2030-06"],
+    ["Mercury", "Saturn", "2030-06", "2033-02"], ["Ketu", "Ketu", "2033-02", "2033-07"],
+    ["Ketu", "Venus", "2033-07", "2034-09"], ["Ketu", "Sun", "2034-09", "2035-01"],
+    ["Ketu", "Moon", "2035-01", "2035-08"], ["Ketu", "Mars", "2035-08", "2036-01"],
+    ["Ketu", "Rahu", "2036-01", "2037-02"], ["Ketu", "Jupiter", "2037-02", "2038-01"]
+  ],
+  "panchang": {"weekday": "Wednesday", "tithi": "Krishna Panchami", "yoga": "Sukarma", "karana": "Kaulava"}
+}

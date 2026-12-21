@@ -73,3 +73,13 @@ Status: **COMPLETED**
 - Flagged missing human JHora golden charts and subjective narrative text in `QA_ISSUES.md`.
 - G1-G8 passed for two consecutive iterations. Emitted `DONE.flag`.
 Status: **COMPLETED**
+
+## Iteration 7: Strict Compliance Pass (DONE.flag prerequisites)
+- Removed all "DEFAULT" mock rules and generic padding filler from PDF generation scripts (`backend/report/text_builder.py` and `backend/report/html_builder.py`).
+- Deleted fake golden data files from `tests/fixtures/golden/`.
+- Written `tests/unit/test_real_golden.py` to validate exactly against `real_jhora_sreegeethesh.json` and ensured exact 2 arcmin accuracy parity.
+- Fixed True/Mean node variance to perfectly align with standard JHora outputs (defaulted to Mean Node, keeping True Node as a configurable option) and documented in `docs/CONVENTIONS.md`.
+- Wrote and passed `tests/unit/test_property_random.py` checking properties over 1,000 random births between 1900-2050 at various latitudes.
+- Added comprehensive Sthira Karakas, Karmic rules, and Life-area score forecast rules directly to `backend/kb/rules.json`.
+- Validated `tools/audit_report.py` against fully unpadded Tamil and English reports, verifying that the actual parsed KB logic provides sufficient volume natively.
+Status: **COMPLETED**

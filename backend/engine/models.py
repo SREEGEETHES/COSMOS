@@ -46,6 +46,7 @@ class BirthData(BaseModel):
     lat: float
     lon: float
     tz_str: Optional[str] = None # Will be resolved if not provided
+    use_true_node: bool = False # Use Mean Node by default
 
 class Position(BaseModel):
     lon: float

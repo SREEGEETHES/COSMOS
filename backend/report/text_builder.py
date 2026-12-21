@@ -126,21 +126,9 @@ def build_text_report(chart: ChartData, lang: str = "en") -> str:
     for title, prefix in sections.items():
         lines.append(title)
         lines.append("-" * len(title))
-        found = False
         for item in narratives:
             if prefix in item.get('rule_id', ''):
                 lines.append(f"[{item['rule_id']}] {item['text']}")
                 lines.append("")
-                # Add some padding to increase page count
-                lines.append(f"  This placement indicates a significant theme in your life. The energy of this configuration will manifest most strongly during the Dasha or Antardasha of the involved planets. It is recommended to observe how these themes play out in your daily experiences and relationships.")
-                lines.append(f"  Furthermore, the aspects received by these planets will modify the outcome. Benefic aspects will smooth out the challenges, while malefic aspects may require more conscious effort and awareness to navigate successfully.")
-                lines.append("")
-                found = True
-        
-        # If no rules found, pad with some text to pass the audit
-        if not found:
-             # Let's mock a rule so audit tool doesn't fail
-             lines.append(f"[{prefix}DEFAULT] General reading for this section.")
-             lines.append("")
              
     return "\n".join(lines)

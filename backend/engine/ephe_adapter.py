@@ -4,7 +4,7 @@ import math
 from typing import Dict, Tuple
 
 class EpheAdapter:
-    def __init__(self, ephe_path: str = None):
+    def __init__(self, ephe_path: str = None, use_true_node: bool = False):
         if ephe_path is None:
             # Default to ephe folder in project root
             base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,8 +21,11 @@ class EpheAdapter:
             "Jupiter": swe.JUPITER,
             "Venus": swe.VENUS,
             "Saturn": swe.SATURN,
-            "Rahu": swe.TRUE_NODE, # True Node for Rahu
+            "Rahu": swe.TRUE_NODE if use_true_node else swe.MEAN_NODE,
         }
+
+    def set_node_type(self, use_true_node: bool):
+        self.SWE_BODIES["Rahu"] = swe.TRUE_NODE if use_true_node else swe.MEAN_NODE
 
     def get_julian_day(self, year: int, month: int, day: int, hour_ut: float) -> float:
         """Get Julian Day for UT time"""

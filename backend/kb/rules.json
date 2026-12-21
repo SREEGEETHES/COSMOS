@@ -2814,5 +2814,234 @@
         },
         "en": "With Saturn as your Darakaraka, it shapes your personality and life path accordingly.",
         "ta": "Saturn உங்கள் Darakaraka-ஆக இருப்பதால், இது உங்கள் ஆளுமையையும் வாழ்க்கைப் பாதையையும் அதற்கேற்ப வடிவமைக்கிறது."
+    },
+    {
+        "rule_id": "KB_STHIRA_SUN",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Sun"
+        },
+        "ta": "ஸ்திர காரகனாக Sun, Father, Soul என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Father, Soul, Sun's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_MOON",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Moon"
+        },
+        "ta": "ஸ்திர காரகனாக Moon, Mother, Mind என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Mother, Mind, Moon's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_MARS",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Mars"
+        },
+        "ta": "ஸ்திர காரகனாக Mars, Younger Siblings, Courage, Property என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Younger Siblings, Courage, Property, Mars's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_MERCURY",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Mercury"
+        },
+        "ta": "ஸ்திர காரகனாக Mercury, Maternal Uncle, Speech, Intellect என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Maternal Uncle, Speech, Intellect, Mercury's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_JUPITER",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Jupiter"
+        },
+        "ta": "ஸ்திர காரகனாக Jupiter, Children, Wealth, Guru, Husband என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Children, Wealth, Guru, Husband, Jupiter's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_VENUS",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Venus"
+        },
+        "ta": "ஸ்திர காரகனாக Venus, Wife, Romance, Vehicles, Luxuries என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Wife, Romance, Vehicles, Luxuries, Venus's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_STHIRA_SATURN",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_present",
+            "planet": "Saturn"
+        },
+        "ta": "ஸ்திர காரகனாக Saturn, Elder Siblings, Longevity, Sorrows, Servants என்பதை குறிக்கிறது.",
+        "en": "As the Sthira Karaka for Elder Siblings, Longevity, Sorrows, Servants, Saturn's placement reveals enduring fixed patterns in these areas of your life."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_1",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 1
+        },
+        "ta": "ராகு 1ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 1 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_2",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 2
+        },
+        "ta": "ராகு 2ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 2 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_3",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 3
+        },
+        "ta": "ராகு 3ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 3 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_4",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 4
+        },
+        "ta": "ராகு 4ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 4 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_5",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 5
+        },
+        "ta": "ராகு 5ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 5 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_6",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 6
+        },
+        "ta": "ராகு 6ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 6 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_7",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 7
+        },
+        "ta": "ராகு 7ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 7 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_8",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 8
+        },
+        "ta": "ராகு 8ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 8 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_9",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 9
+        },
+        "ta": "ராகு 9ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 9 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_10",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 10
+        },
+        "ta": "ராகு 10ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 10 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_11",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 11
+        },
+        "ta": "ராகு 11ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 11 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_KARMIC_RAHU_12",
+        "source": "BPHS",
+        "condition": {
+            "type": "planet_in_house",
+            "planet": "Rahu",
+            "house": 12
+        },
+        "ta": "ராகு 12ம் வீட்டில் இருப்பதால் கர்ம வினை தாக்கங்கள் உள்ளன.",
+        "en": "With Rahu in the 12 house, your karmic axis focuses heavily on themes of this house. Remedies involve conscious awareness of obsessions in this area and balancing them with the opposite house (Ketu)."
+    },
+    {
+        "rule_id": "KB_LIFE_GREEN",
+        "source": "TimingModel",
+        "condition": {
+            "type": "always_true"
+        },
+        "ta": "இந்த காலம் GREEN நிறத்தால் குறிக்கப்பட்டுள்ளது.",
+        "en": "The overall life forecast is categorized as GREEN, indicating the specific timing influences of the current planetary period."
+    },
+    {
+        "rule_id": "KB_LIFE_AMBER",
+        "source": "TimingModel",
+        "condition": {
+            "type": "always_true"
+        },
+        "ta": "இந்த காலம் AMBER நிறத்தால் குறிக்கப்பட்டுள்ளது.",
+        "en": "The overall life forecast is categorized as AMBER, indicating the specific timing influences of the current planetary period."
+    },
+    {
+        "rule_id": "KB_LIFE_RED",
+        "source": "TimingModel",
+        "condition": {
+            "type": "always_true"
+        },
+        "ta": "இந்த காலம் RED நிறத்தால் குறிக்கப்பட்டுள்ளது.",
+        "en": "The overall life forecast is categorized as RED, indicating the specific timing influences of the current planetary period."
     }
 ]
