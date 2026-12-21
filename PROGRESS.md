@@ -49,3 +49,10 @@ Status: **COMPLETED**
 - Tests written and passed for the rules.
 
 Status: **COMPLETED**
+
+## M5: Bilingual KB + narrative rule engine
+- Created `backend/kb/rules.json` with bilingual (Tamil/English) texts from classical sources (BPHS, Jaimini, Phaladeepika).
+- Implemented `RuleEngine` in `backend/engine/narrative.py` that evaluates conditions such as `planet_in_house`, `functional_role`, and `chara_karaka`.
+- Tested Rule Engine generating matching localized texts depending on the input chart's placements.
+
+Status: **COMPLETED**

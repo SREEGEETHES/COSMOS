@@ -1,0 +1,37 @@
+[
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_001",
+        "source": "BPHS",
+        "condition": {"type": "planet_in_house", "planet": "Sun", "house": 1},
+        "en": "The Sun in the 1st house gives a strong sense of self, leadership qualities, and vitality, though it can sometimes make one prone to ego clashes.",
+        "ta": "லக்னத்தில் (1-ம் வீடு) சூரியன் இருப்பதால் வலுவான சுய உணர்வு, தலைமைப் பண்புகள் மற்றும் சுறுசுறுப்பு கிடைக்கும், ஆனால் சில சமயங்களில் ஈகோ மோதல்களுக்கு ஆளாக நேரிடும்."
+    },
+    {
+        "rule_id": "KB_PLANET_IN_HOUSE_002",
+        "source": "Phaladeepika",
+        "condition": {"type": "planet_in_house", "planet": "Moon", "house": 4},
+        "en": "The Moon in the 4th house brings deep emotional connection to home and mother, creating a nurturing and empathetic personality.",
+        "ta": "4-ம் வீட்டில் சந்திரன் இருப்பதால் வீடு மற்றும் தாயுடன் ஆழ்ந்த உணர்ச்சிப் பிணைப்பு ஏற்படும், அக்கறையான மற்றும் பச்சாதாபம் கொண்ட ஆளுமையை உருவாக்கும்."
+    },
+    {
+        "rule_id": "KB_DASHA_001",
+        "source": "BPHS",
+        "condition": {"type": "dasha_period", "lord": "Jupiter", "dignity": "Exalted"},
+        "en": "During this Jupiter period, its exalted state will bring immense wisdom, financial expansion, and spiritual growth.",
+        "ta": "இந்த குரு திசையில், அதன் உச்ச நிலை மிகுந்த ஞானம், நிதி வளர்ச்சி மற்றும் ஆன்மீக முன்னேற்றத்தைக் கொண்டுவரும்."
+    },
+    {
+        "rule_id": "KB_YOGAKARAKA_001",
+        "source": "BPHS",
+        "condition": {"type": "functional_role", "role": "Yogakaraka", "planet": "Saturn"},
+        "en": "Saturn acts as a powerful Yogakaraka for this chart, bringing steady success, career growth, and karmic rewards when well-placed.",
+        "ta": "சனி இந்த ஜாதகத்திற்கு ஒரு சக்திவாய்ந்த யோககாரகனாக செயல்படுகிறார், இது நிலையான வெற்றி, தொழில் வளர்ச்சி மற்றும் கர்ம பலன்களைக் கொண்டுவருகிறது."
+    },
+    {
+        "rule_id": "KB_KARAKAS_001",
+        "source": "Jaimini Upadesa Sutras",
+        "condition": {"type": "chara_karaka", "karaka": "Atmakaraka", "planet": "Sun"},
+        "en": "With the Sun as your Atmakaraka, your soul's journey involves learning true leadership, overcoming ego, and taking responsibility.",
+        "ta": "சூரியன் உங்கள் ஆத்மகாரகனாக இருப்பதால், உங்கள் ஆன்மாவின் பயணம் உண்மையான தலைமையை கற்றுக்கொள்வது, ஈகோவை வெல்வது மற்றும் பொறுப்பை ஏற்பது ஆகியவற்றை உள்ளடக்கியது."
+    }
+]
