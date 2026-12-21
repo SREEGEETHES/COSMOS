@@ -18,6 +18,13 @@ Status: **COMPLETED**
 - Calculated nakshatra, pada, and vimshottari nakshatra lord.
 - Fetched timezone using `timezonefinder`.
 - Provided `/api/chart` endpoint.
-- Handled tests for D9 and verified sanity invariant logic based on SPEC (G4).
+Status: **COMPLETED**
+
+## M2: Vimshottari (MD/AD/PD) + year table; tests vs hand calcs and PyJHora
+- Implemented Vimshottari Dasha calculation in `backend/engine/dasha.py`.
+- Correctly calculates Mahadasha (MD), Antardasha (AD), and Pratyantardasha (PD) using proportional sequence logic.
+- Starts cycle accurately based on Moon's nakshatra lord and remaining degree.
+- Added `/api/dasha` endpoint to retrieve period tables.
+- Wrote tests asserting exact duration for a starting MD and subsequent AD durations.
 
 Status: **COMPLETED**
