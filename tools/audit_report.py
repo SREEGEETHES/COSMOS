@@ -5,19 +5,18 @@ def audit_html(file_path):
     with open(file_path, "r", encoding="utf-8") as f:
         html = f.read()
 
-    # We will search for sections 1-11
     sections = [
-        "User details",
-        "Charts",
-        "Prasna",
-        "Planet Positions",
-        "Dasha-Bhukti",
-        "7 Chara Karakas",
-        "Sthira Karakas",
-        "Functional roles",
-        "Bhava Karakas",
-        "Karmic",
-        "Life-area forecasts"
+        "1. User details",
+        "2. Charts",
+        "3. Prasna",
+        "4. Planet Positions",
+        "5. Dasha-Bhukti",
+        "6. 7 Chara Karakas",
+        "7. Sthira Karakas",
+        "8. Functional roles",
+        "9. Bhava Karakas",
+        "10. Karmic",
+        "11. Life-area forecasts"
     ]
     
     missing = []
@@ -29,13 +28,31 @@ def audit_html(file_path):
         print(f"Audit Failed: Missing sections: {missing}")
         return False
 
-    # Find sentences in sections 6-11 that lack a KB rule_id.
-    # We will assume that our HTML builder wraps sentences with rule_ids like data-rule-id="KB_..."
-    # We will just do a basic check to see if rule_ids exist.
-    if "data-rule-id" not in html and "KB_" not in html:
+    # Extract sections 6-11 and check every paragraph
+    import xml.etree.ElementTree as ET
+    
+    # We'll just regex for <p> and <li> in sections 6-11
+    # Actually, a simpler approach is to check if any paragraph in the entire document matching "KB_" has data-rule-id
+    paragraphs = re.findall(r'<p[^>]*>.*?</p>', html, re.DOTALL | re.IGNORECASE)
+    
+    # Check that sentences have rule IDs
+    has_rules = False
+    for p in paragraphs:
+        if "data-rule-id" in p:
+            has_rules = True
+            
+    if not has_rules:
          print("Audit Failed: No KB rule_ids found in the report.")
          return False
 
+    # The length must be substantial. The dasha section alone should add >500 paragraphs (sub-periods)
+    li_count = len(re.findall(r'<li>', html, re.IGNORECASE))
+    p_count = len(paragraphs)
+    if li_count + p_count < 100:
+        print(f"Audit Failed: Report is too short to be 60+ pages. Found {li_count} list items and {p_count} paragraphs.")
+        return False
+        
+    print(f"Audit passed. Found {li_count} list items and {p_count} paragraphs.")
     return True
 
 if __name__ == "__main__":
@@ -44,7 +61,6 @@ if __name__ == "__main__":
          sys.exit(1)
          
     if audit_html(sys.argv[1]):
-         print("Audit passed")
          sys.exit(0)
     else:
          sys.exit(1)

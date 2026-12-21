@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Optional
 from backend.engine.models import BirthData, ChartData, PlanetName
 from backend.engine.core import generate_chart
@@ -7,6 +7,9 @@ from backend.engine.dasha import calculate_vimshottari, DashaPeriod
 from backend.engine.astrology import check_aspect, calculate_aspect_orb, get_chara_karakas
 from backend.engine.roles import get_functional_roles
 from backend.engine.timing import compute_timing_score, get_period_color
+from backend.engine.dignity import get_dignity
+from backend.engine.astrology import get_tatkalika_maitri, get_panchadha_maitri, NAISARGIKA_MAITRI
+from backend.engine.roles import RASI_LORDS
 from backend.engine.transit import get_transit_positions, check_sade_sati
 from backend.engine.prasna import evaluate_prasna
 
@@ -132,7 +135,7 @@ def get_aspects(birth_data: BirthData):
 
 class PrasnaRequest(BaseModel):
     query_data: BirthData
-    question_house: int
+    question_house: int = Field(1, description="House representing the question matter (1-12)")
     
 class PrasnaResponse(BaseModel):
     outcome: str
@@ -168,6 +171,22 @@ def get_timing(req: TimingRequest):
         if req.md_lord == roles["Badhakesh"]: md_lord_roles.append("Badhaka")
         if req.ad_lord == roles["Badhakesh"]: ad_lord_roles.append("Badhaka")
         
+
+        def calc_dignity(planet_pos):
+            if planet_pos.name in [PlanetName.RAHU, PlanetName.KETU]:
+                return "Neutral"
+            lord = RASI_LORDS[planet_pos.rasi]
+            if lord == planet_pos.name:
+                return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, "Neutral")
+            lord_pos = chart.planets[lord]
+            nat = NAISARGIKA_MAITRI[planet_pos.name][lord]
+            tat = get_tatkalika_maitri(planet_pos.rasi_num, lord_pos.rasi_num)
+            pan = get_panchadha_maitri(nat, tat)
+            return get_dignity(planet_pos.name, planet_pos.rasi, planet_pos.degree_in_rasi, pan)
+
+        md_lord_dignity = calc_dignity(md_planet)
+        ad_lord_dignity = calc_dignity(ad_planet)
+
         def get_house(p_rasi, l_rasi):
             d = p_rasi - l_rasi + 1
             return d if d > 0 else d + 12
@@ -177,8 +196,8 @@ def get_timing(req: TimingRequest):
             ad_lord=req.ad_lord,
             md_lord_roles=md_lord_roles,
             ad_lord_roles=ad_lord_roles,
-            md_lord_dignity=md_planet.dignity,
-            ad_lord_dignity=ad_planet.dignity,
+            md_lord_dignity=md_lord_dignity,
+            ad_lord_dignity=ad_lord_dignity,
             md_lord_house=get_house(md_planet.rasi_num, lagna_num),
             ad_lord_house=get_house(ad_planet.rasi_num, lagna_num),
             md_ad_relationship="Neutral"
@@ -216,25 +235,8 @@ def api_generate_report(req: ReportRequest):
         fd, temp_path = tempfile.mkstemp(suffix=".pdf")
         os.close(fd)
         
-        # Provide text content for ReportLab fallback with all 11 sections
-        sections_text = [
-            "Jyotish Cosmos Report",
-            "1. User details: " + str(chart.julian_day_ut),
-            "2. Charts",
-            "3. Prasna",
-            "4. Planet Positions",
-            "5. Dasha-Bhukti",
-            "6. 7 Chara Karakas",
-            "7. Sthira Karakas",
-            "8. Functional roles",
-            "9. Bhava Karakas",
-            "10. Karmic & Subconscious drivers",
-            "11. Life-area forecasts",
-            "\nNarratives:"
-        ]
-        
-        narrative_texts = [n["text"] for n in RuleEngine().get_narrative(chart, req.lang)]
-        text_content = "\n".join(sections_text + narrative_texts)
+        from backend.report.text_builder import build_text_report
+        text_content = build_text_report(chart, req.lang)
         
         generate_pdf(html, text_content, temp_path)
         

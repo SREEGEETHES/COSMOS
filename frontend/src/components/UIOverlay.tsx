@@ -33,6 +33,23 @@ export default function UIOverlay({ store }: { store: any }) {
     }
   };
 
+  const handleControlMode = async (mode: 'gyro' | 'stereo') => {
+    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+      try {
+        const permissionState = await (DeviceOrientationEvent as any).requestPermission();
+        if (permissionState === 'granted') {
+          useStore.getState().setControlMode(mode);
+        } else {
+          alert('Gyroscope permission denied');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    } else {
+      useStore.getState().setControlMode(mode);
+    }
+  };
+
   return (
     <>
       <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', pointerEvents: 'none', zIndex: 10, padding: '20px', boxSizing: 'border-box', display: 'flex', justifyContent: 'space-between' }}>
@@ -54,8 +71,10 @@ export default function UIOverlay({ store }: { store: any }) {
             {language === 'ta' ? 'ஜாதகத்தை பதிவிறக்கு (PDF)' : 'Download Report (PDF)'}
           </button>
           <div style={{ display: 'flex', gap: '5px' }}>
-            <button onClick={() => store.enterVR()} style={{ background: '#2196F3', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>Enter VR</button>
-            <button onClick={() => store.enterAR()} style={{ background: '#FF9800', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>Enter AR</button>
+            <button onClick={() => store.enterVR()} style={{ background: '#2196F3', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>WebXR VR</button>
+            <button onClick={() => store.enterAR()} style={{ background: '#FF9800', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>WebXR AR</button>
+            <button onClick={() => handleControlMode('stereo')} style={{ background: '#E91E63', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>Stereo (Cardboard)</button>
+            <button onClick={() => handleControlMode('gyro')} style={{ background: '#00BCD4', color: 'white', border: 'none', padding: '10px', cursor: 'pointer', borderRadius: '5px' }}>Gyro / AR Sky</button>
           </div>
         </div>
       </div>

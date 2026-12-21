@@ -1,6 +1,7 @@
 import { OrbitControls, DeviceOrientationControls, Stars, Text, Line } from '@react-three/drei';
 import { useStore } from '../store';
 import * as THREE from 'three';
+import StereoEffect from './StereoEffect';
 
 const PlanetColors: Record<string, string> = {
   Sun: '#ffaa00',
@@ -96,7 +97,8 @@ export default function CosmicScene() {
         </Text>
       </group>
 
-      {controlMode === 'gyro' ? <DeviceOrientationControls /> : <OrbitControls />}
+      {controlMode === 'stereo' && <StereoEffect />}
+      {(controlMode === 'gyro' || controlMode === 'stereo') ? <DeviceOrientationControls /> : <OrbitControls />}
     </>
   );
 }
