@@ -34214,3 +34214,51 @@ drwxrwxr-x 2 w02459874 w02459874  4096 Dec 21 10:19 __pycache__
 [91m[1mError: [0mResource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
 >>> 3.1 Pro error (1), running fallback gemini-2.5-pro...
 [91m[1mError: [0mModel unavailable: google-vertex/gemini-2.5-pro
+=== ITER 20: BUILDER (Mon Dec 21 14:42:06 UTC 2026) ===
+[0m
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 5): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 6): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 7): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 8): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 9): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 10): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 11): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[91m[1mError: [0mResource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+>>> 3.1 Pro error (1), running fallback gemini-2.5-pro...
+[91m[1mError: [0mModel unavailable: google-vertex/gemini-2.5-pro
+=== ITER 20: ASTRO VERIFIER (Mon Dec 21 14:43:39 UTC 2026) ===
+[0m
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 5): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 6): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 7): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 8): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 9): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 10): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 11): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[91m[1mError: [0mResource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+>>> 3.1 Pro error (1), running fallback gemini-2.5-pro...
+[91m[1mError: [0mModel unavailable: google-vertex/gemini-2.5-pro
+=== ITER 20: QA CRITIC (Mon Dec 21 14:45:16 UTC 2026) ===
+[0m
+> build · gemini-3.1-pro-preview
+[93m[1m! [0mretrying (attempt 2): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 3): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 4): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 5): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 6): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 7): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 8): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 9): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 10): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[93m[1m! [0mretrying (attempt 11): Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+[91m[1mError: [0mResource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/docs/error-code-429 for more details.
+>>> 3.1 Pro error (1), running fallback gemini-2.5-pro...
+[91m[1mError: [0mModel unavailable: google-vertex/gemini-2.5-pro
