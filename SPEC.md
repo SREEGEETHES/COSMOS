@@ -229,3 +229,37 @@ Human tested on Android Chrome (`390x844`): right after entering birth details a
     2. Asserts that after submission, BOTH the top header and bottom dock exist, are visible, have `bounding_box().y + height <= 844`, and are not covered by the 3D canvas.
     3. Taps EVERY button in the bottom dock and guided stages one by one: advances through all stages, taps a 3D planet to verify the bottom-sheet astro-psychology card opens and closes cleanly, opens `VR Mode` (verifying stereo split-screen renders and has an Exit VR button), opens `AR Sky`, opens `2D Chart`, and clicks `PDF Report` (verifying HTTP 200 PDF download).
     4. Fails immediately if ANY button is off-screen, unclickable, throws a JS console error, or returns a 4xx/5xx API error.
+
+## 19. REAL PHONE BUG FIXES - WORKING BOTTOM DOCK & SOUTH INDIAN ONLY (Human Tested on Android)
+Human tested on a real Android phone: the page loads, but tapping `Next / Stage`, `VR Mode`, and `AR Sky` in the bottom dock does NOTHING, and there is an unwanted `North Indian Chart` button inside the 2D Chart view.
+19.1 WORKING BOTTOM DOCK BUTTONS (`Next / Stage`, `VR Mode`, `AR Sky`):
+  - Audit and fix the `onClick` / `onPointerUp` handlers and state transitions for EVERY button in the bottom dock (`frontend/src/`):
+    1. **`Next / Stage` button**: Must visibly advance the active guided stage (`Stage 2 Cosmic Arrival -> Stage 3 Anchors -> Stage 4 Aspects -> Stage 5 Allies/Challengers -> Stage 6 Time Tunnel -> Stage 7 Quiz`), updating the top progress badge ("Step X of 7"), camera focus, and instruction card immediately on tap.
+    2. **`VR Mode` button**: Must immediately switch the viewport into **Cardboard Split-Screen Stereo VR Mode** (dual left/right WebGL viewports side-by-side + center gaze reticle + gyroscope head-tracking + visible `Exit VR` button at top-left). Must work over BOTH `http://` and `https://` without silently failing if `navigator.xr` is unavailable.
+    3. **`AR Sky` button**: Must immediately activate **AR Sky Mode** (using device orientation/gyroscope + rear camera feed if HTTPS permission is granted, OR an automatic seamless **Gyroscope Magic-Window Sky Mode** fallback over HTTP with a clear status toast—never a dead/unresponsive click).
+  - Ensure `touch-action: manipulation` and `z-index: 9999` on the bottom dock so mobile Chrome registers single taps instantly without 300ms delay or WebGL canvas interception.
+19.2 REMOVE NORTH INDIAN CHART BUTTON:
+  - Completely remove the `North Indian Chart` button, toggle, and placeholder component from the 2D Chart modal/drawer and everywhere in `frontend/src/`. Show ONLY the authentic **South Indian Square Chart** (Rasi D1 + Navamsa D9 tabs).
+19.3 E2E ASSERTION OF ACTUAL STATE CHANGE (`tools/human_e2e_clickthrough.py`):
+  - Update `tools/human_e2e_clickthrough.py` to assert NOT just that buttons are clicked, but that:
+    - Tapping `Next / Stage` changes the visible step text from `Step 2` to `Step 3` (and through `Step 7`).
+    - Tapping `VR Mode` renders the dual stereo VR viewports and `Exit VR` button.
+    - Tapping `AR Sky` activates AR/Gyro Sky mode visibly.
+    - Opening `2D Chart` shows the South Indian chart and asserts `count("North Indian") == 0`.
+
+## 19. REAL PHONE BUG FIXES - WORKING BOTTOM DOCK & SOUTH INDIAN ONLY (Human Tested on Android)
+Human tested on a real Android phone: the page loads, but tapping `Next / Stage`, `VR Mode`, and `AR Sky` in the bottom dock does NOTHING, and there is an unwanted `North Indian Chart` button inside the 2D Chart view.
+19.1 WORKING BOTTOM DOCK BUTTONS (`Next / Stage`, `VR Mode`, `AR Sky`):
+  - Audit and fix the `onClick` / `onPointerUp` handlers and state transitions for EVERY button in the bottom dock (`frontend/src/`):
+    1. **`Next / Stage` button**: Must visibly advance the active guided stage (`Stage 2 Cosmic Arrival -> Stage 3 Anchors -> Stage 4 Aspects -> Stage 5 Allies/Challengers -> Stage 6 Time Tunnel -> Stage 7 Quiz`), updating the top progress badge ("Step X of 7"), camera focus, and instruction card immediately on tap.
+    2. **`VR Mode` button**: Must immediately switch the viewport into **Cardboard Split-Screen Stereo VR Mode** (dual left/right WebGL viewports side-by-side + center gaze reticle + gyroscope head-tracking + visible `Exit VR` button at top-left). Must work over BOTH `http://` and `https://` without silently failing if `navigator.xr` is unavailable.
+    3. **`AR Sky` button**: Must immediately activate **AR Sky Mode** (using device orientation/gyroscope + rear camera feed if HTTPS permission is granted, OR an automatic seamless **Gyroscope Magic-Window Sky Mode** fallback over HTTP with a clear status toast—never a dead/unresponsive click).
+  - Ensure `touch-action: manipulation` and `z-index: 9999` on the bottom dock so mobile Chrome registers single taps instantly without 300ms delay or WebGL canvas interception.
+19.2 REMOVE NORTH INDIAN CHART BUTTON:
+  - Completely remove the `North Indian Chart` button, toggle, and placeholder component from the 2D Chart modal/drawer and everywhere in `frontend/src/`. Show ONLY the authentic **South Indian Square Chart** (Rasi D1 + Navamsa D9 tabs).
+19.3 E2E ASSERTION OF ACTUAL STATE CHANGE (`tools/human_e2e_clickthrough.py`):
+  - Update `tools/human_e2e_clickthrough.py` to assert NOT just that buttons are clicked, but that:
+    - Tapping `Next / Stage` changes the visible step text from `Step 2` to `Step 3` (and through `Step 7`).
+    - Tapping `VR Mode` renders the dual stereo VR viewports and `Exit VR` button.
+    - Tapping `AR Sky` activates AR/Gyro Sky mode visibly.
+    - Opening `2D Chart` shows the South Indian chart and asserts `count("North Indian") == 0`.
