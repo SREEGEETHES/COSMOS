@@ -147,16 +147,16 @@ TRANSLATIONS = {
         "sv_p6_1": "(Pada {pada}),", "sv_p6_2": "in {pada} pada,", "sv_p6_3": "in pada {pada},", "sv_p6_4": "at pada {pada},", "sv_p6_5": "specifically in the {pada}-th pada,", "sv_p6_6": "within the {pada} pada sector,", "sv_p6_7": "at the {pada} pada position,", "sv_p6_8": "falling into {pada} pada,",
         "sv_p7_retro_1": "moving retrograde", "sv_p7_retro_2": "in retrograde motion", "sv_p7_retro_3": "traveling backwards", "sv_p7_direct_1": "moving direct", "sv_p7_direct_2": "in direct motion", "sv_p7_direct_3": "traveling forward",
         "sv_p8_1": "and holding {dignity} status.", "sv_p8_2": "possessing {dignity} dignity.", "sv_p8_3": "with {dignity} status.", "sv_p8_4": "attaining {dignity} strength.", "sv_p8_5": "manifesting {dignity} power.", "sv_p8_6": "exhibiting {dignity} quality.", "sv_p8_7": "carrying {dignity} vibrations.", "sv_p8_8": "anchored in {dignity} energy.",
-        "aspect_indep_p1_1": "It functions", "aspect_indep_p1_2": "This works", "aspect_indep_p1_3": "The energy operates",
-        "aspect_indep_p2_1": "independently", "aspect_indep_p2_2": "solitarily", "aspect_indep_p2_3": "on its own",
-        "aspect_indep_p3_1": "as it receives", "aspect_indep_p3_2": "receiving", "aspect_indep_p3_3": "encountering",
-        "aspect_indep_p4_1": "no major", "aspect_indep_p4_2": "zero", "aspect_indep_p4_3": "hardly any",
-        "aspect_indep_p5_1": "aspects.", "aspect_indep_p5_2": "gazes.", "aspect_indep_p5_3": "drishtis.",
-        "aspect_infl_p1_1": "It is", "aspect_infl_p1_2": "The point is", "aspect_infl_p1_3": "This is",
-        "aspect_infl_p2_1": "influenced by", "aspect_infl_p2_2": "receiving aspects from", "aspect_infl_p2_3": "watched by",
-        "aspect_infl_p3_1": "This further", "aspect_infl_p3_2": "This additionally", "aspect_infl_p3_3": "This significantly",
-        "aspect_infl_p4_1": "modifies", "aspect_infl_p4_2": "colors", "aspect_infl_p4_3": "shapes",
-        "aspect_infl_p5_1": "the results.", "aspect_infl_p5_2": "the outcome.", "aspect_infl_p5_3": "the tone.",
+        "aspect_indep_p1_1": "It functions independently as it receives no major aspects.", "aspect_indep_p1_2": "This works solitarily, encountering zero gazes.", "aspect_indep_p1_3": "The energy operates on its own, receiving hardly any drishtis.",
+        "aspect_indep_p2_1": "It stands alone without external aspects.", "aspect_indep_p2_2": "No other planets cast their gaze here.", "aspect_indep_p2_3": "It remains unaffected by outside drishtis.",
+        "aspect_indep_p3_1": "Operating purely on its own strength, it lacks aspects.", "aspect_indep_p3_2": "It is isolated from planetary aspects.", "aspect_indep_p3_3": "Without any aspects, its nature is unmodified.",
+        "aspect_indep_p4_1": "It expresses itself cleanly without aspects.", "aspect_indep_p4_2": "The placement acts independently of other gazes.", "aspect_indep_p4_3": "Unwatched by others, it acts alone.",
+        "aspect_indep_p5_1": "No planetary aspects modify this point.", "aspect_indep_p5_2": "It functions in a pure state without aspects.", "aspect_indep_p5_3": "This point is entirely free from planetary drishti.",
+        "aspect_infl_p1_1": "It is influenced by {aspects}.", "aspect_infl_p1_2": "The point is receiving aspects from {aspects}.", "aspect_infl_p1_3": "This is watched by {aspects}.",
+        "aspect_infl_p2_1": "This placement receives drishti from {aspects}.", "aspect_infl_p2_2": "The energy here is shaped by {aspects}.", "aspect_infl_p2_3": "It is modified by the gaze of {aspects}.",
+        "aspect_infl_p3_1": "{aspects} cast their influence here.", "aspect_infl_p3_2": "The presence of {aspects} further shapes its effects.", "aspect_infl_p3_3": "Its results are colored by aspects from {aspects}.",
+        "aspect_infl_p4_1": "Under the aspect of {aspects}, its effects shift.", "aspect_infl_p4_2": "Aspects from {aspects} add further dimension.", "aspect_infl_p4_3": "The influence of {aspects} alters its manifestation.",
+        "aspect_infl_p5_1": "It is additionally observed by {aspects}.", "aspect_infl_p5_2": "The outcome is modified by the drishti of {aspects}.", "aspect_infl_p5_3": "Its nature is significantly colored by {aspects}.",
     },
     "ta": {
         "report_title": "ஜோதிட பிரபஞ்சம் (Jyotish Cosmos Report)",
@@ -240,16 +240,16 @@ TRANSLATIONS = {
         "sv_p6_1": "({pada}-ம் பாதம்),", "sv_p6_2": "{pada}-ம் பாதத்தில்,", "sv_p6_3": "பாதம் {pada}-ல்,", "sv_p6_4": "{pada}-ம் பாதம்,", "sv_p6_5": "குறிப்பாக {pada}-ம் பாதத்தில்,", "sv_p6_6": "{pada}-ம் பாதப் பிரிவில்,", "sv_p6_7": "{pada}-ம் பாத நிலையில்,", "sv_p6_8": "{pada}-ம் பாதத்தில் அமைந்து,",
         "sv_p7_retro_1": "வக்ர நிலையில் உள்ளது", "sv_p7_retro_2": "வக்ர கதியில் செல்கிறது", "sv_p7_retro_3": "பின்னோக்கிச் செல்கிறது", "sv_p7_direct_1": "நேர் கதியில் உள்ளது", "sv_p7_direct_2": "நேர் கதியில் செல்கிறது", "sv_p7_direct_3": "முன்னோக்கிச் செல்கிறது",
         "sv_p8_1": "மற்றும் {dignity} நிலையில் உள்ளது.", "sv_p8_2": "நிலை {dignity} ஆகும்.", "sv_p8_3": "{dignity} பலத்துடன் உள்ளது.", "sv_p8_4": "{dignity} நிலையில் அமர்ந்துள்ளது.", "sv_p8_5": "{dignity} ஆற்றலைக் கொண்டுள்ளது.", "sv_p8_6": "{dignity} தன்மையைப் பெற்றுள்ளது.", "sv_p8_7": "{dignity} அதிர்வுகளுடன் உள்ளது.", "sv_p8_8": "{dignity} சக்தியில் நிலைபெற்றுள்ளது.",
-        "aspect_indep_p1_1": "இது", "aspect_indep_p1_2": "இந்த நிலை", "aspect_indep_p1_3": "இந்த அமைப்பு",
-        "aspect_indep_p2_1": "தனித்துவமாக", "aspect_indep_p2_2": "சுயாதீனமாக", "aspect_indep_p2_3": "தனித்து",
-        "aspect_indep_p3_1": "செயல்படுகிறது", "aspect_indep_p3_2": "இயங்குகிறது", "aspect_indep_p3_3": "வேலை செய்கிறது",
-        "aspect_indep_p4_1": "ஏனெனில்", "aspect_indep_p4_2": "அதனால்", "aspect_indep_p4_3": "காரணமாக",
-        "aspect_indep_p5_1": "பார்வை இல்லை.", "aspect_indep_p5_2": "பார்வைகள் இல்லை.", "aspect_indep_p5_3": "பார்வை இதற்கு இல்லை.",
-        "aspect_infl_p1_1": "இது", "aspect_infl_p1_2": "இந்த நிலை", "aspect_infl_p1_3": "இந்த இடம்",
-        "aspect_infl_p2_1": "ஆகியவற்றால் பார்க்கப்படுகிறது.", "aspect_infl_p2_2": "ஆகியவற்றின் பார்வையைப் பெறுகிறது.", "aspect_infl_p2_3": "கதிர்களைப் பெறுகிறது.",
-        "aspect_infl_p3_1": "இது", "aspect_infl_p3_2": "இந்தத் தாக்கம்", "aspect_infl_p3_3": "இந்த இணைப்பு",
-        "aspect_infl_p4_1": "பலன்களை", "aspect_infl_p4_2": "தன்மையை", "aspect_infl_p4_3": "நிகழ்வுகளை",
-        "aspect_infl_p5_1": "மாற்றுகிறது.", "aspect_infl_p5_2": "பாதிக்கிறது.", "aspect_infl_p5_3": "வடிவமைக்கிறது.",
+        "aspect_indep_p1_1": "இது எந்த பார்வையும் இல்லாமல் தனித்துவமாக செயல்படுகிறது.", "aspect_indep_p1_2": "இந்த நிலை சுயாதீனமாக இயங்குகிறது.", "aspect_indep_p1_3": "இந்த அமைப்பு மற்ற கிரகங்களின் பார்வை இல்லாமல் தனித்து வேலை செய்கிறது.",
+        "aspect_indep_p2_1": "இதற்கு வேறு கிரகங்களின் பார்வை இல்லை.", "aspect_indep_p2_2": "இந்த இடம் எந்த திருஷ்டியையும் பெறவில்லை.", "aspect_indep_p2_3": "இது பிற கிரகங்களின் தாக்கத்திலிருந்து விடுபட்டுள்ளது.",
+        "aspect_indep_p3_1": "பார்வை இல்லாததால் இதன் இயல்பு மாறாமல் உள்ளது.", "aspect_indep_p3_2": "இது முற்றிலும் தனித்தன்மையுடன் இயங்குகிறது.", "aspect_indep_p3_3": "மற்ற கிரகங்களின் பார்வை இல்லாததால் இது சுதந்திரமாக செயல்படுகிறது.",
+        "aspect_indep_p4_1": "இது எந்த திருஷ்டியும் இல்லாமல் தூய்மையாக வெளிப்படுகிறது.", "aspect_indep_p4_2": "இந்த இடம் தனித்து நின்று அதன் பலன்களைத் தருகிறது.", "aspect_indep_p4_3": "பார்வைகள் ஏதுமின்றி இதன் ஆற்றல் முழுமையாக செயல்படுகிறது.",
+        "aspect_indep_p5_1": "இதன் மீது வேறு எந்த கிரகத்தின் பார்வையும் விழவில்லை.", "aspect_indep_p5_2": "இது தனித்து இயங்கும் தன்மையைக் கொண்டுள்ளது.", "aspect_indep_p5_3": "இந்த இடத்திற்கு எவ்வித பார்வையும் இல்லை.",
+        "aspect_infl_p1_1": "இது {aspects} ஆகியவற்றால் பார்க்கப்படுகிறது.", "aspect_infl_p1_2": "இந்த நிலை {aspects} ஆகியவற்றின் பார்வையைப் பெறுகிறது.", "aspect_infl_p1_3": "இந்த இடம் {aspects} கதிர்களைப் பெறுகிறது.",
+        "aspect_infl_p2_1": "{aspects} ஆகியவற்றின் பார்வை இதன் பலன்களை மாற்றுகிறது.", "aspect_infl_p2_2": "{aspects} இதன் தன்மையை கணிசமாக பாதிக்கின்றன.", "aspect_infl_p2_3": "{aspects} ஆகியவற்றின் திருஷ்டி இதன் விளைவுகளை வடிவமைக்கிறது.",
+        "aspect_infl_p3_1": "இதன் மீது {aspects} பார்வை செலுத்துகின்றன.", "aspect_infl_p3_2": "இது {aspects} ஆகியவற்றின் தாக்கத்திற்கு உட்பட்டுள்ளது.", "aspect_infl_p3_3": "{aspects} ஆகியவற்றின் பார்வை இதனை மேலதிகமாக கட்டுப்படுத்துகிறது.",
+        "aspect_infl_p4_1": "{aspects} இதன் செயல்பாட்டை மாற்றி அமைக்கின்றன.", "aspect_infl_p4_2": "{aspects} ஆகியவற்றின் இணைப்பால் இது மாறுபடுகிறது.", "aspect_infl_p4_3": "இது {aspects} ஆகியவற்றின் பார்வையால் புதிய பரிமாணத்தைப் பெறுகிறது.",
+        "aspect_infl_p5_1": "{aspects} இதன் பலன்களில் கூடுதல் தாக்கத்தை ஏற்படுத்துகின்றன.", "aspect_infl_p5_2": "இந்த இடத்தை {aspects} தங்களின் பார்வையால் பாதிக்கின்றன.", "aspect_infl_p5_3": "{aspects} ஆகியவற்றின் பார்வை இதற்கு மாறுபட்ட தன்மையைத் தருகிறது.",
     },
 }
 
@@ -355,11 +355,19 @@ def build_html_report(chart: ChartData, lang: str = "en", bd: BirthData = None) 
     def get_aspect_variation(aspects, v_seed):
         pref = "aspect_indep_" if not aspects else "aspect_infl_"
         joined = ", ".join(aspects)
-        if not aspects:
-            parts = [[T[f"{pref}p1_{i}"] for i in range(1, 4)], [T[f"{pref}p2_{i}"] for i in range(1, 4)], [T[f"{pref}p3_{i}"] for i in range(1, 4)], [T[f"{pref}p4_{i}"] for i in range(1, 4)], [T[f"{pref}p5_{i}"] for i in range(1, 4)]]
-            return " ".join([p[(v_seed + i*23) % len(p)] for i, p in enumerate(parts)])
-        parts = [[T[f"{pref}p1_{i}"] for i in range(1, 4)], [joined + ("." if lang=="en" else "")], [T[f"{pref}p2_{i}"] for i in range(1, 4)], [T[f"{pref}p3_{i}"] for i in range(1, 4)], [T[f"{pref}p4_{i}"] for i in range(1, 4)], [T[f"{pref}p5_{i}"] for i in range(1, 4)]]
-        return " ".join([p[(v_seed + i*29) % len(p)] if len(p)>1 else p[0] for i, p in enumerate(parts)])
+        
+        # We now have 15 distinct options (3 options x 5 keys)
+        # We can just flatten them into a list and pick one based on v_seed
+        all_options = []
+        for p in range(1, 6):
+            for i in range(1, 4):
+                all_options.append(T[f"{pref}p{p}_{i}"])
+                
+        chosen_template = all_options[v_seed % len(all_options)]
+        
+        if aspects:
+            return chosen_template.format(aspects=joined)
+        return chosen_template
 
     reason_pool = ["abundance", "achievement", "adaptation", "adventure", "advocacy", "aesthetics", "affection", "alignment", "allegiance", "ambition", "analysis", "ancestry", "anticipation", "appreciation", "architecture", "aspiration", "assertion", "attachment", "authority", "autonomy", "balance", "beauty", "belief", "benevolence", "bravery", "brilliance", "buoyancy", "calmness", "capability", "capacity", "celebration", "certainty", "challenge", "character", "charity", "clarity", "collaboration", "comfort", "commitment", "communication", "compassion", "competence", "completion", "composure", "concentration", "confidence", "connection", "conquest", "conscience", "consciousness", "consistency", "consolidation", "contentment", "continuity", "contribution", "conviction", "cooperation", "courage", "courtesy", "creativity", "credibility", "curiosity", "decisiveness", "dedication", "deliberation", "delight", "dependability", "depth", "determination", "devotion", "dignity", "diligence", "diplomacy", "direction", "discernment", "discipline", "discovery", "discretion", "diversity", "dominance", "drive", "duty", "eagerness", "earnestness", "efficiency", "elegance", "eloquence", "empathy", "endurance", "energy", "enlightenment", "enthusiasm", "equality", "equilibrium", "ethics", "excellence", "excitement", "experience", "exploration", "expression"]
     reason_pool_ta = ["அபரிமிதம்", "சாதனை", "தழுவல்", "சாகசம்", "ஆதரவு", "அழகு", "பாசம்", "சீரமைப்பு", "விசுவாசம்", "லட்சியம்", "பகுப்பாய்வு", "பரம்பரை", "எதிர்பார்ப்பு", "பாராட்டு", "கட்டமைப்பு", "ஆசை", "உறுதி", "இணைப்பு", "அதிகாரம்", "சுயாட்சி", "சமநிலை", "அழகு", "நம்பிக்கை", "கருணை", "தைரியம்", "புத்திசாலித்தனம்", "மிதப்பு", "அமைதி", "திறன்", "ஆற்றல்", "கொண்டாட்டம்", "நிச்சயம்", "சவால்", "குணம்", "தர்மம்", "தெளிவு", "ஒத்துழைப்பு", "ஆறுதல்", "அர்ப்பணிப்பு", "தொடர்பு", "இரக்கம்", "திறமை", "நிறைவு", "நிதானம்", "செறிவு", "நம்பிக்கை", "இணைப்பு", "வெற்றி", "மனசாட்சி", "உணர்வு", "நிலைத்தன்மை", "நிறுவுதல்", "மனநிறைவு", "தொடர்ச்சி", "பங்களிப்பு", "உறுதிப்பாடு", "ஒத்துழைப்பு", "துணிச்சல்", "மரியாதை", "படைப்பாற்றல்", "நம்பகத்தன்மை", "ஆர்வம்", "தீர்க்கம்", "அர்ப்பணிப்பு", "ஆலோசனை", "மகிழ்ச்சி", "நம்பகத்தன்மை", "ஆழம்", "உறுதி", "பக்தி", "கௌரவம்", "விடாமுயற்சி", "ராஜதந்திரம்", "திசை", "பகுத்தறிவு", "ஒழுக்கம்", "கண்டுபிடிப்பு", "விவேகம்", "பல்வகைமை", "ஆதிக்கம்", "உந்துதல்", "கடமை", "ஆர்வம்", "தீவிரம்", "திறன்", "நேர்த்தி", "பேச்சாற்றல்", "பரிவு", "சகிப்புத்தன்மை", "ஆற்றல்", "ஞானம்", "உற்சாகம்", "சமத்துவம்", "சமநிலை", "நெறிமுறைகள்", "சிறப்பு", "கிளர்ச்சி", "அனுபவம்", "ஆராய்ச்சி", "வெளிப்பாடு"]
