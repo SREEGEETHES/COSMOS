@@ -80,7 +80,7 @@ export default function Portal() {
   };
 
   return (
-    <div style={{ position: 'absolute', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'white', background: 'rgba(0,0,0,0.85)', width: '100%', height: '100%', fontFamily: 'Inter, sans-serif' }}>
+    <div style={{ position: 'absolute', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'white', background: 'rgba(0,0,0,0.85)', width: '100%', minHeight: '100dvh', fontFamily: 'Inter, sans-serif' }}>
       <h1 style={{ fontFamily: 'Cinzel, serif', fontSize: '3rem', marginBottom: '10px', textShadow: '0 0 10px rgba(255,255,255,0.5)' }}>
         {language === 'ta' ? 'ஜோதிட பிரபஞ்சம்' : 'Jyotish Cosmos'}
       </h1>

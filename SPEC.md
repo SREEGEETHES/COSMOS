@@ -211,3 +211,21 @@ Seen on phone: black screen, tiny flat dots, name drawn dark-on-black, buttons c
 ## 17. REPORT V2 - DESIGN (human rejected the current look)
 Reference pack is in reference/ (reference_report.pdf, .html, build.py, page-1..5.png). LOOK at the PNGs, then copy the design system into backend/report/html_builder.py for ALL sections: A4 pages; cover with zodiac wheel and three anchor cards; numbered section headers; card-style details; the SVG South Indian chart code from build.py (merged centre, gold Lagna corner, planet dots, degrees) for D1, and D9 with signs only; planet table with the same columns; finding cards with FACT / SEEN BY / IT SEES / MEANING / TIMING / PRACTICE; colour-coded dasha timeline and antardasha tables with reasons; consistent footer. No plain text dumps. No page under 40% full except cover and chart pages. Never split a finding card or table row across pages. Tamil version uses the same design with embedded Tamil fonts.
 Verify: rasterize 8+ pages of the real-chart EN and TA PDFs, LOOK at them, compare with the reference PNGs, write verdicts in PROGRESS.md.
+
+## 18. MOBILE NAVIGATION & END-TO-END HUMAN CLICK-THROUGH FIX (Android Chrome Bug)
+Human tested on Android Chrome (`390x844`): right after entering birth details and submitting, the navigation bar and footer bar vanished completely, trapping the user with no way to open AR, VR Stereo, WebXR, or download the PDF.
+18.1 PERSISTENT BOTTOM DOCK & HEADER (`100dvh` Android Chrome Fix):
+  - Never use `100vh` for full-screen mobile containers (Android Chrome's URL bar pushes `100vh` footers off-screen). Use `100dvh` (`min-height: 100dvh; height: 100dvh; overflow: hidden`) and `position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; padding-bottom: env(safe-area-inset-bottom)`.
+  - Once birth details are submitted, keep a **Persistent Top Bar** (User Name, Tamil/English toggle, Language pill) and a **Persistent Bottom Action Dock** ALWAYS visible across ALL stages (Stages 2 to 8) with crisp, tappable buttons (`>= 44px` height, `z-index: 9999`):
+    1. `Next / Stage` (advances through Cosmic Arrival -> Anchors -> Aspects -> Allies/Challengers -> Time Tunnel -> Quiz)
+    2. `VR Mode` (launches Cardboard Stereo Split-Screen + 1.5s Gaze Reticle)
+    3. `AR Sky` (launches Camera + Gyroscope AR Sky view)
+    4. `2D Chart` (opens South Indian Square Raasi + Navamsa modal/drawer)
+    5. `PDF Report` (downloads the full Tamil/English PDF immediately at any time)
+  - Make sure WebGL `<canvas>` has `pointer-events: auto` ONLY inside its container (`z-index: 1`) and NEVER overlaps or blocks clicks on the top header, planet bottom-sheet card (`z-index: 50`), or bottom dock (`z-index: 9999`).
+18.2 MANDATORY HUMAN CLICK-THROUGH SCRIPT (`tools/human_e2e_clickthrough.py`):
+  - Write a Playwright script emulating an Android phone (`390x844`, `is_mobile=True`, `has_touch=True`) that acts like a real human user:
+    1. Opens the home page, switches language between Tamil and English, fills in real birth details (Name, DOB, Time, City autocomplete), and taps Submit.
+    2. Asserts that after submission, BOTH the top header and bottom dock exist, are visible, have `bounding_box().y + height <= 844`, and are not covered by the 3D canvas.
+    3. Taps EVERY button in the bottom dock and guided stages one by one: advances through all stages, taps a 3D planet to verify the bottom-sheet astro-psychology card opens and closes cleanly, opens `VR Mode` (verifying stereo split-screen renders and has an Exit VR button), opens `AR Sky`, opens `2D Chart`, and clicks `PDF Report` (verifying HTTP 200 PDF download).
+    4. Fails immediately if ANY button is off-screen, unclickable, throws a JS console error, or returns a 4xx/5xx API error.

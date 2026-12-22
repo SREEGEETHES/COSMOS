@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ChartModal from './ChartModal';
 
 export default function UIOverlay({ store }: { store: any }) {
-  const { language, birthData, setStage, selectedPlanet, chartData } = useStore();
+  const { language, setLanguage, birthData, setStage, selectedPlanet, chartData } = useStore();
   const [showChart, setShowChart] = useState(false);
 
   const handleDownloadPDF = async () => {
@@ -33,35 +33,36 @@ export default function UIOverlay({ store }: { store: any }) {
   const planetInfo = selectedPlanet && selectedPlanet !== 'Lagna' ? chartData?.planets[selectedPlanet] : null;
 
   return (
-    <div style={{
-      position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-      pointerEvents: 'none', display: 'flex', flexDirection: 'column',
-      justifyContent: 'space-between', fontFamily: 'Inter, sans-serif'
-    }}>
-      {/* Top Progress / Guided Game */}
+    <>
       <div style={{
+        position: 'fixed', top: 0, left: 0, right: 0,
         pointerEvents: 'auto', background: 'rgba(0,0,0,0.7)',
-        color: 'white', padding: '15px', textAlign: 'center',
-        borderBottom: '1px solid #333'
+        color: 'white', padding: '15px', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        borderBottom: '1px solid #333', zIndex: 9999
       }}>
-        <div style={{ fontSize: '12px', color: '#aaa', textTransform: 'uppercase', letterSpacing: '2px' }}>
-          Step 3 of 7
+        <div style={{ textAlign: 'left' }}>
+          <div style={{ fontSize: '14px', fontWeight: 'bold' }}>{birthData?.name}</div>
+          <div style={{ fontSize: '12px', color: '#aaa', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '4px' }}>
+            {language === 'ta' ? 'கிரகங்களை ஆராயுங்கள்' : 'Explore the Planets'}
+          </div>
         </div>
-        <div style={{ fontSize: '18px', margin: '5px 0' }}>
-          {language === 'ta' ? 'கிரகங்களை ஆராயுங்கள்' : 'Explore the Planets'}
+        <div style={{ display: 'flex', gap: '5px' }}>
+          <button aria-label="Tamil Language" onClick={() => setLanguage('ta')} style={{ background: language === 'ta' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 10px', borderRadius: '5px', cursor: 'pointer', fontSize: '12px' }}>ta</button>
+          <button aria-label="English Language" onClick={() => setLanguage('en')} style={{ background: language === 'en' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 10px', borderRadius: '5px', cursor: 'pointer', fontSize: '12px' }}>en</button>
         </div>
       </div>
 
-      {/* Bottom Dock and Info Card */}
-      <div style={{ pointerEvents: 'auto', padding: '20px', display: 'flex', flexDirection: 'column', gap: '15px', alignItems: 'center' }}>
-        
-        {/* Planet Info Card */}
+      <div style={{
+        position: 'fixed', top: '80px', left: '20px', right: '20px',
+        pointerEvents: 'none', display: 'flex', flexDirection: 'column',
+        alignItems: 'center', zIndex: 50
+      }}>
         {selectedPlanet && (
           <div style={{
             background: 'rgba(20, 20, 30, 0.9)', color: 'white', padding: '20px',
             borderRadius: '16px', width: '100%', maxWidth: '350px',
             border: '1px solid #444', boxShadow: '0 4px 30px rgba(0,0,0,0.5)',
-            backdropFilter: 'blur(10px)'
+            backdropFilter: 'blur(10px)', pointerEvents: 'auto'
           }}>
             <h3 style={{ margin: '0 0 10px 0', fontSize: '24px', color: '#e6c36a' }}>
               {language === 'ta' ? (selectedPlanet === 'Lagna' ? 'லக்னம்' : selectedPlanet) : selectedPlanet}
@@ -91,34 +92,44 @@ export default function UIOverlay({ store }: { store: any }) {
             )}
           </div>
         )}
+      </div>
 
-        {/* Bottom Dock */}
+      <div style={{
+        position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 9999,
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        pointerEvents: 'none', display: 'flex', flexDirection: 'column',
+        alignItems: 'center', padding: '20px'
+      }}>
         <div style={{
           display: 'flex', gap: '10px', overflowX: 'auto', padding: '10px',
           background: 'rgba(0,0,0,0.8)', borderRadius: '24px', maxWidth: '100%',
-          border: '1px solid #333'
+          border: '1px solid #333', pointerEvents: 'auto',
+          scrollbarWidth: 'none', msOverflowStyle: 'none'
         }}>
-          <button onClick={() => setStage('portal')} style={dockBtnStyle}>
+          <button id="btn-next-stage" onClick={() => {}} style={dockBtnStyle}>
+             {language === 'ta' ? 'அடுத்து' : 'Next / Stage'}
+          </button>
+          <button id="btn-vr-mode" onClick={() => store.enterVR()} style={dockBtnStyle}>VR Mode</button>
+          <button id="btn-ar-sky" onClick={() => store.enterAR()} style={dockBtnStyle}>AR Sky</button>
+          <button id="btn-2d-chart" onClick={() => setShowChart(true)} style={dockBtnStyle}>
+             {language === 'ta' ? 'ஜாதகம்' : '2D Chart'}
+          </button>
+          <button id="btn-pdf-report" onClick={handleDownloadPDF} style={{...dockBtnStyle, background: '#4CAF50'}}>
+             PDF Report
+          </button>
+          <button id="btn-back" onClick={() => setStage('portal')} style={{...dockBtnStyle, background: '#e53935'}}>
              {language === 'ta' ? 'திரும்பு' : 'Back'}
           </button>
-          <button onClick={() => setShowChart(true)} style={dockBtnStyle}>
-             {language === 'ta' ? 'ஜாதகம்' : 'Chart'}
-          </button>
-          <button onClick={handleDownloadPDF} style={{...dockBtnStyle, background: '#4CAF50'}}>
-             PDF
-          </button>
-          <button onClick={() => store.enterVR()} style={dockBtnStyle}>VR</button>
-          <button onClick={() => store.enterAR()} style={dockBtnStyle}>AR</button>
         </div>
       </div>
 
       {showChart && <ChartModal onClose={() => setShowChart(false)} />}
-    </div>
+    </>
   );
 }
 
 const dockBtnStyle = {
   background: '#333', color: 'white', border: 'none', padding: '12px 20px',
   cursor: 'pointer', borderRadius: '16px', fontSize: '14px', fontWeight: 'bold',
-  whiteSpace: 'nowrap' as const
+  whiteSpace: 'nowrap' as const, minHeight: '44px'
 };

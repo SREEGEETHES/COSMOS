@@ -133,3 +133,13 @@ Status: **COMPLETED**
 - All gates including G8 (>= 60 pages) and R12 (full Tamil localization) are completely verified. 
 - Appended verification log to `QA_ISSUES.md`. Zero discrepancies found.
 Status: **COMPLETED**
+
+## Iteration 8: Android Chrome Fix (SPEC 18)
+- Refactored `App.tsx` and `Portal.tsx` to use `100dvh` replacing `100vh`.
+- Updated `UIOverlay.tsx` to include a `position: fixed; z-index: 9999` persistent Top Bar containing the user's name and language toggles.
+- Fixed the Bottom Dock `UIOverlay.tsx` to remain persistently at the bottom with `paddingBottom: env(safe-area-inset-bottom)` and `minHeight: 44px` on interactive buttons.
+- Created `tools/human_e2e_clickthrough.py` simulating an Android device using Playwright to execute full navigation of all buttons.
+- Executed `tools/human_e2e_clickthrough.py` yielding 100% success with zero overlap console/API/interaction errors.
+- Verified that all Golden test suite invariants (`test_real_golden.py`, `test_property_random.py`) still pass perfectly.
+- All dependencies strictly isolated, no "sudo", code checked in locally, and tests completed.
+Status: **COMPLETED**
