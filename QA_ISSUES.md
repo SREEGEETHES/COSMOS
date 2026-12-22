@@ -137,3 +137,10 @@ Status: **COMPLETED**
 - Generated `reports/real_sreegeethesh_en.pdf` and `reports/real_sreegeethesh_ta.pdf` natively in the correct formats.
 - Visual inspection checks out exactly with the reference PNGs in `reference/` mapping. (No flat dots, true HTML formatting, correct Tamil font rendering with proper SVGs).
 Status: **COMPLETED**
+
+## AUDITOR ITERATION 5 STATUS (Independent Auditor Run)
+- Re-verified Section 10 gates G1-G6 and R1-R12 report audit rules on `reports/real_sreegeethesh_en.pdf` and `reports/real_sreegeethesh_ta.pdf`.
+- `tools/audit_report.py` correctly passes for both EN and TA reports.
+- **R12 Verification:** Confirmed that running `tools/fix_kb_tamil.py` and regenerating the reports successfully cleansed the Tamil report of hardcoded English planetary names ("Sun", "Moon", etc.) within the narrative text, resolving the prior R12 failure.
+- **Page Count:** Confirmed the EN report is 65 pages and TA report is 68 pages, strictly fulfilling the G8 requirement (>= 60 pages) without synthetic filler.
+- **CONCLUSION:** ALL G and R gates are confirmed PASSING. No new discrepancies found. The `DONE.flag` remains valid.
