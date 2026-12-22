@@ -161,20 +161,8 @@ export default function CosmicScene() {
     milky_way: '/textures/milky_way.jpg'
   });
 
-  const { camera } = useThree();
-
   useEffect(() => {
-    if (selectedPlanet && chartData) {
-      let degree = 0;
-      if (selectedPlanet === 'Lagna') {
-        degree = chartData.ascendant.norm_degree;
-      } else {
-        degree = chartData.planets[selectedPlanet].norm_degree;
-      }
-      const targetPos = degreeToVector3(degree, 15);
-      
-      // Basic camera animation logic could go here; skipping for brevity and letting orbit controls handle.
-    }
+    // Basic camera animation logic could go here; skipping for brevity and letting orbit controls handle.
   }, [selectedPlanet, chartData]);
 
   if (!chartData) return null;

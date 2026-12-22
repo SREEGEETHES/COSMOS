@@ -13,6 +13,8 @@ type AppState = {
   setControlMode: (mode: 'orbit' | 'gyro' | 'stereo') => void;
   selectedPlanet: string | null;
   setSelectedPlanet: (planet: string | null) => void;
+  guidedStage: number;
+  setGuidedStage: (step: number) => void;
 };
 
 export const useStore = create<AppState>((set) => ({
@@ -20,6 +22,8 @@ export const useStore = create<AppState>((set) => ({
   setLanguage: (lang) => set({ language: lang }),
   stage: 'portal',
   setStage: (stage) => set({ stage }),
+  guidedStage: 2,
+  setGuidedStage: (step) => set({ guidedStage: step }),
   chartData: null,
   setChartData: (data) => set({ chartData: data }),
   birthData: null,

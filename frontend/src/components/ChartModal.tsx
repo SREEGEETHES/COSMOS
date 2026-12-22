@@ -3,7 +3,7 @@ import { useStore } from '../store';
 
 export default function ChartModal({ onClose }: { onClose: () => void }) {
   const { chartData, language } = useStore();
-  const [style, setStyle] = useState<'south' | 'north'>('south');
+  const [chartType, setChartType] = useState<'rasi' | 'navamsa'>('rasi');
 
   if (!chartData) return null;
 
@@ -12,20 +12,20 @@ export default function ChartModal({ onClose }: { onClose: () => void }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
         <h2>{language === 'ta' ? 'ஜாதக கட்டம்' : 'Birth Chart'}</h2>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={() => setStyle('south')} style={{ background: style === 'south' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', cursor: 'pointer', borderRadius: '5px' }}>South Indian</button>
-          <button onClick={() => setStyle('north')} style={{ background: style === 'north' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', cursor: 'pointer', borderRadius: '5px' }}>North Indian</button>
+          <button onClick={() => setChartType('rasi')} style={{ background: chartType === 'rasi' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', cursor: 'pointer', borderRadius: '5px' }}>Rasi (D1)</button>
+          <button onClick={() => setChartType('navamsa')} style={{ background: chartType === 'navamsa' ? '#4CAF50' : '#333', color: 'white', border: 'none', padding: '5px 15px', cursor: 'pointer', borderRadius: '5px' }}>Navamsa (D9)</button>
           <button onClick={onClose} style={{ background: '#f44336', color: 'white', border: 'none', padding: '5px 15px', cursor: 'pointer', borderRadius: '5px' }}>Close</button>
         </div>
       </div>
       
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-        {style === 'south' ? <SouthIndianChart chartData={chartData} /> : <NorthIndianChart chartData={chartData} />}
+        <SouthIndianChart chartData={chartData} chartType={chartType} />
       </div>
     </div>
   );
 }
 
-function SouthIndianChart({ chartData }: { chartData: any }) {
+function SouthIndianChart({ chartData, chartType }: { chartData: any, chartType: 'rasi' | 'navamsa' }) {
   // 4x4 grid representation
   // Indices mapped to Rasi 1 (Aries) to 12 (Pisces).
   // Grid layout (row, col) from 0 to 3
@@ -53,10 +53,10 @@ function SouthIndianChart({ chartData }: { chartData: any }) {
   for(let i=1; i<=12; i++) contents[i] = [];
 
   const asc = chartData.ascendant;
-  contents[asc.rasi_num].push('Lagna');
+  contents[chartType === 'rasi' ? asc.rasi_num : asc.navamsa_rasi_num].push('Lagna');
 
   Object.values(chartData.planets).forEach((p: any) => {
-    contents[p.rasi_num].push(p.name.substring(0, 2));
+    contents[chartType === 'rasi' ? p.rasi_num : p.navamsa_rasi_num].push(p.name.substring(0, 2));
   });
 
   return (
@@ -81,9 +81,4 @@ function SouthIndianChart({ chartData }: { chartData: any }) {
       })}
     </div>
   );
-}
-
-function NorthIndianChart({ chartData }: { chartData: any }) {
-  // Placeholder for North Indian chart
-  return <div style={{ color: 'white' }}>North Indian Chart (WIP, Data: {chartData ? 'Loaded' : 'None'})</div>;
 }
