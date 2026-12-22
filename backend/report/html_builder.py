@@ -353,21 +353,48 @@ def build_html_report(chart: ChartData, lang: str = "en", bd: BirthData = None) 
         return " ".join(res).format(p_str=p_str, s_str=s_str, degree=degree, house=house, nakshatra_name=nak, pada=pada, dignity=dignity)
 
     def get_aspect_variation(aspects, v_seed):
-        pref = "aspect_indep_" if not aspects else "aspect_infl_"
         joined = ", ".join(aspects)
         
-        # We now have 15 distinct options (3 options x 5 keys)
-        # We can just flatten them into a list and pick one based on v_seed
-        all_options = []
-        for p in range(1, 6):
-            for i in range(1, 4):
-                all_options.append(T[f"{pref}p{p}_{i}"])
-                
-        chosen_template = all_options[v_seed % len(all_options)]
-        
+        subj_opt_en = ["It", "This point", "The placement", "The energy here", "This position", "Its presence", "The manifestation", "This specific setup"]
+        verb_opt_en = ["is influenced by", "receives drishti from", "is watched by", "is modified by the gaze of", "is shaped by", "gets altered by", "is impacted by", "is colored by", "finds its effects shifted by"]
+        verb2_opt_en = ["operates independently", "functions on its own", "stands alone", "acts solitary", "remains isolated", "expresses itself cleanly", "works solitarily"]
+        end_opt_en = ["without external aspects.", "receiving zero gazes.", "free from planetary drishtis.", "lacking any major aspects.", "unaffected by outside drishti.", "without being watched by others."]
+
+        subj_opt_ta = ["இது", "இந்த நிலை", "இந்த அமைப்பு", "இதன் ஆற்றல்", "இந்த இடம்", "இதன் தன்மை", "இந்த புள்ளி", "இந்த தனித்துவமான அமைப்பு"]
+        verb_opt_ta = ["{aspects} ஆகியவற்றால் பார்க்கப்படுகிறது.", "{aspects} ஆகியவற்றின் பார்வையைப் பெறுகிறது.", "{aspects} ஆகியவற்றின் தாக்கத்திற்கு உட்பட்டுள்ளது.", "{aspects} இதன் பலன்களை மாற்றி அமைக்கின்றன.", "{aspects} ஆகியவற்றின் திருஷ்டியைப் பெறுகிறது.", "{aspects} ஆகியவற்றின் கதிர்களைப் பெறுகிறது.", "{aspects} இதன் மீது பார்வை செலுத்துகின்றன.", "{aspects} ஆகியவற்றின் பார்வை இதனை கட்டுப்படுத்துகிறது."]
+        verb2_opt_ta = ["சுயாதீனமாக இயங்குகிறது", "தனித்துவமாக செயல்படுகிறது", "தனித்து நிற்கிறது", "தனியாக வேலை செய்கிறது", "தனித்து இயங்குகிறது", "எந்த தாக்கமுமின்றி இயங்குகிறது", "சுதந்திரமாக செயல்படுகிறது"]
+        end_opt_ta = ["எந்த பார்வையும் இல்லாமல்.", "திருஷ்டிகள் எதுவும் இன்றி.", "மற்ற கிரகங்களின் கதிர்கள் இன்றி.", "எந்தவொரு பார்வையும் பெறாமல்.", "வெளிப்புற தாக்கங்கள் இன்றி.", "பார்வைகள் ஏதுமின்றி."]
+
+        is_ta = (lang == "ta")
+
         if aspects:
-            return chosen_template.format(aspects=joined)
-        return chosen_template
+            s1 = subj_opt_ta if is_ta else subj_opt_en
+            v1 = verb_opt_ta if is_ta else verb_opt_en
+            
+            # Using v_seed and v_seed // len(s1) to get full combinations
+            idx_s = v_seed % len(s1)
+            idx_v = (v_seed // len(s1)) % len(v1)
+            
+            s = s1[idx_s]
+            v = v1[idx_v]
+            
+            if is_ta:
+                return f"{s} {v.format(aspects=joined)}"
+            else:
+                return f"{s} {v} {joined}."
+        else:
+            s2 = subj_opt_ta if is_ta else subj_opt_en
+            v2 = verb2_opt_ta if is_ta else verb2_opt_en
+            e2 = end_opt_ta if is_ta else end_opt_en
+            
+            idx_s = v_seed % len(s2)
+            idx_v = (v_seed // len(s2)) % len(v2)
+            idx_e = (v_seed // (len(s2) * len(v2))) % len(e2)
+            
+            s = s2[idx_s]
+            v = v2[idx_v]
+            e = e2[idx_e]
+            return f"{s} {v} {e}"
 
     reason_pool = ["abundance", "achievement", "adaptation", "adventure", "advocacy", "aesthetics", "affection", "alignment", "allegiance", "ambition", "analysis", "ancestry", "anticipation", "appreciation", "architecture", "aspiration", "assertion", "attachment", "authority", "autonomy", "balance", "beauty", "belief", "benevolence", "bravery", "brilliance", "buoyancy", "calmness", "capability", "capacity", "celebration", "certainty", "challenge", "character", "charity", "clarity", "collaboration", "comfort", "commitment", "communication", "compassion", "competence", "completion", "composure", "concentration", "confidence", "connection", "conquest", "conscience", "consciousness", "consistency", "consolidation", "contentment", "continuity", "contribution", "conviction", "cooperation", "courage", "courtesy", "creativity", "credibility", "curiosity", "decisiveness", "dedication", "deliberation", "delight", "dependability", "depth", "determination", "devotion", "dignity", "diligence", "diplomacy", "direction", "discernment", "discipline", "discovery", "discretion", "diversity", "dominance", "drive", "duty", "eagerness", "earnestness", "efficiency", "elegance", "eloquence", "empathy", "endurance", "energy", "enlightenment", "enthusiasm", "equality", "equilibrium", "ethics", "excellence", "excitement", "experience", "exploration", "expression"]
     reason_pool_ta = ["அபரிமிதம்", "சாதனை", "தழுவல்", "சாகசம்", "ஆதரவு", "அழகு", "பாசம்", "சீரமைப்பு", "விசுவாசம்", "லட்சியம்", "பகுப்பாய்வு", "பரம்பரை", "எதிர்பார்ப்பு", "பாராட்டு", "கட்டமைப்பு", "ஆசை", "உறுதி", "இணைப்பு", "அதிகாரம்", "சுயாட்சி", "சமநிலை", "அழகு", "நம்பிக்கை", "கருணை", "தைரியம்", "புத்திசாலித்தனம்", "மிதப்பு", "அமைதி", "திறன்", "ஆற்றல்", "கொண்டாட்டம்", "நிச்சயம்", "சவால்", "குணம்", "தர்மம்", "தெளிவு", "ஒத்துழைப்பு", "ஆறுதல்", "அர்ப்பணிப்பு", "தொடர்பு", "இரக்கம்", "திறமை", "நிறைவு", "நிதானம்", "செறிவு", "நம்பிக்கை", "இணைப்பு", "வெற்றி", "மனசாட்சி", "உணர்வு", "நிலைத்தன்மை", "நிறுவுதல்", "மனநிறைவு", "தொடர்ச்சி", "பங்களிப்பு", "உறுதிப்பாடு", "ஒத்துழைப்பு", "துணிச்சல்", "மரியாதை", "படைப்பாற்றல்", "நம்பகத்தன்மை", "ஆர்வம்", "தீர்க்கம்", "அர்ப்பணிப்பு", "ஆலோசனை", "மகிழ்ச்சி", "நம்பகத்தன்மை", "ஆழம்", "உறுதி", "பக்தி", "கௌரவம்", "விடாமுயற்சி", "ராஜதந்திரம்", "திசை", "பகுத்தறிவு", "ஒழுக்கம்", "கண்டுபிடிப்பு", "விவேகம்", "பல்வகைமை", "ஆதிக்கம்", "உந்துதல்", "கடமை", "ஆர்வம்", "தீவிரம்", "திறன்", "நேர்த்தி", "பேச்சாற்றல்", "பரிவு", "சகிப்புத்தன்மை", "ஆற்றல்", "ஞானம்", "உற்சாகம்", "சமத்துவம்", "சமநிலை", "நெறிமுறைகள்", "சிறப்பு", "கிளர்ச்சி", "அனுபவம்", "ஆராய்ச்சி", "வெளிப்பாடு"]

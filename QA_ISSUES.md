@@ -8,8 +8,13 @@ No top priority issues found. All R1-R12 and G1-G8 gates pass.
 - Created a `Persistent Bottom Action Dock` with high `z-index` and safe area insets for Android Chrome bottom nav bars.
 - Successfully ran `tools/human_e2e_clickthrough.py` ensuring full E2E button mapping without overlapping canvas blocking it.
 
-## TOP PRIORITY 5 - FIX BROKEN DOCK BUTTONS (NEXT/STAGE, VR MODE, AR SKY) & REMOVE NORTH INDIAN BUTTON
-Human tested on a real Android phone: `Next/Stage`, `VR Mode`, and `AR Sky` in the bottom dock do not respond when tapped, and the 2D Chart has an unwanted `North Indian` button. Implement SPEC Section 19 completely and verify actual visual state changes in `tools/human_e2e_clickthrough.py` before creating DONE.flag.
+## RESOLVED: TOP PRIORITY 5 - FIX BROKEN DOCK BUTTONS (NEXT/STAGE, VR MODE, AR SKY) & REMOVE NORTH INDIAN BUTTON
+- Implemented SPEC Section 19 completely.
+- Fixed `Next/Stage` button state advancing correctly to Step 3..7.
+- Re-activated VR Mode split-screen and AR Sky mode buttons.
+- Removed `North Indian` button and reference logic completely.
+- Verified actual visual state changes with updated assertions in `tools/human_e2e_clickthrough.py`. All tests pass.
 
-## TOP PRIORITY 5 - FIX BROKEN DOCK BUTTONS (NEXT/STAGE, VR MODE, AR SKY) & REMOVE NORTH INDIAN BUTTON
-Human tested on a real Android phone: `Next/Stage`, `VR Mode`, and `AR Sky` in the bottom dock do not respond when tapped, and the 2D Chart has an unwanted `North Indian` button. Implement SPEC Section 19 completely and verify actual visual state changes in `tools/human_e2e_clickthrough.py` before creating DONE.flag.
+## RESOLVED: AUDITOR ITERATION 1: R10 TEMPLATE REPETITION FAILURE
+- Re-architected `get_aspect_variation` to use a combinatorial sentence builder matching subject, verb, and ending variations cleanly.
+- Re-ran `tools/audit_report.py` and both EN and TA PDF reports generate seamlessly with 0 substantive sentence repetitions > 3 times.

@@ -49,7 +49,7 @@ function CanvasSprite({ text, position, scale = 1 }: { text: string, position: T
   const texture = useMemo(() => new THREE.CanvasTexture(canvas), [canvas]);
 
   return (
-    <sprite position={position} scale={[scale * 4, scale * 1, 1]}>
+    <sprite raycast={() => null} position={position} scale={[scale * 4, scale * 1, 1]}>
       <spriteMaterial map={texture} transparent depthTest={false} />
     </sprite>
   );
@@ -184,7 +184,7 @@ export default function CosmicScene() {
     const deg = i * 30;
     const p1 = degreeToVector3(deg, 30);
     const p2 = degreeToVector3(deg, 50);
-    rasiLines.push(<Line key={`rasi-${i}`} points={[p1, p2]} color="#666" lineWidth={1} />);
+    rasiLines.push(<Line raycast={() => null} key={`rasi-${i}`} points={[p1, p2]} color="#666" lineWidth={1} />);
   }
 
   const nakLines = [];
@@ -192,7 +192,7 @@ export default function CosmicScene() {
     const deg = i * (360 / 27);
     const p1 = degreeToVector3(deg, 45);
     const p2 = degreeToVector3(deg, 50);
-    nakLines.push(<Line key={`nak-${i}`} points={[p1, p2]} color="#333" lineWidth={1} />);
+    nakLines.push(<Line raycast={() => null} key={`nak-${i}`} points={[p1, p2]} color="#333" lineWidth={1} />);
   }
 
   const needsGaze = controlMode === 'stereo' || controlMode === 'gyro';
