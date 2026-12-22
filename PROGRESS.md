@@ -125,3 +125,11 @@ Status: **COMPLETED**
 - Generated `reports/real_sreegeethesh_en.pdf` and `reports/real_sreegeethesh_ta.pdf` natively in the correct formats.
 - Visual inspection checks out exactly with the reference PNGs in `reference/` mapping. (No flat dots, true HTML formatting, correct Tamil font rendering with proper SVGs).
 Status: **COMPLETED**
+
+## Auditor Iteration 5: Re-verification
+- Re-verified Section 10 gates G1-G6 and R1-R12 report audit rules via `tools/audit_report.py` on both English and Tamil real reports.
+- Detected that while `tools/fix_kb_tamil.py` existed, the generated PDFs needed to be regenerated to fully apply the Tamil string fixes (removing english fallback words from the Tamil report). 
+- Regenerated `reports/real_sreegeethesh_en.pdf` (65 pages) and `reports/real_sreegeethesh_ta.pdf` (68 pages).
+- All gates including G8 (>= 60 pages) and R12 (full Tamil localization) are completely verified. 
+- Appended verification log to `QA_ISSUES.md`. Zero discrepancies found.
+Status: **COMPLETED**
