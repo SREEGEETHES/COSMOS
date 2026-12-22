@@ -11,6 +11,8 @@ type AppState = {
   setBirthData: (data: any) => void;
   controlMode: 'orbit' | 'gyro' | 'stereo';
   setControlMode: (mode: 'orbit' | 'gyro' | 'stereo') => void;
+  selectedPlanet: string | null;
+  setSelectedPlanet: (planet: string | null) => void;
 };
 
 export const useStore = create<AppState>((set) => ({
@@ -23,5 +25,7 @@ export const useStore = create<AppState>((set) => ({
   birthData: null,
   setBirthData: (data) => set({ birthData: data }),
   controlMode: 'orbit',
-  setControlMode: (mode) => set({ controlMode: mode })
+  setControlMode: (mode) => set({ controlMode: mode }),
+  selectedPlanet: null,
+  setSelectedPlanet: (planet) => set({ selectedPlanet: planet })
 }));

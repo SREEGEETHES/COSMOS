@@ -194,3 +194,20 @@ Length: let the content decide; 50-90 real pages is expected. Never pad. Never r
 ## 14. REPORT HONESTY OVERRIDE
 A report with repeated template sentences, blank chart pages, missing sections or raw code names is a FAILED report, whatever the page count.
 DONE.flag requires the real-chart reports (reports/real_sreegeethesh_en.pdf and _ta.pdf) to pass tools/audit_report.py as described in R10 of QA_ISSUES.md.
+
+## 16. SITE V2 - VISUAL AND INTERACTION OVERHAUL (human rejected the current look on a real phone)
+Seen on phone: black screen, tiny flat dots, name drawn dark-on-black, buttons cut off, no degrees, no arrows, nothing tappable.
+16.1 REAL PLANETS: download NASA-based textures into frontend/public/textures (Solar System Scope 2k, CC BY 4.0, from https://solarsystemscope.com; fallbacks: https://github.com or Wikimedia Commons): sun, moon, mercury, venus, mars, jupiter, saturn + ring alpha, milky way sky. Verify each file opens as an image. Record sources/licence in docs/SOURCES.md and show credits in-app.
+  Spheres >= 64 segments, textured standard material, Sun = emissive + corona + bloom, Saturn with textured ring, Moon lit by the Sun direction.
+  Rahu/Ketu have no body: dark translucent orbs with a glowing node glyph. Milky Way skybox + drifting dust.
+16.2 SCALE: planets big enough for a 390px phone (>=48px idle, ~40% screen height when focused; artistic scale is fine). Show 12 glowing rasi sectors with sign names, 27 nakshatra ticks, Lagna horizon marker, Moon marker. User stands at the centre.
+16.3 TOUCH/GAZE: tap or gaze any planet -> camera glides to it -> bottom-sheet card in Tamil/English: sign, exact degree, house, nakshatra+pada, retro, dignity, who aspects it, 3 short lines on what it does to the user, why it is friend/challenger. Works with touch, gyro, stereo (1.5s gaze) and WebXR ray.
+16.4 DEGREE LABELS always visible on every planet ("Saturn 26°20′ Gemini · H6"), drawn as canvas-texture sprites so they render in stereo and WebXR.
+16.5 ARROWS: pulsing 3D GREEN arrow above each ally, RED above each challenger, with legend and tap-to-explain; aspect beams from planets to the Moon and Lagna anchors with degree labels.
+16.6 GUIDED GAME: top progress "Step 3 of 7", one clear instruction line, big Next button, XP and badges kept.
+16.7 UI: mobile-first 390x844 and 360x800; text contrast WCAG AA (names and titles light on dark); actions in a bottom dock with icons and labels, none clipped; tap targets >= 44px; no horizontal overflow; Tamil font features correct.
+16.8 VISUAL VERIFICATION: Playwright screenshots at 390x844 for every stage in tests/screenshots/v2/. OPEN each image, and write one honest line per stage in PROGRESS.md. Flat dots on black = FAIL. Automated checks: contrast, overflow, button boxes inside viewport, 9 planet labels present.
+
+## 17. REPORT V2 - DESIGN (human rejected the current look)
+Reference pack is in reference/ (reference_report.pdf, .html, build.py, page-1..5.png). LOOK at the PNGs, then copy the design system into backend/report/html_builder.py for ALL sections: A4 pages; cover with zodiac wheel and three anchor cards; numbered section headers; card-style details; the SVG South Indian chart code from build.py (merged centre, gold Lagna corner, planet dots, degrees) for D1, and D9 with signs only; planet table with the same columns; finding cards with FACT / SEEN BY / IT SEES / MEANING / TIMING / PRACTICE; colour-coded dasha timeline and antardasha tables with reasons; consistent footer. No plain text dumps. No page under 40% full except cover and chart pages. Never split a finding card or table row across pages. Tamil version uses the same design with embedded Tamil fonts.
+Verify: rasterize 8+ pages of the real-chart EN and TA PDFs, LOOK at them, compare with the reference PNGs, write verdicts in PROGRESS.md.

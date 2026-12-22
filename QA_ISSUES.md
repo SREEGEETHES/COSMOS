@@ -117,3 +117,6 @@ G1-G8 have successfully passed for multiple consecutive iterations (Iteration 5,
     - R12 (Tamil Localization): Glossary, sections, and narrative templates are fully translated in the Tamil report.
 - **CONCLUSION:** All G and R gates are confirmed PASSING. The `DONE.flag` remains valid.
 
+
+## TOP PRIORITY 3 - SITE V2 AND REPORT V2 (human rejected look on a real phone)
+Implement SPEC sections 16 and 17 completely. DONE.flag only after the visual verification steps in 16.8 and 17 are done with honest verdicts.
