@@ -68189,3 +68189,4 @@ R1-R12 and G1-G8 pass with zero flaws.
 > build · gemini-2.5-flash
 [91m[1mError: [0mPublisher model `projects/absolute-codex-509711-u0/locations/global/publishers/anthropic/models/gemini-2.5-flash` was not found or your project does not have access to it. Ensure you are using a valid model name and that the model is available in the specified region. For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.
 >>> google-vertex/gemini-2.5-flash hit rate limit or error (1), cooling down 45s before next fallback...
+=== DONE.flag CERTIFIED! JYOTISH COSMOS COMPLETE ===
